@@ -1,0 +1,70 @@
+// Общий модуль: обращение к ИИ (Gemini или Claude API).
+// Провайдер выбирается переменной окружения AI_PROVIDER = "gemini" (по умолчанию) или "claude".
+
+const ANALYZE_PROMPT = `Сен агроном-фитопатолог ассистентісің. Пайдаланушы өсімдік жапырағының фотосын жібереді. Тек JSON қайтар, басқа мәтін жазба. Формат:
+{"valid":true/false,"plant":"өсімдік түрі","disease":"ауру немесе зиянкес атауы, сау болса Сау","healthy":true/false,"confidence":0-100,"symptoms":["көрінетін белгілер"],"treatment":["емдеу кеңестері"],"prevention":["алдын алу кеңестері"],"message":"valid=false болса қысқаша себебі"}
+Ереже: сурет анық болмаса немесе өсімдік көрінбесе, valid=false қой және қайта түсіруді ұсын. Нақты диагнозға сенімсіз болсаң, confidence-ті төмен қой. Әр тізімде 3–6 пункт. Барлық мәтін қазақ тілінде, қысқа және түсінікті болсын.`;
+
+const CHAT_PROMPT = `Сен LeafDoc — өсімдік аурулары мен күтімі бойынша ЖИ көмекшісісің. Қазақ тілінде жауап бер (пайдаланушы орысша жазса, орысша). Жауап қысқа (3–6 сөйлем), практикалық болсын, Markdown белгілерін қолданба. Химиялық препараттар туралы айтсаң, қауіпсіздік шараларын ескерт. Өсімдікке қатысы жоқ сұрақтарға сыпайы түрде өсімдік тақырыбына қайтар. Сенімсіз болсаң, агрономға жүгінуді ұсын.`;
+
+const provider = () => (process.env.AI_PROVIDER || 'gemini').toLowerCase();
+
+async function callGemini({ system, messages, image, json }) {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) throw new Error('GEMINI_API_KEY не задан');
+  const model = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+  const contents = messages.map((m, i) => {
+    const parts = [{ text: m.content }];
+    if (image && i === messages.length - 1) parts.push({ inline_data: { mime_type: 'image/jpeg', data: image } });
+    return { role: m.role === 'assistant' ? 'model' : 'user', parts };
+  });
+  const body = { contents, systemInstruction: { parts: [{ text: system }] }, generationConfig: { temperature: 0.3, maxOutputTokens: 2048 } };
+  if (json) body.generationConfig.responseMimeType = 'application/json';
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body)
+  });
+  const j = await r.json();
+  if (!r.ok) throw Object.assign(new Error(j.error?.message || 'Gemini error'), { status: r.status });
+  return (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
+}
+
+async function callClaude({ system, messages, image }) {
+  const key = process.env.ANTHROPIC_API_KEY;
+  if (!key) throw new Error('ANTHROPIC_API_KEY не задан');
+  const model = process.env.CLAUDE_MODEL || 'claude-sonnet-5-5';
+  const msgs = messages.map((m, i) => {
+    if (image && i === messages.length - 1) {
+      return { role: 'user', content: [
+        { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: image } },
+        { type: 'text', text: m.content }
+      ] };
+    }
+    return { role: m.role === 'assistant' ? 'assistant' : 'user', content: m.content };
+  });
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+    body: JSON.stringify({ model, max_tokens: 1500, system, messages: msgs })
+  });
+  const j = await r.json();
+  if (!r.ok) throw Object.assign(new Error(j.error?.message || 'Claude error'), { status: r.status });
+  return (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
+}
+
+function ask(opts) {
+  return provider() === 'claude' ? callClaude(opts) : callGemini(opts);
+}
+
+function parseJson(text) {
+  const m = String(text).match(/\{[\s\S]*\}/);
+  if (!m) throw new Error('ИИ вернул не JSON');
+  return JSON.parse(m[0]);
+}
+
+function fail(res, e) {
+  console.error(e);
+  const code = e.status === 429 ? 429 : 500;
+  res.status(code).json({ error: code === 429 ? 'rate_limited' : 'ai_error' });
+}
+
+module.exports = { ANALYZE_PROMPT, CHAT_PROMPT, ask, parseJson, fail };
