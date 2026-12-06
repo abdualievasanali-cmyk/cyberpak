@@ -1,0 +1,7 @@
+{
+  "name": "cyberpak-leafdoc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CyberPak — определение болезней растений по фото",
+  "engines": { "node": ">=18" }
+}
