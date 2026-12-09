@@ -1,0 +1,14 @@
+{
+  "name": "CyberPak — LeafDoc",
+  "short_name": "CyberPak",
+  "description": "Өсімдік ауруын фотодан анықтайтын ЖИ көмекші",
+  "start_url": "/#check",
+  "display": "standalone",
+  "background_color": "#f2f7f0",
+  "theme_color": "#1f8a4c",
+  "lang": "kk",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

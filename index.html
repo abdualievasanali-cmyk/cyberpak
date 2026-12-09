@@ -2,322 +2,514 @@
 <html lang="kk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f8a4c">
 <title>CyberPak — LeafDoc</title>
-<meta name="description" content="CyberPak — өсімдік жапырағының фотосы арқылы ауруды анықтайтын жасанды интеллект қолданбасы.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 27C5 13 14 5 28 4c0 14-8 23-21 23z' fill='%232e8b4e'/%3E%3C/svg%3E">
+<meta name="description" content="CyberPak — өсімдік ауруын фотодан анықтайтын, аурулар энциклопедиясы мен бағбан күнтізбесі бар ЖИ көмекші.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f8a4c'/%3E%3Cpath d='M8 25C8 14 15 8 26 7c0 11-7 18-18 18z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: friendly plant clinic, confident and clear
-   IDEA: a greenhouse clinic — deep forest band with a white diagnosis card
-   PICTURE: the analyzer itself in the hero, with a drawn leaf under a scanning line
-   COLOUR and TYPE: forest green field, leaf green support, lime accent; Montserrat titles + Inter body
-   LAYOUT: header, forest hero with analyzer, result, steps, survey, tech, team, footer, floating chat */
-:root{color-scheme:light dark;
---bg:light-dark(#f5f9f4,#0b140e);--ink:light-dark(#0f2418,#e7f3ea);--mute:light-dark(#4d6556,#9db7a4);
---forest:#0f3a25;--leaf:light-dark(#2e8b4e,#4cc070);--leafd:light-dark(#22703d,#3aa65c);--lime:#c8f169;
---soft:light-dark(#e6f1e4,#14241a);--card:light-dark(#fff,#122019);--line:light-dark(#d4e4d1,#233b2b);--acc:light-dark(#d9482b,#ff7d5e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Montserrat,Inter,sans-serif;font-weight:800;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
-h2{font-size:clamp(26px,3.4vw,40px)}h3{font-size:18px;font-weight:700}
-.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.lead{color:var(--mute);max-width:62ch;font-size:17px}
-button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-html{scroll-padding-top:76px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* VOICE: friendly plant-care app, bright and calm
+   IDEA: a pocket plant clinic — check, look up, plan, ask
+   PICTURE: the scanner card on the home tab, ring gauge on the result
+   COLOUR and TYPE: leaf green, fresh mint ground, sun-yellow accent; Montserrat + Inter
+   LAYOUT: app shell, top bar, 4 tabs, bottom nav on phones, top tabs on desktop */
+:root{color-scheme:light;--bg:#f2f7f0;--card:#fff;--ink:#11261a;--mute:#5b7064;--line:#e1ebdd;
+--g:#1f8a4c;--gd:#176b3a;--mint:#e3f3e6;--sun:#ffc84a;--sunl:#fff4d6;--red:#e04f3a;--redl:#fde9e5;--amb:#e89a1c;--ambl:#fdf1dc;
+--r:22px;--sh:0 10px 30px -18px rgba(17,38,26,.35)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;font-weight:800;line-height:1.12;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(26px,4vw,36px)}h2{font-size:22px}h3{font-size:17px;font-weight:700}
+button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.mute{color:var(--mute)}.sm{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:20;background:var(--forest);color:#fff}
-.top .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font:800 20px Montserrat,sans-serif;color:#fff;text-decoration:none}
-.logo small{font:600 13px Inter,sans-serif;color:var(--lime)}
-.nav{display:flex;gap:4px 22px;margin-left:auto;flex-wrap:wrap;align-items:center}
-.nav a{color:#cfe3d5;text-decoration:none;font-weight:600;font-size:15px;padding:6px 0}
-.nav a:hover{color:#fff}
-.nav .cta{background:var(--lime);color:var(--forest);padding:8px 16px;border-radius:99px}
-.nav .cta:hover{color:var(--forest);filter:brightness(1.05)}
-@media(max-width:700px){.nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.nav a{flex:none}}
+.top{position:sticky;top:0;z-index:20;background:rgba(242,247,240,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px Montserrat,sans-serif;color:var(--ink);text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:11px;background:var(--g);display:grid;place-items:center}
+.logo small{display:block;font:600 11px Inter,sans-serif;color:var(--g);margin-top:-2px}
+.tabs{display:flex;gap:4px;margin-left:auto}
+.tab{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--mute);font-weight:600;font-size:15px;padding:10px 14px;border-radius:14px;min-height:44px}
+.tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-selected=true]{background:var(--mint);color:var(--g)}
+.tab:hover{color:var(--g)}
+.inst{margin-left:auto;border:0;background:var(--sun);color:#4a3200;font-weight:700;border-radius:12px;padding:8px 14px;min-height:40px}
+.inst+.tabs{margin-left:8px}
+.aboutL{margin-left:auto;color:var(--g);font-weight:700;font-size:14px;text-decoration:none;border:2px solid var(--mint);border-radius:12px;padding:8px 12px;white-space:nowrap}
+.inst+.aboutL{margin-left:8px}
+.aboutL+.tabs{margin-left:8px}
+main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
+.view{display:none;animation:fade .3s ease}.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+@media(max-width:760px){
+  .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+  .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -18px rgba(0,0,0,.3)}
+  .tab{flex-direction:column;gap:2px;font-size:11px;padding:6px 2px;flex:1;min-height:52px}
+  .inst{margin-left:auto}
+  .tab[aria-selected=true]{background:transparent}
+  .tab[aria-selected=true] svg{background:var(--mint);border-radius:12px;padding:3px;width:44px;height:28px}
+  main{padding-bottom:110px}
+}
 </style>
-<header class="top"><div class="wrap">
-  <a class="logo" href="#analyze"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27C5 13 14 5 28 4c0 14-8 23-21 23z" fill="#c8f169"/><path d="M6 26C12 19 18 13 25 7" stroke="#0f3a25" stroke-width="2" fill="none" stroke-linecap="round"/></svg>CyberPak <small>LeafDoc</small></a>
-  <nav class="nav" aria-label="Бөлімдер">
-    <a href="#how">Қалай жұмыс істейді</a><a href="#why">Неге қажет</a><a href="#tech">Технологиялар</a><a href="#team">Команда</a><a class="cta" href="#analyze">Тексеру</a>
+<header class="top"><div class="in">
+  <a class="logo" href="#check"><i><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27C6 13 15 6 28 5c0 13-8 22-22 22z" fill="#fff"/><path d="M7 26C13 19 19 13 25 8" stroke="#1f8a4c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></i><span>CyberPak<small>LeafDoc · өсімдік дәрігері</small></span></a>
+  <button class="inst" id="inst" hidden>Орнату</button>
+  <a class="aboutL" href="#about" aria-label="Жоба туралы">Жоба туралы</a>
+  <nav class="tabs" role="tablist" aria-label="Бөлімдер">
+    <button class="tab" role="tab" data-v="check" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 15c0-4 3-7 8-7 0 5-3 8-8 7z"/></svg>Тексеру</button>
+    <button class="tab" role="tab" data-v="garden" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6 13h12l-1.5 8h-9z"/><path d="M12 13V8M12 8c0-3 2-5 5-5 0 3-2 5-5 5zM12 9C12 6.5 10.3 5 8 5c0 2.5 1.7 4 4 4z"/></svg>Бағым</button>
+    <button class="tab" role="tab" data-v="wiki" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6M9 11h6"/></svg>Энциклопедия</button>
+    <button class="tab" role="tab" data-v="cal" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Күнтізбе</button>
+    <button class="tab" role="tab" data-v="chat" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/></svg>Чат</button>
   </nav>
 </div></header>
 
+<main>
+
 <style>
-.hero{background:var(--forest);color:#fff;position:relative;overflow:hidden;padding-bottom:clamp(48px,6vw,96px)}
-.hero::before{content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;max-width:780px;max-height:780px;border-radius:50%;background:radial-gradient(circle,#1d5c3a 0,transparent 65%);pointer-events:none}
-.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
-.hero h1{font-size:clamp(32px,4.6vw,54px)}
-.hero h1 em{font-style:normal;color:var(--lime)}
-.hero .lead{color:#bcd6c4}
-.hstats{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
-.hstats b{display:block;font:800 28px Montserrat,sans-serif;color:var(--lime)}
-.hstats span{color:#bcd6c4;font-size:14px}
-.scene{width:100%;max-width:420px;display:block;margin-top:26px}
-.scan{animation:sc 3.2s ease-in-out infinite}
-@keyframes sc{0%,100%{transform:translateY(0)}50%{transform:translateY(120px)}}
-.panel{background:var(--card);color:var(--ink);border-radius:26px;padding:clamp(18px,2.4vw,28px);box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
-.panel h2{font-size:22px;margin-bottom:14px}
-.drop{display:grid;place-items:center;align-content:center;text-align:center;gap:6px;min-height:240px;border:2px dashed var(--line);border-radius:18px;padding:18px;cursor:pointer;transition:border-color .2s,background .2s;position:relative;overflow:hidden;background:var(--soft)}
-.drop:hover,.drop.over{border-color:var(--leaf)}
-.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.hello{background:linear-gradient(150deg,#1f8a4c,#2fa760);color:#fff;border-radius:var(--r);padding:24px;position:relative;overflow:hidden;box-shadow:var(--sh)}
+.hello h1{color:#fff}.hello p{color:#dff3e4;margin:0 0 16px;max-width:42ch}
+.hello .pills{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.hello .pills span{background:rgba(255,255,255,.16);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+.hello svg.deco{position:absolute;right:-30px;bottom:-30px;width:220px;opacity:.18}
+.scan{display:flex;flex-direction:column}
+.drop{flex:1;display:grid;place-items:center;align-content:center;text-align:center;gap:6px;min-height:220px;border:2px dashed #bcd9c3;border-radius:18px;background:var(--mint);cursor:pointer;position:relative;overflow:hidden;padding:16px;transition:border-color .2s}
+.drop:hover,.drop.over{border-color:var(--g)}
+.drop .ic{width:64px;height:64px;border-radius:20px;background:#fff;display:grid;place-items:center;box-shadow:var(--sh)}
 .drop b{font-size:17px}.drop span{color:var(--mute);font-size:14px}
-.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.btn{min-height:50px;border-radius:14px;border:0;padding:0 22px;font-weight:700;font-size:16px}
-.go{background:var(--leaf);color:#fff;flex:1 1 180px}.go:hover:not(:disabled){background:var(--leafd)}
-.go:disabled{opacity:.45;cursor:not-allowed}
-.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}.ghost:disabled{opacity:.45;cursor:not-allowed}
-.note{font-size:13px;color:var(--mute);margin:12px 0 0}
-.tips{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.tips b{font-size:15px}.tips ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tips li{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.35}
-.tips svg{flex:none;width:30px;height:30px;padding:6px;border-radius:9px;background:var(--soft);fill:none;stroke:var(--leaf);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.spin{display:inline-block;width:16px;height:16px;border:3px solid var(--soft);border-top-color:var(--leaf);border-radius:50%;animation:r 1s linear infinite;vertical-align:-3px;margin-right:8px}
-@keyframes r{to{transform:rotate(360deg)}}
-@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.scene{display:none}}
-@media(max-width:480px){.tips ul{grid-template-columns:minmax(0,1fr)}}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop .beam{position:absolute;left:0;right:0;height:3px;background:var(--sun);box-shadow:0 0 18px 4px rgba(255,200,74,.7);top:0;display:none}
+.drop.busy .beam{display:block;animation:beam 1.6s ease-in-out infinite}
+@keyframes beam{0%,100%{top:4%}50%{top:94%}}
+.row{display:flex;gap:10px;margin-top:12px}
+.btn{min-height:50px;border-radius:15px;border:0;padding:0 20px;font-weight:700;font-size:16px}
+.go{background:var(--g);color:#fff;flex:1}.go:hover:not(:disabled){background:var(--gd)}.go:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:var(--mint);color:var(--g)}.ghost:disabled{opacity:.45}
+.status{font-size:13px;color:var(--mute);margin:10px 2px 0}
+.tips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.tip{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:18px;padding:14px;font-size:14px;line-height:1.35;box-shadow:var(--sh)}
+.tip svg{flex:none;width:36px;height:36px;padding:8px;border-radius:12px;background:var(--sunl);fill:none;stroke:#b07800;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.qk{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:0;border-radius:18px;padding:16px;box-shadow:var(--sh);color:var(--ink)}
+.qk i{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-style:normal;font:800 18px Montserrat}
+.qk b{display:block}.qk span{font-size:13px;color:var(--mute)}
+.qk:hover{outline:2px solid var(--mint)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.tips{grid-template-columns:repeat(2,minmax(0,1fr))}.quick{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band hero" id="analyze"><div class="wrap hgrid">
-  <div>
-    <h1>Өсімдігіңіз ауырып тұр ма? <em>Бір фото</em> жеткілікті.</h1>
-    <p class="lead">CyberPak жапырақ суретін жасанды интеллектпен талдап, ауруды, сенімділік пайызын, белгілерін, емдеу және алдын алу кеңестерін қазақ тілінде береді.</p>
-    <div class="hstats">
-      <div><b>~10 сек</b><span>талдау уақыты</span></div>
-      <div><b>3 кеңес</b><span>белгілер · емдеу · алдын алу</span></div>
-      <div><b>Тегін</b><span>тіркелусіз</span></div>
+<section class="view on" id="v-check" role="tabpanel">
+  <div class="hero">
+    <div class="hello">
+      <h1>Өсімдігіңіз ауырып тұр ма?</h1>
+      <p>Жапырақты суретке түсіріңіз — ЖИ бірнеше секундта ауруды, оның қауіптілігін және емдеу жолын айтады.</p>
+      <div class="pills"><span>Қазақ тілінде</span><span>Тегін</span><span>Тіркелусіз</span></div>
+      <svg class="deco" viewBox="0 0 100 100" aria-hidden="true"><path d="M10 90C10 40 40 12 92 8c0 52-30 82-82 82z" fill="#fff"/></svg>
     </div>
-    <svg class="scene" viewBox="0 0 420 210" aria-hidden="true">
-      <defs><linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd46d"/><stop offset="1" stop-color="#2e8b4e"/></linearGradient>
-      <radialGradient id="sp"><stop offset="0" stop-color="#f4f1e6"/><stop offset="1" stop-color="#f4f1e6" stop-opacity="0"/></radialGradient>
-      <clipPath id="cl"><rect x="30" y="16" width="250" height="180" rx="18"/></clipPath></defs>
-      <rect x="30" y="16" width="250" height="180" rx="18" fill="#164a30"/>
-      <g clip-path="url(#cl)">
-        <path d="M60 180C80 80 160 34 258 36c-8 96-80 148-198 144z" fill="url(#lf)"/>
-        <path d="M64 176C120 130 180 90 250 44" stroke="#e8f5e0" stroke-width="3" fill="none" opacity=".8"/>
-        <g stroke="#e8f5e0" stroke-width="1.5" opacity=".5" fill="none"><path d="M110 138l-10-30M140 116l-6-38M170 98l2-36M200 80l12-28M130 126l40 14M160 106l46 10M190 88l44 4"/></g>
-        <g fill="url(#sp)"><circle cx="140" cy="110" r="16"/><circle cx="185" cy="88" r="12"/><circle cx="115" cy="145" r="10"/></g>
-        <g class="scan"><rect x="30" y="30" width="250" height="3" fill="#c8f169"/><rect x="30" y="33" width="250" height="30" fill="#c8f169" opacity=".12"/></g>
-      </g>
-      <g stroke="#c8f169" stroke-width="3" fill="none" stroke-linecap="round"><path d="M40 46V28h18M270 46V28h-18M40 166v18h18M270 166v18h-18"/></g>
-      <g transform="translate(262 112)"><rect width="148" height="84" rx="16" fill="#fff"/>
-        <text x="16" y="28" font-family="Inter" font-weight="600" font-size="12" fill="#4d6556">Ұнтақ тәрізді көгеру</text>
-        <text x="16" y="56" font-family="Montserrat" font-weight="800" font-size="22" fill="#2e8b4e">93%</text>
-        <rect x="16" y="66" width="116" height="7" rx="3.5" fill="#e6f1e4"/><rect x="16" y="66" width="108" height="7" rx="3.5" fill="#2e8b4e"/></g>
-    </svg>
-  </div>
-  <div class="panel">
-    <h2>Жапырақты тексеру</h2>
-    <label class="drop" id="drop" for="file">
-      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="var(--leaf)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>
-      <b>Фото түсіру немесе таңдау</b>
-      <span>JPG / PNG · немесе суретті осында сүйреңіз</span>
-      <img id="prev" alt="Жүктелген жапырақ суреті" hidden>
-    </label>
-    <input id="file" type="file" accept="image/*" hidden>
-    <div class="row">
-      <button class="btn go" id="go" disabled>Талдау</button>
-      <button class="btn ghost" id="reset" disabled>Қайта</button>
-    </div>
-    <p class="note" id="status">Нәтиже — ЖИ болжамы, маман кеңесін алмастырмайды.</p>
-    <div class="tips">
-      <b>Дұрыс фото түсіру кеңестері</b>
-      <ul>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Күндізгі жарықта, көлеңкесіз</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 19 5c0 9-6 14-14 14z"/></svg>Бір жапырақ кадрдың көп бөлігінде</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="10" r="2"/><circle cx="15" cy="14" r="1.5"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Дақтар мен жабын анық көрінсін</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg>Телефонды қозғалтпаңыз</li>
-      </ul>
+    <div class="card scan">
+      <label class="drop" id="drop" for="file">
+        <span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f8a4c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg></span>
+        <b>Фото түсіру немесе таңдау</b>
+        <span>JPG / PNG · суретті осында сүйреуге болады</span>
+        <img id="prev" alt="Жүктелген жапырақ" hidden><div class="beam"></div>
+      </label>
+      <input id="file" type="file" accept="image/*" hidden>
+      <div class="row"><button class="btn go" id="go" disabled>Талдау</button><button class="btn ghost" id="reset" disabled>Қайта</button></div>
+      <p class="status" id="status">Нәтиже — ЖИ болжамы, маман кеңесін алмастырмайды.</p>
     </div>
   </div>
-</div></section>
 
 <style>
-#result{display:none;margin-top:calc(-1*clamp(24px,3vw,48px));position:relative}#result.on{display:block}
-.rcard{max-width:980px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,34px);box-shadow:0 20px 50px -30px rgba(15,58,37,.4)}
-.tag{display:inline-block;padding:5px 12px;border-radius:99px;font-weight:700;font-size:14px}
-.tag.ok{background:var(--soft);color:var(--leaf)}.tag.bad{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
-.rcard h2{margin:12px 0 4px}
-.conf{margin:20px 0 6px;display:flex;justify-content:space-between;font-weight:700}
-.bar{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--leaf);border-radius:99px;width:0;transition:width .9s ease}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
-.box{background:var(--soft);border-radius:18px;padding:18px}
-.box h3{color:var(--leafd)}.box ul{margin:0;padding-left:18px}.box li{margin:6px 0}
-.warn{margin-top:16px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--acc) 12%,transparent)}
-.ract{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+#result{display:none;margin-top:20px}#result.on{display:block}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.ring{width:132px;height:132px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .bg{stroke:var(--mint)}.ring .fg{stroke:var(--g);stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 28px Montserrat}
+.ring small{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:11px;color:var(--mute)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.bd{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
+.bd.ok{background:var(--mint);color:var(--g)}.bd.mid{background:var(--ambl);color:#9a6200}.bd.hi{background:var(--redl);color:var(--red)}
+.bd.n{background:#eef2ee;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.box{border-radius:18px;padding:16px}
+.box.s{background:#f5f8f4}.box.t{background:var(--mint)}.box.p{background:var(--sunl)}
+.box h3{display:flex;align-items:center;gap:8px}.box ul{margin:0;padding-left:18px}.box li{margin:5px 0}
+.warn{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--ambl)}
+.ract{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .ract p{margin:0;flex:1 1 200px;font-weight:600}
-.fbb{min-height:44px;border-radius:12px;padding:0 18px;font-weight:700;border:2px solid var(--line);background:transparent;color:var(--ink)}
-.fbb.yes:hover,.fbb.yes.sel{border-color:var(--leaf);color:var(--leaf)}
-.fbb.no:hover,.fbb.no.sel{border-color:var(--acc);color:var(--acc)}
-.fbb:disabled{cursor:default}
-.askbtn{min-height:44px;border-radius:12px;padding:0 18px;font-weight:700;border:0;background:var(--forest);color:var(--lime)}
-@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.pill{min-height:44px;border-radius:13px;padding:0 16px;font-weight:700;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.pill.yes.sel,.pill.yes:hover{border-color:var(--g);color:var(--g)}.pill.no.sel,.pill.no:hover{border-color:var(--red);color:var(--red)}
+.pill.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill:disabled{cursor:default}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr);justify-items:start}.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="result" aria-live="polite" style="padding-top:0"><div class="rcard" id="rbody"></div></section>
+  <div class="card" id="result" aria-live="polite"></div>
 
-<style>
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:28px 0 0;padding:0;list-style:none;counter-reset:s}
-.steps li{counter-increment:s;padding:0 16px 0 0;position:relative}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--forest);color:var(--lime);font:800 17px Montserrat,sans-serif;margin-bottom:12px;position:relative;z-index:1}
-.steps li::after{content:"";position:absolute;top:21px;left:44px;right:0;height:2px;background:var(--line)}
-.steps li:last-child::after{display:none}
-.steps b{display:block;margin-bottom:4px}.steps span{color:var(--mute);font-size:15px}
-.acc{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center}
-.acc h3{margin:0 0 4px}.acc p{margin:0;color:var(--mute)}
-.accN{text-align:right}.accN b{display:block;font:800 clamp(28px,3vw,40px) Montserrat,sans-serif;color:var(--leaf)}
-.accN span{color:var(--mute);font-size:14px;white-space:nowrap}
-.acc .bar{grid-column:1/-1;margin-top:8px}
-@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr);gap:18px}.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding:0}.steps li::before{grid-row:span 2;margin:0}.steps li::after{display:none}}
-@media(max-width:520px){.acc{grid-template-columns:minmax(0,1fr)}.accN{text-align:left}}
-</style>
-<section class="band" id="how"><div class="wrap">
-  <h2>Жүйе 5 қадаммен жұмыс істейді</h2>
-  <p class="lead">Пайдаланушыдан тек бір фото қажет — қалғанын жасанды интеллект атқарады.</p>
-  <ol class="steps">
-    <li><b>Сайтты ашады</b><span>Телефоннан немесе компьютерден.</span></li>
-    <li><b>Фото жүктейді</b><span>Ауру жапырақтың суретін таңдайды не түсіреді.</span></li>
-    <li><b>Сурет өңделеді</b><span>Кішірейтіліп, ЖИ моделіне жіберіледі.</span></li>
-    <li><b>ЖИ талдайды</b><span>Ауруды және сенімділік пайызын анықтайды.</span></li>
-    <li><b>Кеңес алады</b><span>Белгілері, емдеу, алдын алу + ЖИ-ге сұрақ.</span></li>
-  </ol>
-  <div class="acc">
-    <div><h3>ЖИ дәлдігі — пайдаланушылар бағасы</h3>
-    <p>Әр нәтиженің астында «Дұрыс» немесе «Қате» деп белгілеуге болады. Сенімділік төмен болса, жүйе басқа фото немесе маманға көрсетуді ұсынады.</p></div>
-    <div class="accN"><b id="accPct">—</b><span id="accCnt">әзірге баға жоқ</span></div>
-    <div class="bar"><i id="accBar"></i></div>
+  <div class="tips">
+    <div class="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Күндізгі жарықта түсіріңіз</div>
+    <div class="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 19 5c0 9-6 14-14 14z"/></svg>Бір жапырақ — бүкіл кадр</div>
+    <div class="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="10" r="2"/><circle cx="15" cy="14" r="1.5"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Дақтар анық көрінсін</div>
+    <div class="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg>Телефонды қозғалтпаңыз</div>
   </div>
-</div></section>
-
-<style>
-.alt{background:var(--soft)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0 36px}
-.stat{background:var(--card);border-radius:20px;padding:20px}
-.stat b{display:block;font:800 clamp(28px,3vw,40px) Montserrat,sans-serif;color:var(--leaf)}
-.stat span{color:var(--mute);font-size:15px}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:20px;overflow:hidden}
-th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:var(--forest);color:#fff;font-size:14px}
-tr:last-child td{border-bottom:0}
-tr.us td{background:color-mix(in srgb,var(--lime) 30%,transparent);font-weight:600}
-@media(max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;color:var(--mute)}}
-</style>
-<section class="band alt" id="why"><div class="wrap">
-  <h2>Неге бұл қажет?</h2>
-  <p class="lead">Жобаның қажеттілігін анықтау үшін 6 адам арасында сауалнама жүргіздік.</p>
-  <div class="stats">
-    <div class="stat"><b>83,3%</b><span>өсімдігінің ауырғанын немесе солғанын көрген</span></div>
-    <div class="stat"><b>50%</b><span>фотодан ауруды анықтайтын қолданбаны пайдалануға дайын</span></div>
-    <div class="stat"><b>33,3%</b><span>қолдануды мүмкін деп санайды</span></div>
-    <div class="stat"><b>50%</b><span>үшін ең маңызды функция — емдеу кеңесі</span></div>
+  <div class="quick">
+    <button class="qk" data-go="garden"><i style="background:#fde9e5;color:#c0392b" id="qkG">0</i><span><b>Менің бағым</b><span id="qkGs">Өсімдіктеріңіз бен емдеу жоспары</span></span></button>
+    <button class="qk" data-go="wiki"><i style="background:var(--mint);color:var(--g)">Э</i><span><b>Аурулар энциклопедиясы</b><span>14 жиі кездесетін ауру мен зиянкес</span></span></button>
+    <button class="qk" data-go="cal"><i style="background:var(--sunl);color:#b07800" id="qkMonth">12</i><span><b>Бағбан күнтізбесі</b><span id="qkTask">Осы айда не істеу керек</span></span></button>
+    <button class="qk" data-go="chat"><i style="background:#e8eefc;color:#3b5bd8">ЖИ</i><span><b>ЖИ-ден сұрау</b><span>Күтім, суару, тыңайтқыш</span></span></button>
   </div>
-  <h3>Ұқсас қолданбалармен салыстыру</h3>
-  <table class="stack">
-    <thead><tr><th>Қолданба</th><th>Не істейді</th><th>Кемшілігі / артықшылығы</th></tr></thead>
-    <tbody>
-      <tr><td>Plantix</td><td>Аурулар мен зиянкестерді фотодан анықтайды</td><td>Негізінен ауыл шаруашылығына бағытталған, қазақ тілі жоқ</td></tr>
-      <tr><td>Agrio</td><td>Ауруларды, зиянкестерді, қоректік заттардың жетіспеушілігін анықтайды</td><td>Кейбір функциялары ақылы</td></tr>
-      <tr><td>PictureThis</td><td>Өсімдікті таниды, ауруын анықтайды, күтім кеңесін береді</td><td>Толық мүмкіндіктері ақылы</td></tr>
-      <tr class="us"><td>CyberPak</td><td>Ауру + сенімділік % + емдеу, алдын алу + ЖИ-мен сөйлесу</td><td>Қазақ тілінде, тегін, қарапайым интерфейс</td></tr>
-    </tbody>
-  </table>
-</div></section>
-
 <style>
-.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
-.t{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
-.t h3{margin-bottom:6px}.t p{margin:0;color:var(--mute)}
-.t.now{border:2px solid var(--leaf)}
-.lbl{display:inline-block;font-size:13px;font-weight:700;color:var(--leaf);margin-bottom:8px}
-.lbl.plan{color:var(--mute)}
-@media(max-width:820px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.acc{margin-top:12px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.acc .meter{flex:1 1 200px;height:10px;background:var(--mint);border-radius:99px;overflow:hidden}
+.acc .meter i{display:block;height:100%;width:0;background:var(--g);border-radius:99px;transition:width .8s}
+.acc b{font:800 22px Montserrat;color:var(--g)}
 </style>
-<section class="band" id="tech"><div class="wrap">
-  <h2>Технологиялар</h2>
-  <p class="lead">Прототипте суретті талдау үшін дайын vision ЖИ моделі API арқылы қосылған. Келесі кезеңде PlantVillage деректерінде үйретілген өз CNN моделімізге көшу жоспарланған.</p>
-  <div class="tgrid">
-    <div class="t now"><span class="lbl">Прототипте</span><h3>HTML, CSS, JavaScript</h3><p>Веб-сайт, телефонда да ыңғайлы ашылады.</p></div>
-    <div class="t now"><span class="lbl">Прототипте</span><h3>Vision ЖИ моделі</h3><p>Суретті талдап, өсімдік, ауру, сенімділік және кеңестерді JSON түрінде қайтарады.</p></div>
-    <div class="t now"><span class="lbl">Прототипте</span><h3>Сервер + чат</h3><p>Серверлік функциялар API кілтін жасырады; ЖИ-чат пайдаланушы сұрақтарына жауап береді.</p></div>
-    <div class="t"><span class="lbl plan">Жоспарда</span><h3>Python + Streamlit</h3><p>Өз моделімізге арналған интерфейс.</p></div>
-    <div class="t"><span class="lbl plan">Жоспарда</span><h3>CNN: MobileNet / ResNet</h3><p>Суреттерді ауру санаттарына жіктейтін нейрондық желі.</p></div>
-    <div class="t"><span class="lbl plan">Жоспарда</span><h3>PlantVillage</h3><p>Сау және ауру жапырақтарының ашық деректер базасы.</p></div>
-  </div>
-</div></section>
+  <div class="card acc"><span><b id="accPct">—</b></span><span class="sm"><strong>ЖИ дәлдігі</strong> · <span class="mute" id="accCnt">пайдаланушы бағалары әзірге жоқ</span></span><div class="meter"><i id="accBar"></i></div></div>
+</section>
 
 <style>
-.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
-.m{background:var(--card);border-radius:20px;padding:20px;display:flex;gap:12px;align-items:center}
-.av{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--forest);color:var(--lime);font:800 16px Montserrat,sans-serif}
-.m b{display:block;line-height:1.3}.m span{color:var(--mute);font-size:14px}
-@media(max-width:980px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.team{grid-template-columns:minmax(0,1fr)}}
-footer{background:var(--forest);color:#bcd6c4;font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer b{color:#fff}
+.gtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-bottom:14px}
+.gstats{display:flex;gap:10px;flex-wrap:wrap}
+.gs{background:#fff;border-radius:16px;padding:10px 14px;box-shadow:var(--sh);min-width:96px}
+.gs b{display:block;font:800 22px Montserrat;color:var(--g)}.gs span{font-size:12px;color:var(--mute)}
+.badges2{display:flex;gap:10px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}
+.bdg{flex:none;width:118px;background:#fff;border-radius:18px;padding:12px;text-align:center;box-shadow:var(--sh)}
+.bdg i{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:var(--sunl);font-style:normal;font:800 18px Montserrat;color:#b07800}
+.bdg b{display:block;font-size:13px;line-height:1.25}.bdg span{font-size:11px;color:var(--mute)}
+.bdg.lock{opacity:.45;filter:grayscale(1)}
+.plants{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.pc{background:#fff;border:0;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;text-align:left;padding:0;color:var(--ink);display:flex;flex-direction:column}
+.pc .ph{height:140px;background:var(--mint) center/cover no-repeat;position:relative}
+.pc .ph .bd{position:absolute;left:12px;top:12px}
+.pc .bo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.pc h3{margin:0}.pc p{margin:0;font-size:14px;color:var(--mute)}
+.prog{height:8px;border-radius:99px;background:var(--mint);overflow:hidden}.prog i{display:block;height:100%;background:var(--g);border-radius:99px}
+.next{font-size:13px;font-weight:600;color:var(--g)}
+.gempty{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:34px 20px;text-align:center}
+.gempty svg{width:72px;height:72px}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.ba figure{margin:0;background:#f5f8f4;border-radius:16px;overflow:hidden}
+.ba img{width:100%;height:140px;object-fit:cover;display:block}
+.ba figcaption{padding:8px 10px;font-size:13px}
+.plan label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer}
+.plan input{width:22px;height:22px;accent-color:var(--g);flex:none}
+.plan input:checked~span{text-decoration:line-through;color:var(--mute)}
+.plan small{display:block;font-size:12px;color:var(--mute);text-decoration:none}
+.plan .late small{color:var(--red);font-weight:700}
+.nm{width:100%;min-height:46px;border-radius:14px;border:2px solid var(--line);padding:0 12px;font:700 20px Montserrat;color:var(--ink)}
+.nm:focus{border-color:var(--g);outline:none}
+.brow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.danger{color:var(--red)!important;border-color:var(--redl)!important}
+@media(max-width:760px){.gtop{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band alt" id="team"><div class="wrap">
-  <h2>Команда CyberPak</h2>
-  <p class="lead">РПЗС 25-3 тобы · «Жасанды интеллект негіздері» пәні бойынша емтихандық жоба.</p>
-  <div class="team">
-    <div class="m"><div class="av">ЕД</div><div><b>Есбол Даулет</b><span>Капитан</span></div></div>
-    <div class="m"><div class="av">БН</div><div><b>Бакиров Нұркен</b><span>Прототипті көрсетеді</span></div></div>
-    <div class="m"><div class="av">МЕ</div><div><b>Мамыржан Ернұр</b><span>Жобаны таныстырады</span></div></div>
-    <div class="m"><div class="av">ӘА</div><div><b>Абдуәди Асанәли</b><span>Команда мүшесі</span></div></div>
-  </div>
-</div></section>
-<footer class="band" style="padding-block:28px"><div class="wrap"><span><b>CyberPak · LeafDoc</b> © 2026</span><span>Күрделі жағдайда агрономға немесе маманға жүгініңіз.</span></div></footer>
+<section class="view" id="v-garden" role="tabpanel">
+  <div class="gtop"><div><h1>Менің бағым</h1><p class="mute" style="margin:0">Тексерілген өсімдіктер, емдеу жоспары және «бұрын / кейін» тарихы. Деректер осы құрылғыда сақталады.</p></div>
+  <div class="gstats"><div class="gs"><b id="sPl">0</b><span>өсімдік</span></div><div class="gs"><b id="sCh">0</b><span>тексеру</span></div><div class="gs"><b id="sTd">0</b><span>орындалған іс</span></div></div></div>
+  <h3>Жетістіктер</h3>
+  <div class="badges2" id="badges"></div>
+  <div class="plants" id="plants"></div>
+</section>
 
 <style>
-.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 16px;border-radius:99px;border:0;background:var(--forest);color:#fff;font-weight:700;box-shadow:0 14px 30px -10px rgba(0,0,0,.45)}
-.fab svg{width:26px;height:26px;fill:var(--lime)}
-.fab.hide{display:none}
-.cw{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:31;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100dvh - 32px));background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.5);display:none;flex-direction:column;overflow:hidden}
-.cw.on{display:flex}
-.cwh{background:var(--forest);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
-.cwh .av{width:40px;height:40px;font-size:14px;background:var(--lime);color:var(--forest)}
-.cwh b{display:block}.cwh span{font-size:13px;color:#bcd6c4}
-.cwh button{margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1}
-.ctx{margin:0;padding:8px 16px;font-size:13px;background:var(--soft);color:var(--mute);display:none}
-.ctx.on{display:block}
+.whead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.search{position:relative;flex:1 1 280px;max-width:420px}
+.search input{width:100%;min-height:50px;border-radius:16px;border:2px solid var(--line);background:#fff;padding:0 16px 0 44px;font-size:16px;color:var(--ink)}
+.search input:focus{border-color:var(--g);outline:none}
+.search svg{position:absolute;left:14px;top:15px;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chip{flex:none;border:0;border-radius:99px;padding:9px 16px;background:#fff;color:var(--ink);font-weight:600;font-size:14px;box-shadow:var(--sh);min-height:40px}
+.chip[aria-pressed=true]{background:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.dz{background:#fff;border:0;border-radius:var(--r);padding:18px;text-align:left;box-shadow:var(--sh);color:var(--ink);display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.dz:hover{transform:translateY(-2px)}
+.dz .em{width:48px;height:48px;border-radius:16px;display:grid;place-items:center}
+.dz h3{margin:4px 0 0}.dz p{margin:0;font-size:14px;color:var(--mute)}
+.dz .crops{font-size:13px;color:var(--g);font-weight:600}
+.seg{display:inline-flex;background:#fff;border-radius:16px;padding:4px;box-shadow:var(--sh);margin-bottom:14px}
+.sg{border:0;background:transparent;border-radius:12px;padding:10px 16px;font-weight:700;color:var(--mute);min-height:42px}
+.sg[aria-pressed=true]{background:var(--g);color:#fff}
+.care{margin-top:14px}.care .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.cr{display:flex;gap:12px;align-items:flex-start;background:#f5f8f4;border-radius:16px;padding:12px}
+.cr i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-style:normal}
+.cr i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cr b{display:block;font-size:13px;color:var(--mute)}.cr span{font-size:14.5px}
+@media(max-width:600px){.care .rows{grid-template-columns:minmax(0,1fr)}}
+.empty{text-align:center;padding:40px 10px;color:var(--mute)}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(17,38,26,.45);display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal.on{display:flex}
+.sheet{background:#fff;width:min(680px,100%);max-height:88dvh;overflow-y:auto;border-radius:26px 26px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:761px){.modal{align-items:center}.sheet{border-radius:26px}}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.sheet .x{float:right;width:44px;height:44px;border-radius:50%;border:0;background:#f1f5f0;font-size:22px}
+.sheet .lat{font-style:italic;color:var(--mute);margin:-4px 0 10px}
+.sheet section{margin-top:14px}
+.sheet ul{margin:6px 0 0;padding-left:20px}.sheet li{margin:4px 0}
+</style>
+<section class="view" id="v-wiki" role="tabpanel">
+  <div class="whead">
+    <div><h1>Аурулар энциклопедиясы</h1><p class="mute" style="margin:0">Белгілері, емдеуі және алдын алу — бір жерде.</p></div>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q2" type="search" placeholder="Іздеу: фитофтороз, дақ, сарғаю…" aria-label="Ауруды іздеу"></label>
+  </div>
+  <div class="seg" role="tablist"><button class="sg" data-s="dz" aria-pressed="true">Аурулар</button><button class="sg" data-s="care" aria-pressed="false">Күтім кеңесшісі</button></div>
+  <div id="segDz"><div class="chips" id="chips"></div><div class="grid" id="grid"></div></div>
+  <div id="segCare" hidden>
+    <div class="card"><h2>Кез келген өсімдіктің күтімі</h2><p class="mute" style="margin-top:0">Атауын жазыңыз — ЖИ суару, жарық, температура және тыңайту кеңесін береді.</p>
+    <form class="ask" id="careF" style="padding:0;border:0"><input id="careQ" placeholder="Мысалы: монстера, орхидея, қызанақ…" autocomplete="off" aria-label="Өсімдік атауы" maxlength="60"><button aria-label="Іздеу"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
+    <div class="chips" id="careChips" style="margin-top:12px"></div></div>
+    <div id="careRes"></div>
+  </div>
+</section>
+
+<style>
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
+.mo{background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--sh);border:2px solid transparent}
+.mo.now{border-color:var(--sun);background:linear-gradient(180deg,var(--sunl),#fff 60%)}
+.mo h3{display:flex;justify-content:space-between;align-items:center}
+.mo .tag{font:700 11px Inter;background:var(--sun);color:#5a3d00;border-radius:99px;padding:3px 10px}
+.mo .sea{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.mo label{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:14.5px;cursor:pointer}
+.mo input{width:20px;height:20px;accent-color:var(--g);flex:none;margin-top:1px}
+.mo input:checked+span{color:var(--mute);text-decoration:line-through}
+.nowcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--g);color:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.nowcard h2{color:#fff;margin:0}.nowcard p{margin:4px 0 0;color:#dff3e4}
+.nowcard .big{font:800 44px Montserrat;color:var(--sun)}
+</style>
+<section class="view" id="v-cal" role="tabpanel">
+  <h1>Бағбан күнтізбесі</h1>
+  <p class="mute" style="margin-top:0">Қазақстан климатына арналған жалпы кеңестер. Орындалғанын белгілеңіз — белгілер осы құрылғыда сақталады.</p>
+  <div class="nowcard"><div><h2 id="nowTitle">Осы ай</h2><p id="nowSub">Басты 3 іс</p></div><div class="big" id="nowPct">0%</div></div>
+  <div class="cal" id="cal"></div>
+</section>
+
+<style>
+.chatbox{display:flex;flex-direction:column;height:calc(100dvh - 190px);min-height:420px;padding:0;overflow:hidden}
+.chh{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.chh i{width:42px;height:42px;border-radius:14px;background:var(--g);color:#fff;display:grid;place-items:center;font:800 14px Montserrat;font-style:normal}
+.chh b{display:block}.chh span{font-size:13px;color:var(--mute)}
+.ctx{margin:0;padding:8px 18px;font-size:13px;background:var(--sunl);display:none}.ctx.on{display:block}
 .msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.msg{padding:10px 14px;border-radius:16px;max-width:88%;white-space:pre-wrap;line-height:1.5;font-size:15px}
-.msg.u{align-self:flex-end;background:var(--leaf);color:#fff;border-bottom-right-radius:4px}
-.msg.a{align-self:flex-start;background:var(--soft);border-bottom-left-radius:4px}
-.qs{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px}
-.qs button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;font-size:14px;min-height:40px}
-.qs button:hover{border-color:var(--leaf);color:var(--leaf)}
+.msg{padding:10px 14px;border-radius:18px;max-width:82%;white-space:pre-wrap;line-height:1.5;font-size:15px}
+.msg.u{align-self:flex-end;background:var(--g);color:#fff;border-bottom-right-radius:6px}
+.msg.a{align-self:flex-start;background:#f1f6ef;border-bottom-left-radius:6px}
+.qs{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+.qs button{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:8px 14px;font-size:14px;min-height:40px}
+.qs button:hover{border-color:var(--g);color:var(--g)}
 .ask{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
-.ask input{flex:1;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:16px Inter,sans-serif}
-.ask input:focus{border-color:var(--leaf);outline:none}
-.ask button{width:48px;height:48px;border-radius:14px;border:0;background:var(--leaf);display:grid;place-items:center}
-.ask button svg{width:22px;height:22px;fill:#fff}
-.ask button:disabled{opacity:.5}
+.ask input{flex:1;min-height:50px;border-radius:16px;border:2px solid var(--line);padding:0 14px;font-size:16px;color:var(--ink)}
+.ask input:focus{border-color:var(--g);outline:none}
+.ask button{width:50px;height:50px;border-radius:16px;border:0;background:var(--g);display:grid;place-items:center}
+.ask button svg{width:22px;height:22px;fill:#fff}.ask button:disabled{opacity:.5}
+.ask .mic{background:var(--mint)}.ask .mic.rec{background:var(--redl);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(224,79,58,.15)}}
+@media(max-width:760px){.chatbox{height:calc(100dvh - 200px)}.msg{max-width:92%}}
 </style>
-<button class="fab" id="fab" aria-label="ЖИ көмекшісін ашу"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2z"/></svg>ЖИ-ден сұрау</button>
-<div class="cw" id="cw" role="dialog" aria-label="ЖИ көмекшісі">
-  <div class="cwh"><div class="av">ЖИ</div><div><b>LeafDoc көмекшісі</b><span>Өсімдік күтімі бойынша сұрақтар</span></div><button id="cwx" aria-label="Жабу">×</button></div>
-  <p class="ctx" id="ctx"></p>
-  <div class="msgs" id="msgs"><div class="msg a">Сәлеметсіз бе! Мен өсімдік аурулары мен күтімі туралы сұрақтарға жауап беремін. Жапырақты тексерсеңіз, сол диагноз бойынша да кеңес беремін.</div></div>
-  <div class="qs" id="qs"></div>
-  <form class="ask" id="ask"><input id="q" placeholder="Сұрағыңызды жазыңыз…" autocomplete="off" aria-label="Сұрақ" maxlength="1000"><button id="send" aria-label="Жіберу"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
-</div>
+<section class="view" id="v-chat" role="tabpanel">
+  <div class="card chatbox">
+    <div class="chh"><i>ЖИ</i><div><b>LeafDoc көмекшісі</b><span>Өсімдік аурулары мен күтімі бойынша сұрақтар</span></div></div>
+    <p class="ctx" id="ctx"></p>
+    <div class="msgs" id="msgs"><div class="msg a">Сәлеметсіз бе! Мен өсімдік аурулары, суару, тыңайтқыш және зиянкестер туралы сұрақтарға жауап беремін. Жапырақты тексерсеңіз немесе энциклопедиядан ауру таңдасаңыз, соны ескеріп кеңес беремін.</div></div>
+    <div class="qs" id="qs"></div>
+    <form class="ask" id="ask"><button type="button" class="mic" id="mic" aria-label="Дауыспен айту" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z" fill="none" stroke="#1f8a4c" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="#1f8a4c" stroke-width="2" stroke-linecap="round"/></svg></button><input id="q" placeholder="Сұрағыңызды жазыңыз…" autocomplete="off" aria-label="Сұрақ" maxlength="1000"><button id="send" aria-label="Жіберу"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
+  </div>
+</section>
+
+<style>
+.ab-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--ink);color:#eaf4ec;border-radius:var(--r);padding:28px;box-shadow:var(--sh)}
+.ab-hero h1{color:#fff}.ab-hero p{color:#bcd6c4;margin:0}
+.ab-hero .qr{background:#fff;border-radius:18px;padding:10px;text-align:center}.ab-hero .qr b{display:block;color:var(--ink);font-size:13px}
+.ab{margin-top:20px}.ab h2{margin-bottom:12px}
+.bars .b{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:12px;align-items:center;margin:12px 0}
+.bars .b span{font-size:15px}.bars .t{height:14px;background:var(--mint);border-radius:99px;overflow:hidden;grid-column:1/-1}
+.bars .t i{display:block;height:100%;background:var(--g);border-radius:99px}
+.bars .b strong{font:800 20px Montserrat;color:var(--g);text-align:right}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{background:var(--mint);font-size:13px}
+.cmp tr.us td{background:var(--sunl);font-weight:600}
+.fl{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.fl div{flex:1 1 150px;background:#f5f8f4;border-radius:16px;padding:14px}
+.fl div.ai{background:var(--ink);color:#fff}.fl div.ai span{color:#bcd6c4}
+.fl b{display:block}.fl span{font-size:13px;color:var(--mute)}
+.fl i{align-self:center;color:var(--g);font-style:normal;font-weight:800}
+.tech{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tech div{background:#f5f8f4;border-radius:14px;padding:12px 14px}.tech b{display:block}.tech span{font-size:13px;color:var(--mute)}
+.tech .pl{opacity:.7;border:1px dashed var(--line);background:#fff}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.team div{display:flex;gap:12px;align-items:center;background:#f5f8f4;border-radius:16px;padding:12px}
+.team i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:800 14px Montserrat;font-style:normal}
+.team span{font-size:13px;color:var(--mute);display:block}
+@media(max-width:760px){.ab-hero{grid-template-columns:minmax(0,1fr)}.cmp{font-size:13px}.fl i{transform:rotate(90deg);flex-basis:100%;text-align:center}}
+</style>
+<section class="view" id="v-about" role="tabpanel">
+  <div class="ab-hero"><div><p style="color:var(--sun);font-weight:700;margin-bottom:6px">«Жасанды интеллект негіздері» · РПЗС 25-3</p><h1>CyberPak жобасы туралы</h1><p>Өсімдік жапырағының фотосы бойынша ауруды анықтап, қазақ тілінде емдеу жоспары мен кеңес беретін ЖИ көмекші.</p></div>
+  <div class="qr"><svg viewBox="0 0 37 37" width="200" height="200" role="img" aria-label="cyberpak.vercel.app QR-коды"><rect width="37" height="37" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM32 13h1v1h-1zM4 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM22 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM14 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM4 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM32 17h1v1h-1zM5 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM5 20h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM22 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM30 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM27 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM17 31h1v1h-1zM20 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM17 32h1v1h-1zM20 32h1v1h-1zM22 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1z" fill="#11261a"/></svg><b>Телефоннан ашу</b></div></div>
+
+  <div class="card ab"><h2>Мәселе және сауалнама (6 адам)</h2><p class="mute" style="margin-top:0">Үй өсімдіктерін өсіретін адамдар, бағбандар мен фермерлер ауруды көзбен дұрыс анықтай алмайды, ал ұқсас қолданбалар ақылы әрі қазақ тілінде жоқ.</p>
+  <div class="bars">
+   <div class="b"><span>Өсімдігінің ауырғанын немесе солғанын көрген</span><strong>83,3%</strong><div class="t"><i style="width:83.3%"></i></div></div>
+   <div class="b"><span>Фотодан анықтайтын қолданбаны пайдалануға дайын</span><strong>50%</strong><div class="t"><i style="width:50%"></i></div></div>
+   <div class="b"><span>Қолдануды мүмкін деп санайды</span><strong>33,3%</strong><div class="t"><i style="width:33.3%"></i></div></div>
+   <div class="b"><span>Ең маңызды функция — емдеу кеңесі</span><strong>50%</strong><div class="t"><i style="width:50%"></i></div></div>
+  </div></div>
+
+  <div class="card ab"><h2>Ұқсас қолданбалармен салыстыру</h2><div style="overflow-x:auto"><table class="cmp">
+   <tr><th>Қолданба</th><th>Не істейді</th><th>Кемшілігі / артықшылығы</th></tr>
+   <tr><td>Plantix</td><td>Аурулар мен зиянкестерді фотодан анықтайды</td><td>Ауыл шаруашылығына бағытталған, қазақ тілі жоқ</td></tr>
+   <tr><td>Agrio</td><td>Аурулар, зиянкестер, қоректік заттар тапшылығы</td><td>Кейбір функциялары ақылы</td></tr>
+   <tr><td>PictureThis</td><td>Өсімдікті таниды, ауру мен күтім кеңесі</td><td>Толық мүмкіндіктері ақылы</td></tr>
+   <tr class="us"><td>CyberPak</td><td>Ауру + сенімділік % + емдеу жоспары + энциклопедия + күнтізбе + ЖИ-чат</td><td>Қазақ тілінде, тегін, тіркелусіз</td></tr>
+  </table></div></div>
+
+  <div class="card ab"><h2>Жүйе қалай жұмыс істейді</h2><div class="fl">
+   <div><b>1. Пайдаланушы</b><span>Жапырақты түсіреді</span></div><i>→</i>
+   <div><b>2. Сайт</b><span>Суретті кішірейтеді</span></div><i>→</i>
+   <div><b>3. Сервер</b><span>Vercel, API кілті жасырын</span></div><i>→</i>
+   <div class="ai"><b>4. ЖИ моделі</b><span>Vision LLM + промпт → JSON</span></div><i>→</i>
+   <div><b>5. Нәтиже</b><span>Ауру, %, емдеу, алдын алу</span></div>
+  </div><p class="mute sm" style="margin-bottom:0">Сенімділік 60%-дан төмен болса, жүйе басқа фото немесе маманды ұсынады. Суреттер серверде сақталмайды, тіркелу жоқ.</p></div>
+
+  <div class="card ab"><h2>Технологиялар</h2><div class="tech">
+   <div><b>HTML, CSS, JavaScript</b><span>Мобильді қосымша сияқты веб-сайт (PWA)</span></div>
+   <div><b>Vercel</b><span>Хостинг және серверлік функциялар</span></div>
+   <div><b>Vision ЖИ моделі</b><span>Сурет талдау және чат, API арқылы</span></div>
+   <div class="pl"><b>CNN: MobileNet / ResNet</b><span>Жоспарда — өз моделіміз</span></div>
+   <div class="pl"><b>PlantVillage</b><span>Жоспарда — үйрету деректері</span></div>
+   <div class="pl"><b>Python + Streamlit</b><span>Жоспарда — модель интерфейсі</span></div>
+  </div></div>
+
+  <div class="card ab"><h2>Команда</h2><div class="team">
+   <div><i>ЕД</i><b>Есбол Даулет<span>Капитан</span></b></div>
+   <div><i>БН</i><b>Бакиров Нұркен<span>Прототип</span></b></div>
+   <div><i>МЕ</i><b>Мамыржан Ернұр<span>Таныстыру</span></b></div>
+   <div><i>АА</i><b>Абдуәли Асанәли<span>Сайт әзірлеушісі</span></b></div>
+  </div></div>
+</section>
+
+<footer class="mute sm" style="text-align:center;margin-top:28px">CyberPak · LeafDoc © 2026 · РПЗС 25-3 · <a href="#about" style="color:var(--g)">Жоба туралы</a> · Күрделі жағдайда агрономға жүгініңіз.</footer>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Толығырақ"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const NOTE='Нәтиже — ЖИ болжамы, маман кеңесін алмастырмайды.';
+let ST=store.get('cp-stats',{checks:0,wiki:0,care:0,chats:0,shares:0});
+const bump=k=>{ST[k]=(ST[k]||0)+1;store.set('cp-stats',ST)};
+let tT=0;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),2600)}
+const DAY=864e5,today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const fmtD=t=>{const d=new Date(t);return d.getDate()+' '+['қаң','ақп','нау','сәу','мам','мау','шіл','там','қыр','қаз','қар','жел'][d.getMonth()]};
 
-/* ===== ЖИ адаптері: claude.ai превьюі немесе өз сервер (/api) ===== */
+/* ===== ДЕРЕКТЕР: аурулар ===== */
+const CROPS=['Барлығы','Қызанақ','Қияр','Картоп','Алма','Құлпынай','Бөлме гүлдері','Дәнді дақылдар'];
+const LV={hi:['Жоғары қауіп','hi'],mid:['Орташа қауіп','mid'],lo:['Төмен қауіп','ok']};
+const D=[
+{id:'phyto',n:'Фитофтороз',lat:'Phytophthora infestans',crops:['Қызанақ','Картоп'],lv:'hi',c:'#e04f3a',
+ s:['Жапырақта қоңыр-сұр су тәрізді дақтар','Жапырақ астында ақ мамық жабын (ылғалды ауа райында)','Жемісте қатты қоңыр дақтар','Тез таралады — бірнеше күнде бүкіл бұта'],
+ t:['Ауру жапырақтар мен жемістерді бірден алып тастап, жойыңыз','Мыс негізіндегі препаратпен немесе фунгицидпен нұсқауға сай өңдеңіз','Өңдеуді 7–10 күннен кейін қайталаңыз','Суаруды тек түбіне, таңертең жасаңыз'],
+ p:['Ауыспалы егіс: қызанақ пен картопты 3–4 жыл бір жерге екпеңіз','Төзімді сорттар таңдаңыз','Бұталар арасын желдетіңіз, жапырақты суламаңыз']},
+{id:'mildew',n:'Ұнтақ тәрізді көгеру',lat:'Erysiphales (мучнистая роса)',crops:['Қияр','Алма','Құлпынай','Бөлме гүлдері'],lv:'mid',c:'#8a96a3',
+ s:['Жапырақта ұн сепкендей ақ ұнтақ жабын','Жапырақ сарғайып, бүрісіп, құрғайды','Алдымен төменгі жапырақтарда пайда болады'],
+ t:['Зақымдалған жапырақтарды алыңыз','Күкірт негізіндегі немесе басқа фунгицидпен өңдеңіз','Жеңіл жағдайда сода ерітіндісі (1 литр суға 1 ас қасық) көмектесуі мүмкін'],
+ p:['Тым тығыз екпеңіз, желдетіңіз','Азот тыңайтқышын шамадан тыс бермеңіз','Төзімді сорттарды таңдаңыз']},
+{id:'perono',n:'Жалған ұнтақ тәрізді көгеру',lat:'Peronosporaceae (пероноспороз)',crops:['Қияр'],lv:'hi',c:'#b5a33a',
+ s:['Жапырақтың үстінде бұрышты сары дақтар','Жапырақ астында сұр-күлгін жабын','Жапырақ тез қурап қалады'],
+ t:['Ауру жапырақтарды алыңыз','Мыс негізіндегі немесе жүйелі фунгицидпен өңдеңіз','Суаруды азайтып, жылыжайды желдетіңіз'],
+ p:['Жылы сумен түбінен суарыңыз','Түнгі салқын шық кезінде жапырақты құрғақ ұстаңыз','Өсімдік қалдықтарын күзде жойыңыз']},
+{id:'alter',n:'Альтернариоз (құрғақ дақ)',lat:'Alternaria solani',crops:['Қызанақ','Картоп'],lv:'mid',c:'#7a5a3a',
+ s:['Жапырақта шеңбер-шеңбер қоңыр дақтар («нысана» тәрізді)','Төменгі жапырақтардан басталады','Дақ айналасы сарғаяды'],
+ t:['Төменгі ауру жапырақтарды алыңыз','Фунгицидпен нұсқауға сай өңдеңіз','Өсімдікті кальций мен калиймен қоректендіріңіз'],
+ p:['Ауыспалы егіс','Мульча — топырақтағы споралар жапыраққа шашырамайды','Сау тұқым мен көшет пайдаланыңыз']},
+{id:'grey',n:'Сұр шірік',lat:'Botrytis cinerea',crops:['Құлпынай','Қызанақ'],lv:'mid',c:'#7d8790',
+ s:['Жемісте жұмсақ қоңыр дақ, кейін сұр мамық','Сабақта су тәрізді шірік','Ылғалды, салқын ауа райында күшейеді'],
+ t:['Ауру жемістер мен жапырақтарды жинап, жойыңыз','Фунгицидпен өңдеңіз','Суаруды азайтыңыз'],
+ p:['Құлпынай астына сабан немесе мульча төсеңіз','Жемістерді уақытында жинаңыз','Желдетуді қамтамасыз етіңіз']},
+{id:'rust',n:'Тат ауруы',lat:'Pucciniales (ржавчина)',crops:['Дәнді дақылдар','Алма','Бөлме гүлдері'],lv:'mid',c:'#c7641f',
+ s:['Жапырақта тат түстес қызғылт-сары дөңес дақтар','Ұстағанда қолға тат тәрізді ұнтақ жұғады','Жапырақ мерзімінен бұрын түседі'],
+ t:['Зақымдалған жапырақтарды алыңыз','Фунгицидпен өңдеңіз','Дәнді дақылдарда — агрономның ұсынысы бойынша өңдеу'],
+ p:['Төзімді сорттар','Арамшөптерді жою (аралық иелер)','Күзде түскен жапырақтарды жинау']},
+{id:'scab',n:'Таз қотыр (парша)',lat:'Venturia inaequalis',crops:['Алма'],lv:'mid',c:'#4e5b3a',
+ s:['Жапырақта зәйтүн-қоңыр барқыт тәрізді дақтар','Жемісте қара, жарылған дақтар','Жеміс пішіні бұзылады'],
+ t:['Көктемде бүршік ашыла бастағанда фунгицидпен өңдеу','Гүлдегеннен кейін өңдеуді қайталау','Ауру жемістерді жинау'],
+ p:['Күзде түскен жапырақтарды жинап, жою','Ағаш ішін сиретіп кесу','Төзімді сорттар']},
+{id:'anthr',n:'Антракноз',lat:'Colletotrichum',crops:['Қияр'],lv:'mid',c:'#8b4a2b',
+ s:['Жапырақта дөңгелек қоңыр дақтар, ортасы жарылады','Жемісте батыңқы ойық дақтар','Ылғалды жылыжайда жиі'],
+ t:['Ауру бөліктерді алыңыз','Мыс негізіндегі препаратпен өңдеңіз','Ылғалдылықты төмендетіңіз'],
+ p:['Тұқымды егер алдында залалсыздандыру','Ауыспалы егіс','Жылыжайды желдету']},
+{id:'bact',n:'Бактериялық дақ',lat:'Xanthomonas / Pseudomonas',crops:['Қызанақ'],lv:'mid',c:'#3a3a3a',
+ s:['Ұсақ қара дақтар, айналасы сары','Жемісте кішкентай қара дөңес нүктелер','Жаңбырлы кезеңде тез таралады'],
+ t:['Ауру жапырақтарды алыңыз','Мыс негізіндегі препараттар таралуды баяулатады','Жапырақ дымқыл кезде өсімдікпен жұмыс істемеңіз'],
+ p:['Сау тұқым','Құралдарды дезинфекциялау','Ауыспалы егіс']},
+{id:'mosaic',n:'Мозаика вирусы',lat:'ToMV, CMV',crops:['Қызанақ','Қияр'],lv:'hi',c:'#9bbd3a',
+ s:['Жапырақта ашық және қою жасыл дақтар («мозаика»)','Жапырақ бүрісіп, пішіні өзгереді','Өсімдік өсуі тежеледі'],
+ t:['Вирусты емдейтін препарат жоқ','Ауру өсімдікті жұлып, жойыңыз','Вирусты таситын бітелер мен ақ қанаттыларды жойыңыз'],
+ p:['Сау, сертификатталған тұқым','Құралдар мен қолды жуу','Бітеге қарсы күрес']},
+{id:'rootrot',n:'Тамыр шірігі',lat:'Pythium, Fusarium т.б.',crops:['Бөлме гүлдері','Қияр'],lv:'hi',c:'#5a3a22',
+ s:['Топырақ дымқыл болса да өсімдік солады','Тамырлар қоңыр, жұмсақ, жағымсыз иісті','Сабақ түбі қараяды'],
+ t:['Суаруды бірден тоқтатыңыз','Өсімдікті шығарып, шіріген тамырларды кесіңіз','Жаңа топырақ пен дренажы бар құмыраға отырғызыңыз'],
+ p:['Артық суармаңыз — топырақ үсті кепкенде ғана суару','Құмырада дренаж тесігі болсын','Ауыр, батпақты топырақтан аулақ болу']},
+{id:'mite',n:'Өрмекші кене',lat:'Tetranychus urticae (зиянкес)',crops:['Бөлме гүлдері','Қияр'],lv:'mid',c:'#c9433a',
+ s:['Жапырақта ұсақ ақшыл нүктелер','Жапырақ астында жұқа өрмек','Ауа құрғақ, жылы кезде (жылыту маусымы) көбейеді'],
+ t:['Жапырақтарды сабынды сумен жуыңыз','Ауа ылғалдылығын арттырыңыз','Қатты зақымданса — акарицидпен нұсқауға сай өңдеу'],
+ p:['Жапырақты жүйелі түрде бүрку','Жаңа өсімдікті 2 апта бөлек ұстау','Жапырақ астын жиі тексеру']},
+{id:'aphid',n:'Бітелер',lat:'Aphidoidea (зиянкес)',crops:['Қызанақ','Қияр','Алма','Бөлме гүлдері'],lv:'lo',c:'#5aa04a',
+ s:['Жас өркендерде ұсақ жасыл не қара жәндіктер тобы','Жапырақ бүрісіп, жабысқақ болады','Құмырсқалар көбейеді'],
+ t:['Сумен жуып тастаңыз','Сабын ерітіндісімен бүркіңіз','Көп болса — инсектицид'],
+ p:['Қанқызыл қоңыз сияқты пайдалы жәндіктерді сақтау','Азотпен шамадан тыс қоректендірмеу','Арамшөпті уақытында жою']},
+{id:'chlor',n:'Хлороз (қорек жетіспеушілігі)',lat:'Темір, азот, магний тапшылығы',crops:['Бөлме гүлдері','Қызанақ','Алма','Құлпынай'],lv:'lo',c:'#d6c22a',
+ s:['Жапырақ сарғаяды, ал тамырлары жасыл қалады (темір)','Төменгі жапырақтар біркелкі сарғаяды (азот)','Өсу баяулайды'],
+ t:['Темір хелатымен немесе кешенді тыңайтқышпен қоректендіріңіз','Азот жетіспесе — азотты тыңайтқыш','Топырақ қышқылдығын (pH) тексеріңіз'],
+ p:['Жүйелі, мөлшерлі тыңайту','Тым қатты (әкті) сумен суармау','Топырақты 1–2 жылда жаңарту (бөлме гүлдері)']}
+];
+
+/* ===== ДЕРЕКТЕР: күнтізбе ===== */
+const MONTHS=['Қаңтар','Ақпан','Наурыз','Сәуір','Мамыр','Маусым','Шілде','Тамыз','Қыркүйек','Қазан','Қараша','Желтоқсан'];
+const SEA=['Қыс','Қыс','Көктем','Көктем','Көктем','Жаз','Жаз','Жаз','Күз','Күз','Күз','Қыс'];
+const CAL=[
+['Бөлме гүлдерін сирек, жылы сумен суару','Терезе жанындағы гүлдерді суық әйнектен алыстату','Тұқым сатып алып, егу жоспарын құру'],
+['Ақпан соңында бұрыш пен баклажан көшетін егу','Тұқымның өнгіштігін тексеру','Бөлме гүлдеріне қосымша жарық беру'],
+['Қызанақ көшетін егу','Бөлме гүлдерін жаңа топыраққа ауыстыру','Бақ ағаштарын бүршік ашылғанға дейін кесу'],
+['Бүршік ашылар алдында ағаштарды мыс препаратымен профилактикалық өңдеу','Жылыжайды тазалап, дезинфекциялау','Көшетті шынықтыруды бастау'],
+['Үсік өткен соң (мамыр соңы) көшетті ашық жерге отырғызу','Картоп отырғызу','Бітелер мен колорадо қоңызын бақылау'],
+['Таңертең немесе кешке түбінен суару','Қызанақты байлап, бүйір өркендерін алу','Топыраққа мульча төсеу'],
+['Фитофтороз бен ұнтақ көгеруге жапырақтарды апта сайын тексеру','Ыстықта көлеңке жасау','Ауру жапырақтарды бірден алу'],
+['Өнімді уақытында жинау','Ауру өсімдік қалдықтарын жою','Келесі жылға тұқым жинау'],
+['Картоп пен көкөністі жинау','Бөлме гүлдерін үйге кіргізер алдында зиянкестерге тексеру','Ағаш діңгегін тазалау'],
+['Бақтағы түскен жапырақтарды жинау (споралар сонда қыстайды)','Ағаштарды ақтау','Топырақты қазып, тыңайту'],
+['Бақ құралдарын жуып, дезинфекциялау','Бөлме гүлдеріне жарық пен ылғал беру','Жылыжай қаңқасын тазалау'],
+['Жылыту маусымы: ауа құрғақ — өрмекші кенені тексеру','Бөлме гүлдерін жиі бүрку','Суаруды азайту, тыңайтуды тоқтату']
+];
+
+/* ===== Навигация ===== */
+const VIEWS=['check','garden','wiki','cal','chat','about'];
+function show(v){if(!VIEWS.includes(v))v='check';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));
+  if(location.hash!=='#'+v)try{window.history.replaceState(null,'','#'+v)}catch(e){};
+  window.scrollTo({top:0});
+  if(v==='chat')setTimeout(()=>$('q').focus(),60);
+  if(v==='garden')renderGarden();
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>show(t.dataset.v)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ===== ЖИ адаптері ===== */
 const ANALYZE_PROMPT=`Сен агроном-фитопатолог ассистентісің. Пайдаланушы өсімдік жапырағының фотосын жібереді. Тек JSON қайтар, басқа мәтін жазба. Формат:
 {"valid":true/false,"plant":"өсімдік түрі","disease":"ауру немесе зиянкес атауы, сау болса Сау","healthy":true/false,"confidence":0-100,"symptoms":["көрінетін белгілер"],"treatment":["емдеу кеңестері"],"prevention":["алдын алу кеңестері"],"message":"valid=false болса қысқаша себебі"}
 Ереже: сурет анық болмаса немесе өсімдік көрінбесе, valid=false қой және қайта түсіруді ұсын. Нақты диагнозға сенімсіз болсаң, confidence-ті төмен қой. Әр тізімде 3–6 пункт. Барлық мәтін қазақ тілінде, қысқа және түсінікті болсын.`;
@@ -336,16 +528,17 @@ const AI={
   },
   async chat(history,context,onText){
     if(inClaude){const s=await getSample();if(!s)throw{code:'unavailable'};
-      const sys=CHAT_PROMPT+(context?'\nПайдаланушы өсімдігінің диагнозы (JSON): '+context:'');
+      const sys=CHAT_PROMPT+(context?'\nКонтекст (JSON): '+context:'');
       const msgs=history.map((m,i)=>i===0?{role:'user',content:sys+'\n\nСұрақ: '+m.content}:m);
       const r=await s(msgs,{cache:false,modelTier:'default',onText:({text})=>onText(text)});return r.text}
     const j=await post('/api/chat',{messages:history,context});onText(j.text);return j.text;
   }
 };
 
-/* ===== Фото жүктеу және талдау ===== */
-const file=$('file'),drop=$('drop'),prev=$('prev'),go=$('go'),reset=$('reset'),status=$('status'),res=$('result'),rb=$('rbody');
-let blob=null,busy=false,diag=null;
+/* ===== Тексеру ===== */
+const file=$('file'),drop=$('drop'),prev=$('prev'),go=$('go'),reset=$('reset'),status=$('status'),res=$('result');
+let blob=null,busy=false,lastThumb=null,lastDiag=null,recheckId=null;
+function thumbOf(b){return new Promise(ok=>{const img=new Image(),u=URL.createObjectURL(b);img.onload=()=>{const k=Math.min(1,320/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);try{ok(c.toDataURL('image/jpeg',.7))}catch(e){ok(null)}};img.onerror=()=>ok(null);img.src=u})}
 function shrink(f){return new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(f);
   img.onload=()=>{const k=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas');
     c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
@@ -353,8 +546,9 @@ function shrink(f){return new Promise((ok,no)=>{const img=new Image(),u=URL.crea
   img.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};img.src=u})}
 async function take(f){
   if(!f||!f.type.startsWith('image/')){status.textContent='Тек сурет файлын таңдаңыз (JPG, PNG).';return}
-  try{blob=await shrink(f)}catch(e){status.textContent='Суретті ашу мүмкін болмады. Басқа файл таңдаңыз.';return}
+  try{blob=await shrink(f)}catch(e){status.textContent='Суретті ашу мүмкін болмады.';return}
   prev.src=URL.createObjectURL(blob);prev.hidden=false;go.disabled=false;reset.disabled=false;
+  lastThumb=await thumbOf(blob);
   status.textContent='Сурет дайын. «Талдау» батырмасын басыңыз.';res.classList.remove('on');
 }
 file.addEventListener('change',()=>take(file.files[0]));
@@ -364,55 +558,94 @@ drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over'
 reset.addEventListener('click',()=>{blob=null;file.value='';prev.hidden=true;prev.removeAttribute('src');go.disabled=true;reset.disabled=true;res.classList.remove('on');status.textContent=NOTE});
 
 const list=a=>(Array.isArray(a)&&a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>—</p>');
-function show(d){
+function findWiki(name){const n=String(name||'').toLowerCase();return [...D].sort((a,b)=>b.n.length-a.n.length).find(d=>{const w=d.n.toLowerCase().split(' ')[0];return w.length>3&&n.includes(w.slice(0,6))})}
+function renderResult(d){
   res.classList.add('on');
-  if(!d||d.valid===false){
-    rb.innerHTML=`<h2>Сурет анық емес</h2><div class="warn">${esc(d&&d.message||'Жапырақ анық көрінбейді.')} Жапырақты жақыннан, жақсы жарықта қайта түсіріп көріңіз.</div>`;
-  }else{
-    const c=Math.max(0,Math.min(100,Math.round(+d.confidence||0)));
-    diag=d;setContext(d);
-    rb.innerHTML=`<span class="tag ${d.healthy?'ok':'bad'}">${d.healthy?'Сау':'Ауру анықталды'}</span>
-      <h2>${esc(d.disease)}</h2><div>Өсімдік: <b>${esc(d.plant)}</b></div>
-      <div class="conf"><span>Сенімділік</span><span>${c}%</span></div><div class="bar"><i id="bi"></i></div>
-      ${c<60?'<div class="warn">Сенімділік төмен. Басқа бұрыштан тағы бір фото жүктеңіз немесе маманға көрсетіңіз.</div>':''}
-      <div class="cols"><div class="box"><h3>Белгілері</h3>${list(d.symptoms)}</div>
-      <div class="box"><h3>Емдеу</h3>${list(d.treatment)}</div>
-      <div class="box"><h3>Алдын алу</h3>${list(d.prevention)}</div></div>
-      <div class="ract"><p id="fbTxt">ЖИ ауруды дұрыс анықтады ма?</p>
-        <button class="fbb yes" data-v="ok">Дұрыс</button><button class="fbb no" data-v="bad">Қате</button>
-        <button class="askbtn" id="askRes">Осы ауру туралы сұрау</button></div>`;
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$('bi');if(b)b.style.width=c+'%'}));
-    rb.querySelectorAll('.fbb').forEach(b=>b.addEventListener('click',()=>vote(b.dataset.v,b)));
-    $('askRes').addEventListener('click',openChat);
-  }
+  if(!d||d.valid===false){res.innerHTML=`<h2>Сурет анық емес</h2><div class="warn">${esc(d&&d.message||'Жапырақ анық көрінбейді.')} Жапырақты жақыннан, жақсы жарықта қайта түсіріңіз.</div>`;return}
+  const c=Math.max(0,Math.min(100,Math.round(+d.confidence||0))),R=54,L=2*Math.PI*R,w=findWiki(d.disease);
+  const lv=d.healthy?['Сау','ok']:w?LV[w.lv]:['Ауру анықталды','mid'];
+  setContext({plant:d.plant,disease:d.disease,healthy:d.healthy,confidence:d.confidence,symptoms:d.symptoms,treatment:d.treatment},(d.plant||'')+' — '+(d.disease||''));
+  res.innerHTML=`<div class="res"><div class="ring"><svg viewBox="0 0 132 132"><circle class="bg" cx="66" cy="66" r="${R}"/><circle class="fg" id="fg" cx="66" cy="66" r="${R}" stroke-dasharray="${L}" stroke-dashoffset="${L}"/></svg><b>${c}%</b><small>сенімділік</small></div>
+    <div><div class="badges"><span class="bd ${lv[1]}">${esc(lv[0])}</span><span class="bd n">Өсімдік: ${esc(d.plant)}</span></div>
+    <h2 style="font-size:clamp(24px,3.4vw,32px)">${esc(d.disease)}</h2>
+    ${c<60?'<div class="warn">Сенімділік төмен. Басқа бұрыштан тағы бір фото жүктеңіз немесе маманға көрсетіңіз.</div>':''}</div></div>
+    <div class="cols"><div class="box s"><h3>Белгілері</h3>${list(d.symptoms)}</div><div class="box t"><h3>Емдеу</h3>${list(d.treatment)}</div><div class="box p"><h3>Алдын алу</h3>${list(d.prevention)}</div></div>
+    <div class="ract"><p id="fbTxt">ЖИ дұрыс анықтады ма?</p><button class="pill yes" data-v="ok">Дұрыс</button><button class="pill no" data-v="bad">Қате</button>
+    ${w?`<button class="pill" id="toWiki">Энциклопедияда ашу</button>`:''}<button class="pill dark" id="toChat">ЖИ-ден сұрау</button></div>
+    <div class="brow"><button class="btn go" id="toGarden" style="flex:1 1 200px">${recheckId?'Тарихқа қосылды ✓':'Бағыма қосу + емдеу жоспары'}</button><button class="pill" id="shareR">Бөлісу</button>${'speechSynthesis' in window?'<button class="pill" id="sayR">Тыңдау</button>':''}</div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=$('fg');if(f)f.style.strokeDashoffset=L*(1-c/100)}));
+  res.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>vote(b.dataset.v,b)));
+  $('toChat').addEventListener('click',()=>show('chat'));
+  lastDiag=d;bump('checks');
+  const tg=$('toGarden');
+  if(recheckId){addCheck(recheckId,d);tg.disabled=true;recheckId=null}
+  else tg.addEventListener('click',()=>{const id=addPlant(d);tg.textContent='Бағыңызға қосылды ✓';tg.disabled=true;toast('«'+(d.plant||'Өсімдік')+'» бағыңызға қосылды');setTimeout(()=>{show('garden');openPlant(id)},700)},{once:true});
+  $('shareR').addEventListener('click',()=>shareText(`CyberPak нәтижесі 🌿\n${d.plant||''}: ${d.disease} (${c}%)\nЕмдеу: ${(d.treatment||[]).slice(0,2).join('; ')}`));
+  if($('sayR'))$('sayR').addEventListener('click',()=>say(`${d.plant||''}. ${d.disease}. Сенімділік ${c} пайыз. Емдеу: ${(d.treatment||[]).join('. ')}`));
+  if(w)$('toWiki').addEventListener('click',()=>{show('wiki');openDz(w.id)});
   res.scrollIntoView({behavior:'smooth',block:'start'});
 }
 go.addEventListener('click',async()=>{
-  if(!blob||busy)return;busy=true;go.disabled=true;reset.disabled=true;
-  status.innerHTML='<span class="spin"></span>ЖИ суретті талдап жатыр…';
-  try{show(await AI.analyze(blob));status.textContent=NOTE}
-  catch(e){status.textContent=e&&e.code==='rate_limited'?'Сұраулар тым көп. Біраз күтіп, қайта көріңіз.':e&&e.code==='not_granted'?'ЖИ-ге рұқсат берілмеді. Рұқсат беріп, қайта басыңыз.':'Талдау сәтсіз аяқталды. Интернетті тексеріп, қайта көріңіз.'}
-  finally{busy=false;go.disabled=!blob;reset.disabled=!blob}
+  if(!blob||busy)return;busy=true;go.disabled=true;reset.disabled=true;drop.classList.add('busy');
+  status.textContent='ЖИ жапырақты сканерлеп жатыр…';
+  try{renderResult(await AI.analyze(blob));status.textContent=NOTE}
+  catch(e){status.textContent=e&&e.code==='rate_limited'?'Сұраулар тым көп. Біраз күтіп, қайта көріңіз.':'Талдау сәтсіз аяқталды. Интернетті тексеріп, қайта көріңіз.'}
+  finally{busy=false;go.disabled=!blob;reset.disabled=!blob;drop.classList.remove('busy')}
 });
 
-/* ===== ЖИ чат терезесі ===== */
-const fab=$('fab'),cw=$('cw'),msgs=$('msgs'),inp=$('q'),send=$('send'),qs=$('qs');
-const GEN_QS=['Жапырақ неге сарғаяды?','Үй өсімдігін қалай суару керек?','Зиянкестерден қалай қорғаймын?'];
-const DIAG_QS=['Бұл ауру басқа өсімдіктерге жұға ма?','Химиясыз қалай емдеуге болады?','Жемісін жеуге бола ма?','Қанша уақытта жазылады?'];
-let history=[],asking=false;
+/* ===== Энциклопедия ===== */
+let crop='Барлығы';
+const chips=$('chips'),grid=$('grid'),q2=$('q2'),modal=$('modal'),sheet=$('sheet');
+chips.innerHTML=CROPS.map(c=>`<button class="chip" aria-pressed="${c===crop}">${esc(c)}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;crop=b.textContent;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderGrid()});
+q2.addEventListener('input',renderGrid);
+const leaf=c=>`<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20C4 10 10 4 20 3c0 10-6 17-16 17z" fill="${c}" opacity=".9"/><circle cx="11" cy="13" r="1.6" fill="#fff"/><circle cx="14.5" cy="9.5" r="1.1" fill="#fff"/></svg>`;
+function renderGrid(){
+  const s=q2.value.trim().toLowerCase();
+  const items=D.filter(d=>(crop==='Барлығы'||d.crops.includes(crop))&&(!s||(d.n+' '+d.lat+' '+d.s.join(' ')+' '+d.crops.join(' ')).toLowerCase().includes(s)));
+  grid.innerHTML=items.length?items.map(d=>`<button class="dz" data-id="${d.id}"><span class="em" style="background:${d.c}22">${leaf(d.c)}</span><h3>${esc(d.n)}</h3><span class="bd ${LV[d.lv][1]}" style="align-self:flex-start">${LV[d.lv][0]}</span><p>${esc(d.s[0])}</p><span class="crops">${esc(d.crops.join(' · '))}</span></button>`).join(''):'<div class="empty">Ештеңе табылмады. Басқа сөзбен іздеп көріңіз.</div>';
+}
+grid.addEventListener('click',e=>{const b=e.target.closest('.dz');if(b)openDz(b.dataset.id)});
+function openDz(id){const d=D.find(x=>x.id===id);if(!d)return;bump('wiki');
+  sheet.innerHTML=`<button class="x" id="mx" aria-label="Жабу">×</button><span class="em" style="display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;background:${d.c}22">${leaf(d.c)}</span>
+  <h2 style="margin-top:10px">${esc(d.n)}</h2><p class="lat">${esc(d.lat)}</p><div class="badges"><span class="bd ${LV[d.lv][1]}">${LV[d.lv][0]}</span>${d.crops.map(c=>`<span class="bd n">${esc(c)}</span>`).join('')}</div>
+  <section class="box s"><h3>Белгілері</h3>${list(d.s)}</section><section class="box t"><h3>Емдеу</h3>${list(d.t)}</section><section class="box p"><h3>Алдын алу</h3>${list(d.p)}</section>
+  <div class="row"><button class="btn go" id="mAsk">Осы ауру туралы ЖИ-ден сұрау</button></div><p class="status">Жалпы ақпарат. Препаратты қолданар алдында қаптамасындағы нұсқауды оқыңыз.</p>`;
+  modal.classList.add('on');$('mx').focus();
+  $('mx').addEventListener('click',closeDz);
+  $('mAsk').addEventListener('click',()=>{closeDz();setContext({disease:d.n,crops:d.crops,symptoms:d.s,treatment:d.t},'Энциклопедия: '+d.n);show('chat')});
+}
+function closeDz(){modal.classList.remove('on')}
+modal.addEventListener('click',e=>{if(e.target===modal)closeDz()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDz()});
+renderGrid();
+
+/* ===== Күнтізбе ===== */
+const now=new Date().getMonth();let done=store.get('cp-cal',{});
+function renderCal(){
+  $('cal').innerHTML=MONTHS.map((m,i)=>`<div class="mo ${i===now?'now':''}"><div class="sea">${SEA[i]}</div><h3>${m}${i===now?'<span class="tag">Осы ай</span>':''}</h3>${CAL[i].map((t,j)=>`<label><input type="checkbox" data-k="${i}-${j}" ${done[i+'-'+j]?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div>`).join('');
+  const cnt=CAL[now].filter((_,j)=>done[now+'-'+j]).length;
+  $('nowTitle').textContent=MONTHS[now]+': басты істер';$('nowSub').textContent=`${cnt} / ${CAL[now].length} орындалды · ${CAL[now][0]}`;$('nowPct').textContent=Math.round(cnt/CAL[now].length*100)+'%';
+  $('qkMonth').textContent=String(now+1);$('qkTask').textContent=MONTHS[now]+': '+CAL[now][0];
+}
+$('cal').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;done[k]=e.target.checked;store.set('cp-cal',done);renderCal()});
+renderCal();
+const nowEl=()=>document.querySelector('.mo.now');
+document.querySelector('.tab[data-v=cal]').addEventListener('click',()=>setTimeout(()=>{const n=nowEl();if(n&&window.innerWidth<760)n.scrollIntoView({block:'center'})},80));
+
+/* ===== Чат ===== */
+const msgs=$('msgs'),inp=$('q'),send=$('send'),qs=$('qs');
+const GEN_QS=['Жапырақ неге сарғаяды?','Бөлме гүлін қалай суару керек?','Өрмекші кенеден қалай құтыламын?','Қызанақты қашан отырғызу керек?'];
+const CTX_QS=['Бұл ауру басқа өсімдіктерге жұға ма?','Химиясыз қалай емдеуге болады?','Жемісін жеуге бола ма?','Қанша уақытта жазылады?'];
+let hist=[],asking=false,ctxStr='';
 function renderQs(a){qs.innerHTML=a.map(q=>`<button type="button">${esc(q)}</button>`).join('')}
-function setContext(d){const c=$('ctx');c.textContent='Диагноз ескеріледі: '+(d.plant||'')+' — '+(d.disease||'');c.classList.add('on');renderQs(DIAG_QS)}
-function openChat(){cw.classList.add('on');fab.classList.add('hide');setTimeout(()=>inp.focus(),50)}
-fab.addEventListener('click',openChat);
-$('cwx').addEventListener('click',()=>{cw.classList.remove('on');fab.classList.remove('hide')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cw.classList.contains('on'))$('cwx').click()});
+function setContext(obj,label){ctxStr=JSON.stringify(obj);const c=$('ctx');c.textContent='Контекст ескеріледі: '+label;c.classList.add('on');renderQs(CTX_QS)}
 const bubble=(cls,t)=>{const m=document.createElement('div');m.className='msg '+cls;m.textContent=t;msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;return m};
 async function ask(q){
   q=q.trim();if(!q||asking)return;asking=true;send.disabled=true;inp.value='';
-  bubble('u',q);const a=bubble('a','Ойланып жатыр…');
-  const h=[...history,{role:'user',content:q}].slice(-11);
-  const ctx=diag?JSON.stringify({plant:diag.plant,disease:diag.disease,healthy:diag.healthy,confidence:diag.confidence,symptoms:diag.symptoms,treatment:diag.treatment}):'';
-  try{const t=await AI.chat(h,ctx,t=>{a.textContent=t;msgs.scrollTop=msgs.scrollHeight});a.textContent=t||a.textContent;history=[...h,{role:'assistant',content:a.textContent}]}
+  bubble('u',q);const a=bubble('a','Ойланып жатыр…');bump('chats');
+  const h=[...hist,{role:'user',content:q}].slice(-11);
+  try{const t=await AI.chat(h,ctxStr,t=>{a.textContent=t;msgs.scrollTop=msgs.scrollHeight});a.textContent=t||a.textContent;hist=[...h,{role:'assistant',content:a.textContent}]}
   catch(e){a.textContent=e&&e.code==='rate_limited'?'Сұраулар тым көп. Біраз күтіңіз.':'Жауап алу мүмкін болмады. Қайта көріңіз.'}
   finally{asking=false;send.disabled=false;inp.focus()}
 }
@@ -420,10 +653,10 @@ $('ask').addEventListener('submit',e=>{e.preventDefault();ask(inp.value)});
 qs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
 renderQs(GEN_QS);
 
-/* ===== Дұрыс / Қате статистикасы ===== */
+/* ===== Дұрыс / Қате ===== */
 let db=null,uid=null,mine={ok:0,bad:0},all={};
 function renderAcc(ok,bad){const n=ok+bad;
-  if(!n){$('accPct').textContent='—';$('accCnt').textContent='әзірге баға жоқ';$('accBar').style.width='0';return}
+  if(!n){$('accPct').textContent='—';$('accCnt').textContent='пайдаланушы бағалары әзірге жоқ';$('accBar').style.width='0';return}
   const p=Math.round(ok/n*100);$('accPct').textContent=p+'%';$('accCnt').textContent=`${n} бағадан ${ok} дұрыс`;$('accBar').style.width=p+'%'}
 function sumAll(){let o=0,b=0;for(const k in all){o+=+all[k].ok||0;b+=+all[k].bad||0}renderAcc(o,b)}
 async function initStats(){
@@ -435,15 +668,108 @@ async function initStats(){
   }catch(e){}
 }
 async function vote(v,btn){
-  rb.querySelectorAll('.fbb').forEach(b=>{b.disabled=true;b.classList.toggle('sel',b===btn)});
+  res.querySelectorAll('[data-v]').forEach(b=>{b.disabled=true;b.classList.toggle('sel',b===btn)});
   const txt=$('fbTxt');
   try{
     if(!inClaude){const j=await post('/api/feedback',{v});renderAcc(+j.ok||0,+j.bad||0)}
     else{if(!db||!uid)throw 0;mine={...mine,[v]:mine[v]+1};all[uid]=mine;sumAll();await db.doc('feedback/'+uid).set(mine)}
-    txt.textContent='Рахмет! Бағаңыз ЖИ дәлдігі статистикасына қосылды.';
-  }catch(e){txt.textContent='Рахмет! Бағаны сақтау мүмкін болмады.'}
+    txt.textContent='Рахмет! Бағаңыз ескерілді.';
+  }catch(e){txt.textContent='Рахмет! (Баға сақталмады.)'}
 }
+
+/* ===== Менің бағым ===== */
+let G=store.get('cp-garden',[]);const saveG=()=>store.set('cp-garden',G);
+function makePlan(d){const t=Array.isArray(d.treatment)?d.treatment:[];const b=today0();
+  const items=d.healthy?[[0,'Өсімдікті жарыққа жақын қойып, күтімді жалғастыру'],[7,'Жапырақтарды зиянкестерге тексеру'],[14,'Бақылау фотосын түсіріп, қайта тексеру']]
+  :[[0,t[0]||'Ауру жапырақтарды алып тастау'],[1,t[1]||'Препаратпен нұсқауға сай өңдеу'],[3,'Жағдайын тексеру: жаңа дақтар пайда болды ма?'],[7,t[2]?'Қайталау: '+t[2]:'Өңдеуді қайталау'],[14,'Жаңа фото түсіріп, қайта тексеру (бұрын / кейін)']];
+  return items.map(([dd,txt],i)=>({id:i,due:b+dd*DAY,txt,done:false}))}
+function addPlant(d){const id='p'+Date.now();G.unshift({id,name:d.plant||'Өсімдік',created:Date.now(),checks:[{t:Date.now(),img:lastThumb,disease:d.disease,healthy:!!d.healthy,conf:Math.round(+d.confidence||0)}],plan:makePlan(d)});saveG();updQuick();return id}
+function addCheck(id,d){const p=G.find(x=>x.id===id);if(!p)return;p.checks.push({t:Date.now(),img:lastThumb,disease:d.disease,healthy:!!d.healthy,conf:Math.round(+d.confidence||0)});
+  if(!d.healthy)p.plan=p.plan.concat(makePlan(d).map((x,i)=>({...x,id:p.plan.length+i})));saveG();toast('«'+p.name+'» тарихына жаңа тексеру қосылды')}
+const lastC=p=>p.checks[p.checks.length-1];
+const statusOf=p=>{const l=lastC(p);if(l.healthy)return p.checks.length>1&&!p.checks[0].healthy?['Құтқарылды','ok']:['Сау','ok'];const w=findWiki(l.disease);return w?LV[w.lv]:['Емделуде','mid']};
+const nextTask=p=>p.plan.filter(x=>!x.done).sort((a,b)=>a.due-b.due)[0];
+const when=t=>{const n=Math.round((t-today0())/DAY);return n<0?Math.abs(n)+' күн кешікті':n===0?'бүгін':n===1?'ертең':n+' күннен кейін'};
+function renderGarden(){
+  const tasksDone=G.reduce((a,p)=>a+p.plan.filter(x=>x.done).length,0);
+  $('sPl').textContent=G.length;$('sCh').textContent=G.reduce((a,p)=>a+p.checks.length,0);$('sTd').textContent=tasksDone;
+  renderBadges(tasksDone);
+  $('plants').innerHTML=G.length?G.map(p=>{const l=lastC(p),st=statusOf(p),done=p.plan.filter(x=>x.done).length,nt=nextTask(p);
+    return `<button class="pc" data-id="${esc(p.id)}"><div class="ph" style="${l.img?`background-image:url('${l.img}')`:''}"><span class="bd ${st[1]}">${esc(st[0])}</span></div><div class="bo"><h3>${esc(p.name)}</h3><p>${esc(l.disease)} · ${l.conf}%</p><div class="prog"><i style="width:${p.plan.length?Math.round(done/p.plan.length*100):0}%"></i></div><span class="next">${nt?'Келесі: '+esc(nt.txt.slice(0,48))+(nt.txt.length>48?'…':'')+' — '+when(nt.due):'Барлық іс орындалды ✓'}</span></div></button>`}).join('')
+  :`<div class="gempty"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M18 40h36l-4 24H22z" fill="#e3f3e6"/><path d="M36 40V26c0-9 6-15 16-15 0 9-6 15-16 15M36 30c0-7-5-11-12-11 0 7 5 11 12 11" fill="#1f8a4c"/></svg><h2>Бағыңыз әзірге бос</h2><p class="mute">Жапырақты тексеріп, «Бағыма қосу» батырмасын басыңыз — емдеу жоспары автоматты түрде жасалады.</p><button class="btn go" data-go2="check" style="max-width:260px;width:100%">Өсімдікті тексеру</button></div>`;
+}
+$('plants').addEventListener('click',e=>{const b=e.target.closest('.pc');if(b)openPlant(b.dataset.id);if(e.target.closest('[data-go2]'))show('check')});
+function openPlant(id){const p=G.find(x=>x.id===id);if(!p)return;const f=p.checks[0],l=lastC(p),t0=today0();
+  sheet.innerHTML=`<button class="x" id="mx" aria-label="Жабу">×</button><input class="nm" id="pName" value="${esc(p.name)}" aria-label="Өсімдік атауы" maxlength="40" style="max-width:calc(100% - 56px)">
+  <p class="mute sm" style="margin:6px 0 0">Атауын өзгертуге болады · қосылған күні ${fmtD(p.created)}</p>
+  <div class="ba"><figure>${f.img?`<img src="${f.img}" alt="Бірінші тексеру">`:''}<figcaption><b>Бұрын</b> · ${fmtD(f.t)}<br>${esc(f.disease)} · ${f.conf}%</figcaption></figure>
+  <figure>${p.checks.length>1&&l.img?`<img src="${l.img}" alt="Соңғы тексеру">`:''}<figcaption><b>Кейін</b> · ${p.checks.length>1?fmtD(l.t)+'<br>'+esc(l.disease)+' · '+l.conf+'%':'<br>Қайта тексеріңіз — нәтиже осында шығады'}</figcaption></figure></div>
+  <h3>Емдеу жоспары</h3><div class="plan" id="plan">${p.plan.slice().sort((a,b)=>a.due-b.due).map(x=>`<label class="${!x.done&&x.due<t0?'late':''}"><input type="checkbox" data-t="${x.id}" ${x.done?'checked':''}><span>${esc(x.txt)}<small>${fmtD(x.due)} · ${x.done?'орындалды':when(x.due)}</small></span></label>`).join('')}</div>
+  <div class="brow"><button class="btn go" id="pRe" style="flex:1 1 180px">Қайта тексеру (жаңа фото)</button><button class="pill" id="pAsk">ЖИ-ден сұрау</button><button class="pill danger" id="pDel">Өшіру</button></div>`;
+  modal.classList.add('on');
+  $('mx').addEventListener('click',closeDz);
+  $('pName').addEventListener('change',e=>{p.name=e.target.value.trim()||p.name;saveG();renderGarden()});
+  $('plan').addEventListener('change',e=>{const x=p.plan.find(y=>String(y.id)===e.target.dataset.t);if(!x)return;x.done=e.target.checked;saveG();renderGarden();if(x.done)toast('Жарайсыз! Іс орындалды');openPlant(id)});
+  $('pRe').addEventListener('click',()=>{recheckId=id;closeDz();show('check');$('reset').click();status.textContent='«'+p.name+'» үшін жаңа фото жүктеңіз — нәтиже оның тарихына қосылады.';});
+  $('pAsk').addEventListener('click',()=>{closeDz();setContext({plant:p.name,disease:l.disease,healthy:l.healthy,plan:p.plan.map(x=>x.txt)},p.name+' — '+l.disease);show('chat')});
+  let sure=false;$('pDel').addEventListener('click',e=>{if(!sure){sure=true;e.target.textContent='Иә, өшіру';return}G=G.filter(x=>x.id!==id);saveG();closeDz();renderGarden();updQuick();toast('Өсімдік өшірілді')});
+}
+function updQuick(){$('qkG').textContent=G.length;const n=G.reduce((a,p)=>a+p.plan.filter(x=>!x.done&&x.due<=today0()).length,0);$('qkGs').textContent=G.length?(n?n+' іс бүгін орындалуы керек':'Барлық іс уақытында ✓'):'Өсімдіктеріңіз бен емдеу жоспары'}
+updQuick();
+
+/* ===== Жетістіктер ===== */
+function renderBadges(tasksDone){
+  const calDone=Object.values(done).filter(Boolean).length,saved=G.some(p=>p.checks.length>1&&!p.checks[0].healthy&&lastC(p).healthy);
+  const B=[['1','Алғашқы тексеру','1 рет тексеру',ST.checks>=1],['10','Тәжірибелі','10 тексеру',ST.checks>=10],['Б','Бағбан','3 өсімдік бақта',G.length>=3],['Е','Емші','5 емдеу ісі',tasksDone>=5],
+   ['★','Құтқарушы','Ауру өсімдікті сауықтыру',saved],['Э','Зерттеуші','5 ауруды оқу',ST.wiki>=5],['К','Күтім білгірі','3 күтім кеңесі',ST.care>=3],['?','Сұрақшыл','5 сұрақ',ST.chats>=5],['Т','Тәртіпті','6 күнтізбе ісі',calDone>=6],['↗','Бөлісуші','Нәтижемен бөлісу',ST.shares>=1]];
+  $('badges').innerHTML=B.map(([i,n,d,ok])=>`<div class="bdg ${ok?'':'lock'}"><i>${i}</i><b>${n}</b><span>${d}</span></div>`).join('');
+}
+
+/* ===== Күтім кеңесшісі ===== */
+const CARE_POP=['Монстера','Орхидея','Фикус','Алоэ','Кактус','Қызанақ','Қияр','Раушан'];
+$('careChips').innerHTML=CARE_POP.map(c=>`<button class="chip" type="button">${c}</button>`).join('');
+document.querySelectorAll('.sg').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.sg').forEach(x=>x.setAttribute('aria-pressed',x===b));$('segDz').hidden=b.dataset.s!=='dz';$('segCare').hidden=b.dataset.s!=='care';document.querySelector('.search').style.visibility=b.dataset.s==='dz'?'visible':'hidden'}));
+const CI={water:['Суару','#3b6fd8','#e8eefc','<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>'],light:['Жарық','#b07800','#fff4d6','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>'],temp:['Температура','#e04f3a','#fde9e5','<path d="M14 14V5a2 2 0 0 0-4 0v9a4 4 0 1 0 4 0z"/>'],humidity:['Ылғалдылық','#2a9d8f','#e0f4f1','<path d="M7 16a4 4 0 0 0 8 0c0-3-4-8-4-8s-4 5-4 8zM17 10s2 2.4 2 4a2 2 0 0 1-4 0"/>'],feed:['Тыңайту','#1f8a4c','#e3f3e6','<path d="M5 20c0-8 5-14 14-15-1 9-6 15-14 15zM5 20l7-7"/>'],soil:['Топырақ','#7a5a3a','#f3ece4','<path d="M3 16h18M5 20h14M7 16c0-3 2-5 5-5s5 2 5 5"/>'],pests:['Жиі зиянкестер','#c0392b','#fde9e5','<circle cx="12" cy="13" r="4"/><path d="M12 9V6M8 11l-3-2M16 11l3-2M8 15l-3 2M16 15l3 2"/>'],tip:['Кеңес','#5b3fd8','#ece8fc','<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>']};
+async function care(name){name=name.trim();if(!name)return;const box=$('careRes');
+  box.innerHTML=`<div class="card care"><p class="mute">«${esc(name)}» күтімі дайындалып жатыр…</p></div>`;
+  const msg=`«${name}» өсімдігінің күтімі туралы ТЕК JSON қайтар, басқа мәтін жазба: {"plant":"атауы","water":"","light":"","temp":"","humidity":"","feed":"","soil":"","pests":"","tip":""}. Әр өріс қазақ тілінде 1–2 қысқа сөйлем. Егер бұл өсімдік болмаса: {"error":"себебі"}.`;
+  try{const txt=await AI.chat([{role:'user',content:msg}],'',()=>{});bump('care');
+    let j=null;try{j=JSON.parse(String(txt).match(/\{[\s\S]*\}/)[0])}catch(e){}
+    if(!j){box.innerHTML=`<div class="card care"><h2>${esc(name)}</h2><p style="white-space:pre-wrap">${esc(txt)}</p></div>`;return}
+    if(j.error){box.innerHTML=`<div class="card care"><div class="warn">${esc(j.error)}</div></div>`;return}
+    box.innerHTML=`<div class="card care"><h2>${esc(j.plant||name)} — күтім картасы</h2><div class="rows">${Object.keys(CI).filter(k=>j[k]).map(k=>`<div class="cr"><i style="color:${CI[k][1]};background:${CI[k][2]}"><svg viewBox="0 0 24 24">${CI[k][3]}</svg></i><div><b>${CI[k][0]}</b><span>${esc(j[k])}</span></div></div>`).join('')}</div>
+    <div class="brow"><button class="pill" id="careAsk">Толығырақ ЖИ-ден сұрау</button><button class="pill" id="careShare">Бөлісу</button></div></div>`;
+    $('careAsk').addEventListener('click',()=>{setContext(j,'Күтім: '+(j.plant||name));show('chat')});
+    $('careShare').addEventListener('click',()=>shareText(`${j.plant||name} күтімі (CyberPak) 🌿\nСуару: ${j.water||''}\nЖарық: ${j.light||''}\nТемпература: ${j.temp||''}`));
+  }catch(e){box.innerHTML=`<div class="card care"><div class="warn">Кеңес алу мүмкін болмады. Қайта көріңіз.</div></div>`}
+}
+$('careF').addEventListener('submit',e=>{e.preventDefault();care($('careQ').value)});
+$('careChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){$('careQ').value=b.textContent;care(b.textContent)}});
+
+/* ===== Бөлісу, дауыс ===== */
+async function shareText(t){const full=t+'\n'+(location.protocol.startsWith('http')?location.origin:'');bump('shares');
+  try{if(navigator.share){await navigator.share({title:'CyberPak',text:full});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(full);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  try{await navigator.clipboard.writeText(full);toast('Мәтін көшірілді — WhatsApp ашылды')}catch(e){}
+}
+function say(t){try{const ss=window.speechSynthesis;ss.cancel();const u=new SpeechSynthesisUtterance(t);const vs=ss.getVoices();const v=vs.find(v=>/^kk/i.test(v.lang))||vs.find(v=>/^ru/i.test(v.lang));if(v){u.voice=v;u.lang=v.lang}else u.lang='kk-KZ';u.rate=.95;ss.speak(u);toast(v&&/^kk/i.test(v.lang)?'Оқып жатыр…':'Оқып жатыр (қазақ дауысы құрылғыда болмаса, орыс дауысымен)')}catch(e){toast('Бұл құрылғыда дыбыстау қолжетімсіз')}}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){const mic=$('mic');mic.hidden=false;let rec=null;
+  mic.addEventListener('click',()=>{if(rec){rec.stop();return}
+    rec=new SR();rec.lang='kk-KZ';rec.interimResults=true;mic.classList.add('rec');
+    rec.onresult=e=>{inp.value=[...e.results].map(r=>r[0].transcript).join('')};
+    rec.onerror=()=>toast('Дауысты тану мүмкін болмады');
+    rec.onend=()=>{mic.classList.remove('rec');rec=null;if(inp.value.trim())ask(inp.value)};
+    try{rec.start()}catch(e){mic.classList.remove('rec');rec=null}});
+}
+
+/* ===== PWA: телефонға орнату ===== */
+if(!inClaude&&'serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('/sw.js').catch(()=>{})}
+let instEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('inst').hidden=false});
+$('inst').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice.catch(()=>{});instEv=null;$('inst').hidden=true});
+
 initStats();
+show(location.hash.slice(1)||'check');
 }
 </script>
 </body>
