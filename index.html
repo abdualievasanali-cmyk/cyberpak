@@ -21,6 +21,7 @@
 --g:#1f8a4c;--gd:#176b3a;--mint:#e3f3e6;--sun:#ffc84a;--sunl:#fff4d6;--red:#e04f3a;--redl:#fde9e5;--amb:#e89a1c;--ambl:#fdf1dc;
 --r:22px;--sh:0 10px 30px -18px rgba(17,38,26,.35)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Montserrat,Inter,sans-serif;font-weight:800;line-height:1.12;margin:0 0 .4em;text-wrap:balance}
@@ -40,7 +41,7 @@ button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid
 .logo i{width:34px;height:34px;border-radius:11px;background:var(--g);display:grid;place-items:center}
 .logo small{display:block;font:600 11px Inter,sans-serif;color:var(--g);margin-top:-2px}
 .tabs{display:flex;gap:4px;margin-left:auto}
-.tab{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--mute);font-weight:600;font-size:15px;padding:10px 14px;border-radius:14px;min-height:44px}
+.tab{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--mute);font-weight:600;font-size:15px;padding:10px 12px;white-space:nowrap;border-radius:14px;min-height:44px}
 .tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tab[aria-selected=true]{background:var(--mint);color:var(--g)}
 .tab:hover{color:var(--g)}
@@ -48,7 +49,13 @@ button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid
 .inst+.tabs{margin-left:8px}
 .aboutL{margin-left:auto;color:var(--g);font-weight:700;font-size:14px;text-decoration:none;border:2px solid var(--mint);border-radius:12px;padding:8px 12px;white-space:nowrap}
 .inst+.aboutL{margin-left:8px}
-.aboutL+.tabs{margin-left:8px}
+.langB{margin-left:8px;border:0;background:var(--ink);color:#fff;font:700 13px Inter;border-radius:12px;padding:8px 10px;min-height:38px}
+.langB+.tabs{margin-left:8px}
+.aboutL+.langB+.tabs{margin-left:8px}
+html.i18n-wait body{opacity:0}
+@media(max-width:1180px) and (min-width:761px){.logo small{display:none}.tab{padding:10px 8px;font-size:14px}.tab svg{width:20px;height:20px}}
+@media(max-width:420px){.logo small{display:none}.aboutL{padding:7px 9px;font-size:13px}}
+
 main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
 .view{display:none;animation:fade .3s ease}.view.on{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}}
@@ -66,6 +73,7 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
   <a class="logo" href="#check"><i><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27C6 13 15 6 28 5c0 13-8 22-22 22z" fill="#fff"/><path d="M7 26C13 19 19 13 25 8" stroke="#1f8a4c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></i><span>CyberPak<small>LeafDoc · өсімдік дәрігері</small></span></a>
   <button class="inst" id="inst" hidden>Орнату</button>
   <a class="aboutL" href="#about" aria-label="Жоба туралы">Жоба туралы</a>
+  <button class="langB" id="langB" type="button" aria-label="Тілді ауыстыру / Сменить язык">РУС</button>
   <nav class="tabs" role="tablist" aria-label="Бөлімдер">
     <button class="tab" role="tab" data-v="check" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 15c0-4 3-7 8-7 0 5-3 8-8 7z"/></svg>Тексеру</button>
     <button class="tab" role="tab" data-v="garden" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6 13h12l-1.5 8h-9z"/><path d="M12 13V8M12 8c0-3 2-5 5-5 0 3-2 5-5 5zM12 9C12 6.5 10.3 5 8 5c0 2.5 1.7 4 4 4z"/></svg>Бағым</button>
@@ -98,6 +106,18 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
 .go{background:var(--g);color:#fff;flex:1}.go:hover:not(:disabled){background:var(--gd)}.go:disabled{opacity:.45;cursor:not-allowed}
 .ghost{background:var(--mint);color:var(--g)}.ghost:disabled{opacity:.45}
 .status{font-size:13px;color:var(--mute);margin:10px 2px 0}
+.strip{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.strip .th{position:relative;width:64px;height:64px;border-radius:14px;overflow:hidden;box-shadow:var(--sh)}
+.strip .th img{width:100%;height:100%;object-fit:cover}
+.strip .th button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(17,38,26,.75);color:#fff;font-size:14px;line-height:1;padding:0}
+.strip .add{width:64px;height:64px;border-radius:14px;border:2px dashed #bcd9c3;display:grid;place-items:center;color:var(--g);font-size:12px;font-weight:700;text-align:center;cursor:pointer;line-height:1.2;background:#fff}
+.strip .hint{font-size:12.5px;color:var(--mute);flex:1 1 140px}
+.mode{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.mbtn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;font-weight:600;font-size:14px;color:var(--ink);min-height:38px}
+.mbtn[aria-pressed=true]{border-color:var(--g);background:var(--mint);color:var(--g)}
+.qbox{margin-top:14px;padding:14px 16px;border-radius:16px;background:#e8eefc;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.qbox b{display:block;color:#2c49b8;font-size:13px}.qbox p{margin:2px 0 0;flex:1 1 240px}
+.src{font-size:12px;color:var(--mute);margin-top:6px}
 .tips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
 .tip{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:18px;padding:14px;font-size:14px;line-height:1.35;box-shadow:var(--sh)}
 .tip svg{flex:none;width:36px;height:36px;padding:8px;border-radius:12px;background:var(--sunl);fill:none;stroke:#b07800;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -123,7 +143,9 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
         <span>JPG / PNG · суретті осында сүйреуге болады</span>
         <img id="prev" alt="Жүктелген жапырақ" hidden><div class="beam"></div>
       </label>
-      <input id="file" type="file" accept="image/*" hidden>
+      <input id="file" type="file" accept="image/*" multiple hidden>
+      <div class="strip" id="strip" hidden></div>
+      <div class="mode" id="modeBox" hidden><span class="sm mute">Талдау әдісі:</span><button class="mbtn" data-m="ai" aria-pressed="true">ЖИ (онлайн)</button><button class="mbtn" data-m="cnn" aria-pressed="false">Өз CNN моделіміз</button></div>
       <div class="row"><button class="btn go" id="go" disabled>Талдау</button><button class="btn ghost" id="reset" disabled>Қайта</button></div>
       <p class="status" id="status">Нәтиже — ЖИ болжамы, маман кеңесін алмастырмайды.</p>
     </div>
@@ -288,6 +310,26 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
 .nowcard .big{font:800 44px Montserrat;color:var(--sun)}
 </style>
 <section class="view" id="v-cal" role="tabpanel">
+<style>
+.wx{margin-bottom:16px}
+.wxh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.wxh h2{margin:0}
+.wxc{display:flex;gap:8px;flex-wrap:wrap}
+.wxc select{min-height:44px;border-radius:12px;border:2px solid var(--line);padding:0 10px;font:600 15px Inter;color:var(--ink);background:#fff}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.day{background:#f5f8f4;border-radius:16px;padding:14px}
+.day b{display:block}.day .t{font:800 22px Montserrat;margin:4px 0}
+.day .m{font-size:13px;color:var(--mute)}
+.risks{display:grid;gap:8px;margin-top:14px}
+.rk{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:#f5f8f4;flex-wrap:wrap}
+.rk .bd{flex:none}.rk span{flex:1 1 220px;font-size:14.5px}
+@media(max-width:600px){.days{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="card wx" id="wx">
+    <div class="wxh"><h2>Ауа райы бойынша ауру қаупі</h2><div class="wxc"><select id="city" aria-label="Қала"></select><button class="pill" id="geo" type="button">Менің орным</button></div></div>
+    <div id="wxBody"><p class="mute">Қаланы таңдаңыз — 3 күндік болжам мен ауру қаупі шығады.</p></div>
+    <p class="status" style="margin-top:10px">Болжам: Open-Meteo. Қауіп — жалпы агрономиялық ережелер бойынша есептелген бағалау.</p>
+  </div>
   <h1>Бағбан күнтізбесі</h1>
   <p class="mute" style="margin-top:0">Қазақстан климатына арналған жалпы кеңестер. Орындалғанын белгілеңіз — белгілер осы құрылғыда сақталады.</p>
   <div class="nowcard"><div><h2 id="nowTitle">Осы ай</h2><p id="nowSub">Басты 3 іс</p></div><div class="big" id="nowPct">0%</div></div>
@@ -381,6 +423,8 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
    <div><b>5. Нәтиже</b><span>Ауру, %, емдеу, алдын алу</span></div>
   </div><p class="mute sm" style="margin-bottom:0">Сенімділік 60%-дан төмен болса, жүйе басқа фото немесе маманды ұсынады. Суреттер серверде сақталмайды, тіркелу жоқ.</p></div>
 
+  <div class="card ab" id="statsCard"><h2>Жоба статистикасы</h2><div id="statsBody"><p class="mute">Жүктелуде…</p></div></div>
+  <div class="card ab" id="tgCard" hidden><h2>Telegram-бот</h2><p class="mute" style="margin-top:0">Фотоны Telegram-ға жіберіңіз — сол диагнозды аласыз.</p><a class="btn go" id="tgLink" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;max-width:320px">Telegram-да ашу</a></div>
   <div class="card ab"><h2>Технологиялар</h2><div class="tech">
    <div><b>HTML, CSS, JavaScript</b><span>Мобильді қосымша сияқты веб-сайт (PWA)</span></div>
    <div><b>Vercel</b><span>Хостинг және серверлік функциялар</span></div>
@@ -408,7 +452,9 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const NOTE='Нәтиже — ЖИ болжамы, маман кеңесін алмастырмайды.';
+let LANG=store.get('cp-lang','kk');
+const L=k=>(LANG==='ru'&&window.RU&&window.RU[k])||k;
+let NOTE='Нәтиже — ЖИ болжамы, маман кеңесін алмастырмайды.';
 let ST=store.get('cp-stats',{checks:0,wiki:0,care:0,chats:0,shares:0});
 const bump=k=>{ST[k]=(ST[k]||0)+1;store.set('cp-stats',ST)};
 let tT=0;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),2600)}
@@ -520,62 +566,72 @@ const toB64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(St
 async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'server'),{code:r.status===429?'rate_limited':'server'});return j}
 const AI={
-  async analyze(blob){
+  async analyze(list){
     if(inClaude){const s=await getSample();if(!s)throw{code:'unavailable'};
-      try{return await s.json(ANALYZE_PROMPT,{images:[blob],modelTier:'default'})}
+      const pr=ANALYZE_PROMPT.replace('"message"','"question":"сенімділік 70-тен төмен болса нақтылау сұрағы, әйтпесе бос","message"')+(LANG==='ru'?' Весь текст на русском языке.':'');
+      try{return await s.json(pr,{images:list,modelTier:'default'})}
       catch(e){const m=e&&e.text&&e.text.match(/\{[\s\S]*\}/);if(m)return JSON.parse(m[0]);throw e}}
-    return post('/api/analyze',{image:await toB64(blob)});
+    return post('/api/analyze',{images:await Promise.all(list.map(toB64)),lang:LANG});
   },
   async chat(history,context,onText){
     if(inClaude){const s=await getSample();if(!s)throw{code:'unavailable'};
-      const sys=CHAT_PROMPT+(context?'\nКонтекст (JSON): '+context:'');
+      const sys=CHAT_PROMPT+(LANG==='ru'?' Отвечай на русском.':'')+(context?'\nКонтекст (JSON): '+context:'');
       const msgs=history.map((m,i)=>i===0?{role:'user',content:sys+'\n\nСұрақ: '+m.content}:m);
       const r=await s(msgs,{cache:false,modelTier:'default',onText:({text})=>onText(text)});return r.text}
-    const j=await post('/api/chat',{messages:history,context});onText(j.text);return j.text;
+    const j=await post('/api/chat',{messages:history,context,lang:LANG});onText(j.text);return j.text;
   }
 };
 
 /* ===== Тексеру ===== */
 const file=$('file'),drop=$('drop'),prev=$('prev'),go=$('go'),reset=$('reset'),status=$('status'),res=$('result');
-let blob=null,busy=false,lastThumb=null,lastDiag=null,recheckId=null;
+let blob=null,blobs=[],busy=false,lastThumb=null,lastDiag=null,recheckId=null,mode='ai';
 function thumbOf(b){return new Promise(ok=>{const img=new Image(),u=URL.createObjectURL(b);img.onload=()=>{const k=Math.min(1,320/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);try{ok(c.toDataURL('image/jpeg',.7))}catch(e){ok(null)}};img.onerror=()=>ok(null);img.src=u})}
-function shrink(f){return new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(f);
-  img.onload=()=>{const k=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas');
+function shrink(f,max=1280){return new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
     c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
     URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('img')),'image/jpeg',.85)};
   img.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};img.src=u})}
-async function take(f){
-  if(!f||!f.type.startsWith('image/')){status.textContent='Тек сурет файлын таңдаңыз (JPG, PNG).';return}
-  try{blob=await shrink(f)}catch(e){status.textContent='Суретті ашу мүмкін болмады.';return}
-  prev.src=URL.createObjectURL(blob);prev.hidden=false;go.disabled=false;reset.disabled=false;
-  lastThumb=await thumbOf(blob);
-  status.textContent='Сурет дайын. «Талдау» батырмасын басыңыз.';res.classList.remove('on');
+async function take(files){
+  const arr=[...(files||[])].filter(f=>f&&f.type&&f.type.startsWith('image/'));
+  if(!arr.length){status.textContent=L('Тек сурет файлын таңдаңыз (JPG, PNG).');return}
+  for(const f of arr){if(blobs.length>=3)break;try{blobs.push(await shrink(f,1024))}catch(e){}}
+  if(!blobs.length){status.textContent=L('Суретті ашу мүмкін болмады.');return}
+  blob=blobs[0];prev.src=URL.createObjectURL(blob);prev.hidden=false;go.disabled=false;reset.disabled=false;
+  lastThumb=await thumbOf(blob);renderStrip();
+  status.textContent=blobs.length>1?L('Фото саны: ')+blobs.length+L(' — ЖИ барлығын бірге талдайды.'):L('Сурет дайын. «Талдау» батырмасын басыңыз.');res.classList.remove('on');
 }
-file.addEventListener('change',()=>take(file.files[0]));
+function renderStrip(){const st=$('strip');st.hidden=!blobs.length;
+  st.innerHTML=blobs.map((b,i)=>`<div class="th"><img src="${URL.createObjectURL(b)}" alt=""><button type="button" data-rm="${i}" aria-label="${L('Өшіру')}">×</button></div>`).join('')+(blobs.length<3?`<label class="add" for="file">+ ${L('Фото')}</label><span class="hint">${L('Дәлірек болу үшін жапырақтың астын немесе бүкіл өсімдікті қосыңыз (3 фотоға дейін)')}</span>`:'');}
+$('strip').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;blobs.splice(+b.dataset.rm,1);if(!blobs.length){reset.click();return}blob=blobs[0];prev.src=URL.createObjectURL(blob);thumbOf(blob).then(t=>lastThumb=t);renderStrip()});
+file.addEventListener('change',()=>{take(file.files);file.value=''});
 drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});
 drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
-drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');take(e.dataTransfer.files[0])});
-reset.addEventListener('click',()=>{blob=null;file.value='';prev.hidden=true;prev.removeAttribute('src');go.disabled=true;reset.disabled=true;res.classList.remove('on');status.textContent=NOTE});
+drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');take(e.dataTransfer.files)});
+reset.addEventListener('click',()=>{blob=null;blobs=[];renderStrip();file.value='';prev.hidden=true;prev.removeAttribute('src');go.disabled=true;reset.disabled=true;res.classList.remove('on');status.textContent=NOTE});
 
 const list=a=>(Array.isArray(a)&&a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>—</p>');
 function findWiki(name){const n=String(name||'').toLowerCase();return [...D].sort((a,b)=>b.n.length-a.n.length).find(d=>{const w=d.n.toLowerCase().split(' ')[0];return w.length>3&&n.includes(w.slice(0,6))})}
 function renderResult(d){
   res.classList.add('on');
   if(!d||d.valid===false){res.innerHTML=`<h2>Сурет анық емес</h2><div class="warn">${esc(d&&d.message||'Жапырақ анық көрінбейді.')} Жапырақты жақыннан, жақсы жарықта қайта түсіріңіз.</div>`;return}
-  const c=Math.max(0,Math.min(100,Math.round(+d.confidence||0))),R=54,L=2*Math.PI*R,w=findWiki(d.disease);
+  const c=Math.max(0,Math.min(100,Math.round(+d.confidence||0))),R=54,CL=2*Math.PI*R,w=findWiki(d.disease);
   const lv=d.healthy?['Сау','ok']:w?LV[w.lv]:['Ауру анықталды','mid'];
   setContext({plant:d.plant,disease:d.disease,healthy:d.healthy,confidence:d.confidence,symptoms:d.symptoms,treatment:d.treatment},(d.plant||'')+' — '+(d.disease||''));
-  res.innerHTML=`<div class="res"><div class="ring"><svg viewBox="0 0 132 132"><circle class="bg" cx="66" cy="66" r="${R}"/><circle class="fg" id="fg" cx="66" cy="66" r="${R}" stroke-dasharray="${L}" stroke-dashoffset="${L}"/></svg><b>${c}%</b><small>сенімділік</small></div>
+  res.innerHTML=`<div class="res"><div class="ring"><svg viewBox="0 0 132 132"><circle class="bg" cx="66" cy="66" r="${R}"/><circle class="fg" id="fg" cx="66" cy="66" r="${R}" stroke-dasharray="${CL}" stroke-dashoffset="${CL}"/></svg><b>${c}%</b><small>сенімділік</small></div>
     <div><div class="badges"><span class="bd ${lv[1]}">${esc(lv[0])}</span><span class="bd n">Өсімдік: ${esc(d.plant)}</span></div>
     <h2 style="font-size:clamp(24px,3.4vw,32px)">${esc(d.disease)}</h2>
-    ${c<60?'<div class="warn">Сенімділік төмен. Басқа бұрыштан тағы бір фото жүктеңіз немесе маманға көрсетіңіз.</div>':''}</div></div>
+    ${d.source?`<p class="src">${esc(L('Дереккөз'))}: ${esc(d.source)}</p>`:''}
+    ${c<60?`<div class="warn">${L('Сенімділік төмен. Басқа бұрыштан тағы бір фото жүктеңіз немесе маманға көрсетіңіз.')}</div>`:''}</div></div>
+    ${d.question?`<div class="qbox"><p><b>${L('ЖИ нақтылау сұрағы')}</b>${esc(d.question)}</p><button class="pill" id="qPhoto">${L('Тағы фото қосу')}</button><button class="pill dark" id="qChat">${L('Чатта жауап беру')}</button></div>`:''}
     <div class="cols"><div class="box s"><h3>Белгілері</h3>${list(d.symptoms)}</div><div class="box t"><h3>Емдеу</h3>${list(d.treatment)}</div><div class="box p"><h3>Алдын алу</h3>${list(d.prevention)}</div></div>
     <div class="ract"><p id="fbTxt">ЖИ дұрыс анықтады ма?</p><button class="pill yes" data-v="ok">Дұрыс</button><button class="pill no" data-v="bad">Қате</button>
     ${w?`<button class="pill" id="toWiki">Энциклопедияда ашу</button>`:''}<button class="pill dark" id="toChat">ЖИ-ден сұрау</button></div>
     <div class="brow"><button class="btn go" id="toGarden" style="flex:1 1 200px">${recheckId?'Тарихқа қосылды ✓':'Бағыма қосу + емдеу жоспары'}</button><button class="pill" id="shareR">Бөлісу</button>${'speechSynthesis' in window?'<button class="pill" id="sayR">Тыңдау</button>':''}</div>`;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=$('fg');if(f)f.style.strokeDashoffset=L*(1-c/100)}));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=$('fg');if(f)f.style.strokeDashoffset=CL*(1-c/100)}));
   res.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>vote(b.dataset.v,b)));
   $('toChat').addEventListener('click',()=>show('chat'));
+  if($('qPhoto'))$('qPhoto').addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});if(blobs.length<3)file.click();else toast(L('3 фото қосылған — біреуін өшіріңіз'))});
+  if($('qChat'))$('qChat').addEventListener('click',()=>{show('chat');inp.value='';bubble('a',d.question);inp.placeholder=L('Жауабыңызды жазыңыз…');inp.focus()});
   lastDiag=d;bump('checks');
   const tg=$('toGarden');
   if(recheckId){addCheck(recheckId,d);tg.disabled=true;recheckId=null}
@@ -587,9 +643,9 @@ function renderResult(d){
 }
 go.addEventListener('click',async()=>{
   if(!blob||busy)return;busy=true;go.disabled=true;reset.disabled=true;drop.classList.add('busy');
-  status.textContent='ЖИ жапырақты сканерлеп жатыр…';
-  try{renderResult(await AI.analyze(blob));status.textContent=NOTE}
-  catch(e){status.textContent=e&&e.code==='rate_limited'?'Сұраулар тым көп. Біраз күтіп, қайта көріңіз.':'Талдау сәтсіз аяқталды. Интернетті тексеріп, қайта көріңіз.'}
+  status.textContent=mode==='cnn'?L('Өз CNN моделіміз құрылғыда талдап жатыр…'):L('ЖИ жапырақты сканерлеп жатыр…');
+  try{renderResult(mode==='cnn'?await cnnPredict(blob):await AI.analyze(blobs.length?blobs:[blob]));status.textContent=NOTE}
+  catch(e){console.error('analyze',e);status.textContent=e&&e.code==='rate_limited'?'Сұраулар тым көп. Біраз күтіп, қайта көріңіз.':'Талдау сәтсіз аяқталды. Интернетті тексеріп, қайта көріңіз.'}
   finally{busy=false;go.disabled=!blob;reset.disabled=!blob;drop.classList.remove('busy')}
 });
 
@@ -752,11 +808,11 @@ async function shareText(t){const full=t+'\n'+(location.protocol.startsWith('htt
   const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(full);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
   try{await navigator.clipboard.writeText(full);toast('Мәтін көшірілді — WhatsApp ашылды')}catch(e){}
 }
-function say(t){try{const ss=window.speechSynthesis;ss.cancel();const u=new SpeechSynthesisUtterance(t);const vs=ss.getVoices();const v=vs.find(v=>/^kk/i.test(v.lang))||vs.find(v=>/^ru/i.test(v.lang));if(v){u.voice=v;u.lang=v.lang}else u.lang='kk-KZ';u.rate=.95;ss.speak(u);toast(v&&/^kk/i.test(v.lang)?'Оқып жатыр…':'Оқып жатыр (қазақ дауысы құрылғыда болмаса, орыс дауысымен)')}catch(e){toast('Бұл құрылғыда дыбыстау қолжетімсіз')}}
+function say(t){try{const ss=window.speechSynthesis;ss.cancel();const u=new SpeechSynthesisUtterance(t);const vs=ss.getVoices();const v=LANG==='ru'?vs.find(v=>/^ru/i.test(v.lang)):(vs.find(v=>/^kk/i.test(v.lang))||vs.find(v=>/^ru/i.test(v.lang)));if(v){u.voice=v;u.lang=v.lang}else u.lang='kk-KZ';u.rate=.95;ss.speak(u);toast(v&&/^kk/i.test(v.lang)?'Оқып жатыр…':'Оқып жатыр (қазақ дауысы құрылғыда болмаса, орыс дауысымен)')}catch(e){toast('Бұл құрылғыда дыбыстау қолжетімсіз')}}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR){const mic=$('mic');mic.hidden=false;let rec=null;
   mic.addEventListener('click',()=>{if(rec){rec.stop();return}
-    rec=new SR();rec.lang='kk-KZ';rec.interimResults=true;mic.classList.add('rec');
+    rec=new SR();rec.lang=LANG==='ru'?'ru-RU':'kk-KZ';rec.interimResults=true;mic.classList.add('rec');
     rec.onresult=e=>{inp.value=[...e.results].map(r=>r[0].transcript).join('')};
     rec.onerror=()=>toast('Дауысты тану мүмкін болмады');
     rec.onend=()=>{mic.classList.remove('rec');rec=null;if(inp.value.trim())ask(inp.value)};
@@ -767,6 +823,94 @@ if(SR){const mic=$('mic');mic.hidden=false;let rec=null;
 if(!inClaude&&'serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('/sw.js').catch(()=>{})}
 let instEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('inst').hidden=false});
 $('inst').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice.catch(()=>{});instEv=null;$('inst').hidden=true});
+
+/* ===== Ауа райы қаупі ===== */
+const CITIES=[['Алматы',43.24,76.89],['Астана',51.17,71.45],['Шымкент',42.32,69.59],['Қарағанды',49.81,73.09],['Ақтөбе',50.28,57.17],['Тараз',42.9,71.37],['Павлодар',52.29,76.97],['Өскемен',49.95,82.61],['Семей',50.41,80.23],['Атырау',47.1,51.92],['Қостанай',53.21,63.62],['Қызылорда',44.85,65.51],['Орал',51.23,51.37],['Петропавл',54.87,69.15],['Түркістан',43.3,68.25],['Талдықорған',45.02,78.37],['Көкшетау',53.28,69.39],['Ақтау',43.65,51.2],['Жезқазған',47.8,67.71]];
+const citySel=$('city');citySel.innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+let wxPos=store.get('cp-city',{i:0});
+function riskOf(d){const t=(d.tmax+d.tmin)/2,h=d.rh,out=[];
+  if(d.tmin<=0)out.push(['hi','Үсік қаупі','Көшеттер мен гүлдерді жауып қойыңыз, сыртқа шығармаңыз.']);
+  if(h>=80&&t>=10&&t<=25)out.push(['hi','Фитофтороз','Ылғал әрі салқын — қызанақ пен картопты тексеріңіз, жапырақты суламаңыз.']);
+  else if(h>=70&&t>=10&&t<=26)out.push(['mid','Фитофтороз','Ылғалдылық жоғары — профилактикалық тексеру жасаңыз.']);
+  if(h>=85&&t>=12&&t<=22)out.push(['hi','Сұр шірік','Желдетіңіз, жемістерді уақытында жинаңыз.']);
+  if(t>=18&&t<=30&&h>=50&&h<=80)out.push([h>=60&&t>=20&&t<=28?'hi':'mid','Ұнтақ тәрізді көгеру','Жылы әрі ылғал — қияр мен асқабақ жапырақтарын тексеріңіз.']);
+  if(d.tmax>=28&&h<45)out.push(['hi','Өрмекші кене','Ыстық әрі құрғақ — жапырақтың астын тексеріп, бүркіңіз.']);
+  return out}
+async function loadWx(lat,lon,label){const box=$('wxBody');box.innerHTML=`<p class="mute">${L('Болжам жүктелуде…')}</p>`;
+  try{const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_max,temperature_2m_min,relative_humidity_2m_mean,precipitation_sum&timezone=auto&forecast_days=3`;
+    const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json(),dd=j.daily;
+    const days=dd.time.map((t,i)=>({t,tmax:Math.round(dd.temperature_2m_max[i]),tmin:Math.round(dd.temperature_2m_min[i]),rh:Math.round(dd.relative_humidity_2m_mean[i]),pr:+(dd.precipitation_sum[i]||0).toFixed(1)}));
+    const names=[L('Бүгін'),L('Ертең'),L('Бүрсүгүні')];
+    const all=[];days.forEach((d,i)=>riskOf(d).forEach(r=>{if(!all.find(x=>x[1]===r[1]))all.push([...r,names[i]])}));
+    const lvl={hi:[L('Жоғары қауіп'),'hi'],mid:[L('Орташа қауіп'),'mid']};
+    box.innerHTML=`<div class="days">${days.map((d,i)=>`<div class="day"><b>${names[i]} · ${esc(label)}</b><div class="t">${d.tmin}…${d.tmax}°C</div><div class="m">${L('Ылғалдылық')} ${d.rh}% · ${L('Жауын')} ${d.pr} мм</div></div>`).join('')}</div>
+    <div class="risks">${all.length?all.map(r=>`<div class="rk"><span class="bd ${lvl[r[0]][1]}">${lvl[r[0]][0]}</span><strong>${L(r[1])}</strong><span>${L(r[2])} <em class="mute">(${r[3]})</em></span></div>`).join(''):`<div class="rk"><span class="bd ok">${L('Төмен қауіп')}</span><span>${L('Жақын 3 күнде ауа райы ауруларға қолайсыз. Бөлме өсімдіктерін бақылауды жалғастырыңыз.')}</span></div>`}</div>`;
+  }catch(e){box.innerHTML=`<div class="warn">${L('Ауа райын жүктеу мүмкін болмады. Интернетті тексеріңіз.')}</div>`}}
+function wxFromSel(){const c=CITIES[+citySel.value];store.set('cp-city',{i:+citySel.value});loadWx(c[1],c[2],c[0])}
+citySel.value=String(wxPos.i||0);citySel.addEventListener('change',wxFromSel);
+$('geo').addEventListener('click',()=>{if(!navigator.geolocation){toast(L('Геолокация қолжетімсіз'));return}
+  navigator.geolocation.getCurrentPosition(p=>loadWx(p.coords.latitude.toFixed(2),p.coords.longitude.toFixed(2),L('Сіздің орныңыз')),()=>toast(L('Орынды анықтау мүмкін болмады')),{timeout:8000})});
+let wxLoaded=false;document.querySelector('.tab[data-v=cal]').addEventListener('click',()=>{if(!wxLoaded){wxLoaded=true;wxFromSel()}});
+if(location.hash==='#cal'){wxLoaded=true;setTimeout(wxFromSel,0)}
+
+/* ===== Статистика және Telegram ===== */
+async function loadStats(){const box=$('statsBody');
+  try{const r=await fetch('/api/stats');if(!r.ok)throw 0;const j=await r.json();
+    if(j.bot){$('tgCard').hidden=false;$('tgLink').href='https://t.me/'+encodeURIComponent(j.bot);$('tgLink').textContent='@'+j.bot}
+    if(!j.enabled){box.innerHTML=`<p class="mute">${L('Статистика базасы әлі қосылмаған (Upstash).')}</p>`;return}
+    const n=j.ok+j.bad,acc=n?Math.round(j.ok/n*100):null,mx=Math.max(1,...j.top.map(x=>x.count));
+    box.innerHTML=`<div class="gstats" style="margin-bottom:12px"><div class="gs"><b>${j.total}</b><span>${L('барлық талдау')}</span></div><div class="gs"><b>${j.web}</b><span>${L('сайттан')}</span></div><div class="gs"><b>${j.telegram}</b><span>Telegram</span></div><div class="gs"><b>${acc==null?'—':acc+'%'}</b><span>${L('ЖИ дәлдігі')}${n?' ('+n+')':''}</span></div></div>
+    <h3>${L('Жиі анықталған аурулар')}</h3><div class="bars">${j.top.length?j.top.map(x=>`<div class="b"><span>${esc(x.name)}</span><strong>${x.count}</strong><div class="t"><i style="width:${Math.round(x.count/mx*100)}%"></i></div></div>`).join(''):`<p class="mute">${L('Әзірге дерек жоқ.')}</p>`}</div>`;
+  }catch(e){box.innerHTML=`<p class="mute">${L('Статистика қазір қолжетімсіз.')}</p>`}}
+if(!inClaude)loadStats();else $('statsBody').innerHTML='<p class="mute">'+L('Статистика тек cyberpak.vercel.app сайтында көрінеді.')+'</p>';
+
+/* ===== Өз CNN моделіміз (TensorFlow.js, /model/ папкасы болса) ===== */
+let cnn=null,cnnClasses=null;
+const PV={Apple:'Алма',Blueberry:'Көкжидек',Cherry:'Шие',Corn:'Жүгері',Grape:'Жүзім',Orange:'Апельсин',Peach:'Шабдалы',Pepper:'Бұрыш',Potato:'Картоп',Raspberry:'Таңқурай',Soybean:'Соя',Squash:'Асқабақ',Strawberry:'Құлпынай',Tomato:'Қызанақ'};
+const PVD={healthy:'Сау',Late_blight:'Фитофтороз',Early_blight:'Альтернариоз (құрғақ дақ)',Powdery_mildew:'Ұнтақ тәрізді көгеру',Bacterial_spot:'Бактериялық дақ',Apple_scab:'Таз қотыр (парша)',Cedar_apple_rust:'Тат ауруы',Common_rust:'Тат ауруы',Black_rot:'Қара шірік',Leaf_Mold:'Жапырақ көгері',Septoria_leaf_spot:'Септориоз',Spider_mites:'Өрмекші кене',Target_Spot:'Нысана дақ',Tomato_mosaic_virus:'Мозаика вирусы',Tomato_Yellow_Leaf_Curl_Virus:'Сары бүріс вирусы',Leaf_scorch:'Жапырақ күйігі',Northern_Leaf_Blight:'Солтүстік жапырақ дағы',Cercospora_leaf_spot:'Церкоспороз',Esca:'Эска',Leaf_blight:'Жапырақ дағы',Haunglongbing:'Цитрус көгеруі'};
+function pvName(c){const [pl,ds]=String(c).split('___');const plant=PV[(pl||'').split(/[_(,]/)[0]]||pl.replace(/_/g,' ');
+  const key=Object.keys(PVD).find(k=>(ds||'').includes(k));return{plant,disease:key?PVD[key]:(ds||'').replace(/_/g,' '),healthy:/healthy/i.test(ds||'')}}
+async function cnnAvailable(){if(inClaude)return false;try{const r=await fetch('/model/model.json',{method:'HEAD'});return r.ok}catch(e){return false}}
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function cnnPredict(b){
+  if(!cnn){await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js');
+    cnn=await tf.loadLayersModel('/model/model.json');cnnClasses=await (await fetch('/model/classes.json')).json()}
+  const img=new Image();img.src=URL.createObjectURL(b);await img.decode();
+  const x=tf.tidy(()=>tf.browser.fromPixels(img).resizeBilinear([224,224]).toFloat().div(127.5).sub(1).expandDims(0));
+  const p=await cnn.predict(x).data();x.dispose();
+  const idx=[...p.keys()].sort((a,c)=>p[c]-p[a]),top=idx[0],nm=pvName(cnnClasses[top]),w=findWiki(nm.disease);
+  return{valid:true,plant:nm.plant,disease:nm.disease,healthy:nm.healthy,confidence:Math.round(p[top]*100),
+    symptoms:w?w.s:[L('Модель тек класты анықтайды — толығырақ ЖИ-ден сұраңыз.')],treatment:w?w.t:(nm.healthy?[L('Күтімді жалғастырыңыз.')]:[L('Емдеу кеңесі үшін «ЖИ-ден сұрау» батырмасын басыңыз.')]),prevention:w?w.p:[],
+    source:'CyberPak CNN (MobileNetV2, PlantVillage) · '+L('құрылғыда, интернетсіз')+' · top-3: '+idx.slice(0,3).map(i=>pvName(cnnClasses[i]).disease+' '+Math.round(p[i]*100)+'%').join(', ')}}
+cnnAvailable().then(ok=>{if(!ok)return;$('modeBox').hidden=false;
+  $('modeBox').addEventListener('click',e=>{const b=e.target.closest('.mbtn');if(!b)return;mode=b.dataset.m;$('modeBox').querySelectorAll('.mbtn').forEach(x=>x.setAttribute('aria-pressed',x===b))})});
+
+/* ===== Тіл: қазақша / русский ===== */
+const MONRX=/^(\d+) (қаң|ақп|нау|сәу|мам|мау|шіл|там|қыр|қаз|қар|жел)$/;
+function trCore(s){const D_=window.RU;if(!D_)return null;if(D_[s])return D_[s];let m;
+  if(m=s.match(/^(\d+) \/ (\d+) орындалды · (.+)$/))return `${m[1]} / ${m[2]} выполнено · ${trCore(m[3])||m[3]}`;
+  if(m=s.match(/^(\d+) бағадан (\d+) дұрыс$/))return `верно ${m[2]} из ${m[1]}`;
+  if(m=s.match(/^(\d+) күн кешікті$/))return `просрочено на ${m[1]} дн.`;
+  if(m=s.match(/^(\d+) күннен кейін$/))return `через ${m[1]} дн.`;
+  if(m=s.match(/^(\d+) іс бүгін орындалуы керек$/))return `${m[1]} дел на сегодня`;
+  if(m=s.match(MONRX))return m[1]+' '+window.RU_MON[m[2]];
+  if(s.includes(' · ')){let ch=false;const out=s.split(' · ').map(p=>{const r=trCore(p.trim());if(r){ch=true;return r}return p}).join(' · ');return ch?out:null}
+  if(m=s.match(/^([^:]{2,40}):\s(.+)$/)){const a=trCore(m[1].trim()),b=trCore(m[2].trim());if(a||b)return (a||m[1])+': '+(b||m[2])}
+  if(m=s.match(/^(.+?) — (.+)$/)){const a=trCore(m[1]),b=trCore(m[2]);if(a&&b)return a+' — '+b}
+  return null}
+function trNode(n){const v=n.nodeValue,s=v.trim();if(!s||!/[А-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(s))return;const r=trCore(s);if(r)n.nodeValue=v.replace(s,r)}
+function trTree(root){if(root.nodeType===3){if(!root.parentElement||!root.parentElement.closest('script,style,.msg,textarea'))trNode(root);return}
+  if(root.nodeType!==1||root.closest('script,style,.msg'))return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,.msg')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let n;while(n=w.nextNode())trNode(n);
+  [root,...root.querySelectorAll('[placeholder],[aria-label],[title],[alt]')].forEach(e=>['placeholder','aria-label','title','alt'].forEach(a=>{const v=e.getAttribute&&e.getAttribute(a);if(v){const r=trCore(v.trim());if(r)e.setAttribute(a,r)}}))}
+function startRu(){document.documentElement.lang='ru';NOTE=L(NOTE);trTree(document.body);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(trTree))).observe(document.body,{childList:true,subtree:true});
+  document.documentElement.classList.remove('i18n-wait')}
+$('langB').textContent=LANG==='ru'?'ҚАЗ':'РУС';
+if(inClaude)$('langB').hidden=true;
+$('langB').addEventListener('click',()=>{store.set('cp-lang',LANG==='ru'?'kk':'ru');location.reload()});
+if(LANG==='ru'&&!inClaude){document.documentElement.classList.add('i18n-wait');setTimeout(()=>document.documentElement.classList.remove('i18n-wait'),2500);
+  loadScript('/ru.js').then(startRu).catch(()=>document.documentElement.classList.remove('i18n-wait'))}
 
 initStats();
 show(location.hash.slice(1)||'check');

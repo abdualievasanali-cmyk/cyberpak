@@ -1,74 +1,69 @@
-# CyberPak (LeafDoc): как выложить сайт
+# CyberPak (LeafDoc): сайт, бот и своя нейросеть
 
-После этих шагов у вас будет своя ссылка вида `https://cyberpak.vercel.app`. На сайте нигде не упоминается Claude, и он открывается у всех без регистрации.
+Сайт: https://cyberpak.vercel.app · Разработчик: Абдуәли Асанәли · РПЗС 25-3
 
-## Что внутри
+## Файлы проекта
 
 ```
-index.html        ← сам сайт (дизайн, загрузка фото, результат, чат с ИИ)
-api/analyze.js    ← сервер: отправляет фото в ИИ и возвращает диагноз
-api/chat.js       ← сервер: отвечает на вопросы в окне чата
-api/feedback.js   ← сервер: счётчик «Дұрыс / Қате» (по желанию)
-api/_ai.js        ← общий код: работа с Gemini или Claude API
-package.json
+index.html            ← сайт: проверка, мой сад, энциклопедия, календарь + погода, чат, о проекте
+ru.js                 ← русский перевод (кнопка РУС/ҚАЗ)
+manifest.webmanifest  ← установка на телефон (PWA)
+sw.js                 ← офлайн-работа (PWA)
+icon-192.png, icon-512.png
+vercel.json           ← даёт функциям до 60 секунд (анализ нескольких фото, бот)
+api/_ai.js            ← общий код ИИ (Gemini или Claude API), промпты, языки
+api/_redis.js         ← подключение к базе статистики (Upstash)
+api/analyze.js        ← анализ 1–3 фото
+api/chat.js           ← чат
+api/feedback.js       ← оценки «Дұрыс / Қате»
+api/stats.js          ← статистика для вкладки «Жоба туралы»
+api/telegram.js       ← Telegram-бот
+train_cnn.ipynb       ← блокнот Google Colab: обучение своей CNN (MobileNetV2 + PlantVillage)
+model/                ← (появится после обучения) своя модель для режима «Өз CNN моделіміз»
 ```
 
-Ключ ИИ хранится только на сервере, поэтому через страницу его никто не увидит.
+Ключи хранятся только в Vercel → Settings → Environment Variables. В файлы их не вставлять.
 
----
+## Переменные окружения (Vercel → Settings → Environment Variables)
 
-## Шаг 1. Получите ключ ИИ (нужен один вариант)
+| Name | Для чего | Обязательно |
+|---|---|---|
+| `GEMINI_API_KEY` | ИИ (Gemini) | да, если не Claude |
+| `AI_PROVIDER` = `claude` + `ANTHROPIC_API_KEY` | ИИ (Claude API) | вместо Gemini |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | статистика и оценки (Upstash добавит сам) | нет |
+| `TELEGRAM_BOT_TOKEN` | Telegram-бот | для бота |
+| `TELEGRAM_SECRET` | защита бота (любая строка из латинских букв и цифр) | для бота |
+| `TELEGRAM_BOT_USERNAME` | имя бота без @, чтобы на сайте появилась кнопка | для бота |
 
-**Вариант А: Gemini (бесплатно, рекомендую)**
-1. Откройте https://aistudio.google.com и войдите через Google-аккаунт.
-2. Нажмите **Get API key → Create API key**.
-3. Скопируйте ключ (начинается с `AIza…`).
+После добавления или изменения переменных: **Deployments → ⋯ → Redeploy**.
 
-**Вариант Б: Claude API (платно)**
-> Подписка Claude Pro/Max **не** даёт ключ API: API оплачивается отдельно.
-1. Откройте https://console.anthropic.com и войдите.
-2. **Billing**: пополните баланс.
-3. **API Keys → Create Key**, скопируйте ключ (начинается с `sk-ant-…`).
+## 1. Статистика (Upstash, бесплатно, 5 минут)
+1. Vercel → проект → **Storage** → **Create Database** (или Marketplace) → **Upstash for Redis** → Free → Create.
+2. **Connect Project** → `cyberpak`. Переменные `KV_REST_API_URL` и `KV_REST_API_TOKEN` добавятся сами.
+3. **Redeploy**. На вкладке «Жоба туралы» появится статистика: число анализов, частые болезни, точность ИИ.
 
-## Шаг 2. Загрузите файлы на GitHub
+## 2. Telegram-бот (10 минут)
+1. В Telegram найдите **@BotFather** → `/newbot` → придумайте имя, например `CyberPak`, и username, заканчивающийся на `bot` (например `cyberpak_kz_bot`). BotFather пришлёт **токен** вида `123456:ABC...`.
+2. В Vercel добавьте переменные: `TELEGRAM_BOT_TOKEN` = токен, `TELEGRAM_SECRET` = любое слово (например `cyberpak2026secret`), `TELEGRAM_BOT_USERNAME` = username бота без @. Нажмите **Redeploy**.
+3. Подключите webhook. Откройте в браузере эту ссылку, подставив свой токен и секрет:
+   ```
+   https://api.telegram.org/bot<ТОКЕН>/setWebhook?url=https://cyberpak.vercel.app/api/telegram&secret_token=<СЕКРЕТ>
+   ```
+   В ответ должно прийти `"ok":true`.
+4. Напишите боту `/start` и отправьте фото листа.
 
-1. Зарегистрируйтесь на https://github.com.
-2. Нажмите **+** → **New repository**, назовите `cyberpak`, выберите **Public** и нажмите **Create repository**.
-3. Нажмите **uploading an existing file** и перетащите **все файлы и папку `api`** из архива. Не загружайте сам архив целиком.
-4. Нажмите **Commit changes**.
+Токен никому не показывайте. Если он попал в чужие руки, в @BotFather выполните `/revoke` и повторите шаги 2–3.
 
-## Шаг 3. Опубликуйте на Vercel
+## 3. Своя нейросеть (Google Colab, 30–60 минут)
+1. Откройте https://colab.research.google.com → **File → Upload notebook** → `train_cnn.ipynb`.
+2. **Runtime → Change runtime type → T4 GPU**.
+3. Запускайте ячейки по очереди. В конце скачается `cyberpak_model.zip`, а в ячейке 5 будет **точность на тесте**: её можно вписать в презентацию.
+4. На GitHub: **Add file → Create new file** → `model/readme.txt` → Commit. Затем откройте папку `model` → **Upload files** → все файлы из архива → Commit.
+5. На сайте появится переключатель «ЖИ (онлайн) / Өз CNN моделіміз». CNN работает прямо на телефоне, без интернета.
 
-1. Откройте https://vercel.com и выберите **Sign Up → Continue with GitHub**.
-2. Нажмите **Add New… → Project**, выберите репозиторий `cyberpak` и нажмите **Import**.
-3. Откройте **Environment Variables** и добавьте одну пару:
-
-   | Вариант | Name | Value |
-   |---|---|---|
-   | Gemini | `GEMINI_API_KEY` | ваш ключ `AIza…` |
-   | Claude | `AI_PROVIDER` | `claude` |
-   | Claude | `ANTHROPIC_API_KEY` | ваш ключ `sk-ant-…` |
-
-4. Нажмите **Deploy**. Примерно через минуту появится ссылка на сайт.
-
-Если хотите имя покрасивее: **Settings → Domains** → например `cyberpak-leafdoc.vercel.app`.
-
-## Шаг 4 (по желанию). Общая статистика «Дұрыс / Қате»
-
-Без этого шага всё работает, просто оценки не сохраняются.
-1. В проекте на Vercel откройте **Storage → Marketplace → Upstash (Redis) → Create** (бесплатный план).
-2. Подключите базу к проекту. Vercel сам добавит переменные `KV_REST_API_URL` и `KV_REST_API_TOKEN`.
-3. Откройте **Deployments → … → Redeploy**.
-
-## Проверка перед защитой
-
-- Откройте ссылку с телефона, загрузите фото больного листа и нажмите «Талдау».
-- Откройте окно «ЖИ-ден сұрау» и задайте вопрос.
-- Если анализ не проходит, откройте в Vercel **Deployments → Logs**: там видна причина (обычно это неверный ключ).
-
-## Дополнительные настройки (не обязательно)
-
-| Переменная | Для чего |
-|---|---|
-| `GEMINI_MODEL` | другая модель Gemini (по умолчанию `gemini-flash-latest`) |
-| `CLAUDE_MODEL` | другая модель Claude (по умолчанию `claude-sonnet-5-5`; дешевле: `claude-haiku-5-5`) |
+## Проверка
+- Открыть сайт, нажать Ctrl+F5.
+- Проверка фото, в том числе 2–3 фото сразу. Если ИИ не уверен, он задаёт уточняющий вопрос.
+- Календарь → «Ауа райы бойынша ауру қаупі» → выбрать город.
+- Кнопка **РУС / ҚАЗ** в шапке переключает язык.
+- Ошибки смотреть в Vercel → Deployments → Logs.
