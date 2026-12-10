@@ -35,9 +35,14 @@ async function callGemini({ system, messages, image, images, json }) {
   });
   const body = { contents, systemInstruction: { parts: [{ text: system }] }, generationConfig: { temperature: 0.3, maxOutputTokens: 2048 } };
   if (json) body.generationConfig.responseMimeType = 'application/json';
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body)
+  // Ойлау (thinking) режимін өшіреміз — жауап әлдеқайда жылдам келеді
+  const fast = JSON.parse(JSON.stringify(body));
+  fast.generationConfig.thinkingConfig = { thinkingBudget: 0 };
+  const send = b => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(b)
   });
+  let r = await send(fast);
+  if (r.status === 400) r = await send(body); // модель бұл баптауды қолдамаса — әдеттегі сұраныс
   const j = await r.json();
   if (!r.ok) throw Object.assign(new Error(j.error?.message || 'Gemini error'), { status: r.status });
   return (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
