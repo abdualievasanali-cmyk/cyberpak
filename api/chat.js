@@ -1,5 +1,5 @@
 // POST /api/chat  { messages: [{role, content}], context?: "<JSON диагноза>" }  ->  { text }
-const { CHAT_PROMPT, ask, fail } = require('./_ai');
+const { chatPrompt, ask, fail } = require('./_ai');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
@@ -14,7 +14,8 @@ module.exports = async (req, res) => {
     return res.status(400).json({ error: 'bad_messages' });
   }
   const context = typeof b.context === 'string' ? b.context.slice(0, 3000) : '';
-  const system = CHAT_PROMPT + (context ? '\nПайдаланушы өсімдігінің диагнозы (JSON): ' + context : '');
+  const lang = b.lang === 'ru' ? 'ru' : 'kk';
+  const system = chatPrompt(lang) + (context ? '\nКонтекст (JSON): ' + context : '');
   try {
     const text = await ask({ system, messages });
     res.status(200).json({ text: text.trim() });
