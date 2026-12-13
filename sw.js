@@ -1,5 +1,5 @@
 // CyberPak service worker: сайтты телефонға орнату және офлайн ашу үшін
-const CACHE = 'cyberpak-v5';
+const CACHE = 'cyberpak-v7';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', e => {

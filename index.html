@@ -33,6 +33,16 @@ button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fd896"/><stop offset="1" stop-color="#1f8a4c"/></linearGradient>
+<linearGradient id="gL2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b6e88a"/><stop offset="1" stop-color="#3aa55e"/></linearGradient>
+<linearGradient id="gSick" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2e77a"/><stop offset="1" stop-color="#93b04a"/></linearGradient>
+<linearGradient id="gPot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f29466"/><stop offset="1" stop-color="#c55f37"/></linearGradient>
+<radialGradient id="gSun"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffc84a"/></radialGradient>
+<symbol id="lf" viewBox="0 0 100 50"><path d="M2 25C25 2 70 0 98 25C70 50 25 48 2 25Z" fill="url(#gL)"/><path d="M6 25H90" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/><path d="M32 25l13-10M56 25l13-10M32 25l13 10M56 25l13 10" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="lf2" viewBox="0 0 100 50"><path d="M2 25C25 2 70 0 98 25C70 50 25 48 2 25Z" fill="url(#gL2)"/><path d="M6 25H90" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="lfs" viewBox="0 0 100 50"><path d="M2 25C25 2 70 0 98 25C70 50 25 48 2 25Z" fill="url(#gSick)"/><path d="M6 25H90" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/><g fill="#7a4b22"><circle cx="34" cy="17" r="5" opacity=".8"/><circle cx="58" cy="32" r="6.5" opacity=".75"/><circle cx="72" cy="18" r="3.5" opacity=".7"/><circle cx="44" cy="34" r="3" opacity=".7"/></g><g fill="none" stroke="#c9a04a" stroke-width="1.6" opacity=".8"><circle cx="34" cy="17" r="7.5"/><circle cx="58" cy="32" r="9"/></g></symbol>
+</defs></svg>
 
 <style>
 .top{position:sticky;top:0;z-index:20;background:rgba(242,247,240,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
@@ -134,7 +144,30 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
       <h1>Өсімдігіңіз ауырып тұр ма?</h1>
       <p>Жапырақты суретке түсіріңіз — ЖИ бірнеше секундта ауруды, оның қауіптілігін және емдеу жолын айтады.</p>
       <div class="pills"><span>Қазақ тілінде</span><span>Тегін</span><span>Тіркелусіз</span></div>
-      <svg class="deco" viewBox="0 0 100 100" aria-hidden="true"><path d="M10 90C10 40 40 12 92 8c0 52-30 82-82 82z" fill="#fff"/></svg>
+      <svg class="hill" viewBox="0 0 300 300" aria-hidden="true">
+<circle cx="242" cy="58" r="48" fill="#ffe28a" opacity=".28"/><circle cx="242" cy="58" r="30" fill="url(#gSun)"/>
+<ellipse cx="152" cy="290" rx="96" ry="9" fill="#0b4424" opacity=".28"/>
+<path d="M151 222C147 180 157 138 151 66" stroke="#17663a" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M152 172C172 162 190 150 206 128" stroke="#17663a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M150 136C134 128 124 120 116 112" stroke="#17663a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<use href="#lf" width="74" height="37" transform="translate(150 200) rotate(198) translate(0 -18.5)"/>
+<use href="#lf" width="70" height="35" transform="translate(152 182) rotate(-24) translate(0 -17.5)"/>
+<use href="#lf2" width="60" height="30" transform="translate(151 70) rotate(-78) translate(0 -15)"/>
+<use href="#lf" width="58" height="29" transform="translate(152 104) rotate(-35) translate(0 -14.5)"/>
+<use href="#lf2" width="52" height="26" transform="translate(150 92) rotate(210) translate(0 -13)"/>
+<use href="#lf" width="50" height="25" transform="translate(206 128) rotate(-60) translate(0 -12.5)"/>
+<g><circle cx="210" cy="150" r="15" fill="#ff6b4a"/><circle cx="204" cy="144" r="4.5" fill="#fff" opacity=".55"/><path d="M203 137l7 4 7-4-3 6-4-1-4 1z" fill="#17663a"/></g>
+<g><circle cx="186" cy="166" r="12" fill="#ff8352"/><circle cx="182" cy="161" r="3.5" fill="#fff" opacity=".5"/><path d="M180 155l6 3 6-3-3 5z" fill="#17663a"/></g>
+<use href="#lfs" width="92" height="46" transform="translate(118 112) rotate(195) translate(0 -23)"/>
+<g fill="none" stroke="#ffc84a" stroke-width="5" stroke-linecap="round"><path d="M18 96v-12h12M110 84h12v12M122 146v12h-12M30 158H18v-12"/></g>
+<rect class="scanl" x="22" y="90" width="96" height="3" rx="1.5" fill="#ffc84a"/>
+<g transform="translate(14 172)"><rect width="112" height="32" rx="16" fill="#fff"/><circle cx="17" cy="16" r="9" fill="#1f8a4c"/><path d="M13 16l3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="21" font-size="12.5" font-weight="700" fill="#11261a" font-family="Inter,sans-serif">ЖИ талдауы</text></g>
+<rect x="104" y="214" width="96" height="17" rx="6" fill="#b9552f"/>
+<path d="M110 230h84l-8 56h-68z" fill="url(#gPot)"/><path d="M114 248h76" stroke="#fff" stroke-opacity=".22" stroke-width="5"/>
+<g class="fl a"><use href="#lf2" width="30" height="15" transform="translate(262 150) rotate(-30)"/></g>
+<g class="fl b"><use href="#lf" width="24" height="12" transform="translate(236 226) rotate(25)"/></g>
+<g class="fl c"><use href="#lf2" width="22" height="11" transform="translate(40 40) rotate(-140)"/></g>
+</svg>
     </div>
     <div class="card scan">
       <label class="drop" id="drop" for="file">
@@ -146,8 +179,11 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
       <input id="file" type="file" accept="image/*" multiple hidden>
       <div class="strip" id="strip" hidden></div>
       <div class="mode" id="modeBox" hidden><span class="sm mute">Талдау әдісі:</span><button class="mbtn" data-m="ai" aria-pressed="true">ЖИ (онлайн)</button><button class="mbtn" data-m="cnn" aria-pressed="false">Өз CNN моделіміз</button></div>
+      <div class="cityR"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><select id="city2" aria-label="Қала"></select></div>
       <div class="row"><button class="btn go" id="go" disabled>Талдау</button><button class="btn ghost" id="reset" disabled>Қайта</button></div>
       <p class="status" id="status">Нәтиже — ЖИ болжамы, маман кеңесін алмастырмайды.</p>
+      <button class="txtT" id="txtT" type="button">Фото жоқ па? Белгілерді сөзбен сипаттаңыз</button>
+      <div class="txtBox" id="txtBox" hidden><textarea id="txtIn" rows="3" maxlength="800" placeholder="Мысалы: қызанақ жапырағында қоңыр дақтар, шеттері сарғайған, соңғы аптада жаңбыр көп болды"></textarea><button class="btn go" id="txtGo" type="button">Сипаттама бойынша талдау</button></div>
     </div>
   </div>
 
@@ -185,6 +221,12 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
     <div class="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="10" r="2"/><circle cx="15" cy="14" r="1.5"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Дақтар анық көрінсін</div>
     <div class="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg>Телефонды қозғалтпаңыз</div>
   </div>
+<div class="how3">
+  <h2>Қалай жұмыс істейді?</h2>
+  <div class="hw"><div class="hc"><span class="n">1</span><svg viewBox="0 0 96 80" aria-hidden="true"><rect x="26" y="4" width="44" height="74" rx="10" fill="#11261a"/><rect x="30" y="12" width="36" height="52" rx="5" fill="#e3f3e6"/><use href="#lfs" width="30" height="15" transform="translate(48 38) rotate(-30) translate(-15 -7.5)"/><circle cx="48" cy="71" r="3.5" fill="#fff"/><g fill="none" stroke="#ffc84a" stroke-width="3" stroke-linecap="round"><path d="M33 20v-5h5M58 15h5v5M63 56v5h-5M38 61h-5v-5"/></g></svg><b>Фото түсіріңіз</b><p>Жапырақты жақыннан, жарықта түсіріңіз — 3 фотоға дейін.</p></div>
+  <div class="hc"><span class="n">2</span><svg viewBox="0 0 96 80" aria-hidden="true"><g stroke="#9fd3ae" stroke-width="4" stroke-linecap="round"><path d="M36 10v8M48 10v8M60 10v8M36 62v8M48 62v8M60 62v8M16 30h8M16 40h8M16 50h8M72 30h8M72 40h8M72 50h8"/></g><rect x="24" y="18" width="48" height="44" rx="12" fill="#1f8a4c"/><use href="#lf2" width="28" height="14" transform="translate(48 40) rotate(-35) translate(-14 -7)"/><g fill="#ffc84a"><path d="M80 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M12 62l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/></g></svg><b>ЖИ талдайды</b><p>Онлайн ЖИ немесе өз CNN моделіміз ауруды анықтайды.</p></div>
+  <div class="hc"><span class="n">3</span><svg viewBox="0 0 96 80" aria-hidden="true"><rect x="22" y="8" width="52" height="68" rx="9" fill="#fff" stroke="#cfe5d2" stroke-width="2"/><rect x="36" y="3" width="24" height="11" rx="5" fill="#ffc84a"/><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#1f8a4c" stroke-width="3"><path d="M30 28l3 3 6-6M30 44l3 3 6-6"/></g><rect x="29" y="56" width="10" height="10" rx="3" fill="none" stroke="#9fd3ae" stroke-width="2.5"/><g stroke="#cfe5d2" stroke-width="4"><path d="M45 28h20M45 44h16M45 61h18"/></g></g><use href="#lf" width="26" height="13" transform="translate(70 66) rotate(-40) translate(0 -6.5)"/></svg><b>Емдеу жоспары</b><p>Белгілер, емдеу және күн бойынша жоспар «Менің бағым»-да.</p></div></div>
+</div>
   <div class="quick">
     <button class="qk" data-go="garden"><i style="background:#fde9e5;color:#c0392b" id="qkG">0</i><span><b>Менің бағым</b><span id="qkGs">Өсімдіктеріңіз бен емдеу жоспары</span></span></button>
     <button class="qk" data-go="wiki"><i style="background:var(--mint);color:var(--g)">Э</i><span><b>Аурулар энциклопедиясы</b><span>14 жиі кездесетін ауру мен зиянкес</span></span></button>
@@ -236,7 +278,14 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
 @media(max-width:760px){.gtop{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="view" id="v-garden" role="tabpanel">
-  <div class="gtop"><div><h1>Менің бағым</h1><p class="mute" style="margin:0">Тексерілген өсімдіктер, емдеу жоспары және «бұрын / кейін» тарихы. Деректер осы құрылғыда сақталады.</p></div>
+  <div class="pban"><div><h1>Менің бағым</h1><p class="mute" style="margin:0">Тексерілген өсімдіктер, емдеу жоспары және «бұрын / кейін» тарихы. Деректер осы құрылғыда сақталады.</p></div><svg class="ill" viewBox="0 0 230 140" aria-hidden="true">
+<circle cx="196" cy="26" r="16" fill="url(#gSun)"/>
+<ellipse cx="118" cy="134" rx="104" ry="6" fill="#1f8a4c" opacity=".12"/>
+<g transform="translate(20 0)"><path d="M10 104h44l-6 32h-32z" fill="url(#gPot)"/><rect x="6" y="98" width="52" height="9" rx="4" fill="#b9552f"/><path d="M32 98V72" stroke="#17663a" stroke-width="4" stroke-linecap="round"/><use href="#lf" width="30" height="15" transform="translate(32 76) rotate(-145) translate(0 -7.5)"/><use href="#lf" width="30" height="15" transform="translate(32 76) rotate(-35) translate(0 -7.5)"/></g><g transform="translate(84 0)"><path d="M10 104h44l-6 32h-32z" fill="url(#gPot)"/><rect x="6" y="98" width="52" height="9" rx="4" fill="#b9552f"/><path d="M32 98V54" stroke="#17663a" stroke-width="4" stroke-linecap="round"/><use href="#lf" width="34" height="17" transform="translate(32 66) rotate(-150) translate(0 -8.5)"/><use href="#lf2" width="34" height="17" transform="translate(32 58) rotate(-30) translate(0 -8.5)"/><use href="#lf" width="26" height="13" transform="translate(32 54) rotate(-90) translate(0 -6.5)"/></g><g transform="translate(148 0)"><path d="M10 104h44l-6 32h-32z" fill="url(#gPot)"/><rect x="6" y="98" width="52" height="9" rx="4" fill="#b9552f"/><path d="M32 98V82" stroke="#17663a" stroke-width="4" stroke-linecap="round"/><use href="#lf2" width="22" height="11" transform="translate(32 84) rotate(-140) translate(0 -5.5)"/><use href="#lf2" width="22" height="11" transform="translate(32 84) rotate(-40) translate(0 -5.5)"/></g>
+<g transform="translate(138 24) rotate(-18)"><path d="M6 24h46l-4 32H10z" fill="#3aa55e"/><path d="M20 24c0-14 18-14 18 0" stroke="#2c8a4c" stroke-width="5" fill="none"/><path d="M50 34l26-14" stroke="#3aa55e" stroke-width="7" stroke-linecap="round"/><circle cx="78" cy="19" r="5" fill="#2c8a4c"/></g>
+<g fill="#5bb7e8"><path d="M226 52c2 4 3 6 0 8-3-2-2-4 0-8z"/><path d="M218 66c2 4 3 6 0 8-3-2-2-4 0-8z"/><path d="M230 76c2 4 3 6 0 8-3-2-2-4 0-8z"/></g>
+</svg></div>
+  <div class="gtop">
   <div class="gstats"><div class="gs"><b id="sPl">0</b><span>өсімдік</span></div><div class="gs"><b id="sCh">0</b><span>тексеру</span></div><div class="gs"><b id="sTd">0</b><span>орындалған іс</span></div></div></div>
   <h3>Жетістіктер</h3>
   <div class="badges2" id="badges"></div>
@@ -281,8 +330,17 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
 .sheet ul{margin:6px 0 0;padding-left:20px}.sheet li{margin:4px 0}
 </style>
 <section class="view" id="v-wiki" role="tabpanel">
+  <div class="pban"><div><h1>Аурулар энциклопедиясы</h1><p class="mute" style="margin:0">Белгілері, емдеуі және алдын алу — бір жерде.</p></div><svg class="ill" viewBox="0 0 230 140" aria-hidden="true">
+<ellipse cx="110" cy="132" rx="92" ry="6" fill="#1f8a4c" opacity=".12"/>
+<path d="M22 34c30-8 58-6 86 6v88c-28-12-56-14-86-6z" fill="#fff" stroke="#cfe5d2" stroke-width="2"/>
+<path d="M194 34c-30-8-58-6-86 6v88c28-12 56-14 86-6z" fill="#f7fbf5" stroke="#cfe5d2" stroke-width="2"/>
+<path d="M108 40v88" stroke="#b9d9be" stroke-width="2"/>
+<use href="#lfs" width="62" height="31" transform="translate(34 70) rotate(-18)"/>
+<g stroke="#cfe5d2" stroke-width="4" stroke-linecap="round"><path d="M124 56h52M124 70h44M124 84h50M124 98h36"/></g>
+<g transform="translate(150 70)"><circle cx="30" cy="30" r="24" fill="#fff" fill-opacity=".55" stroke="#11261a" stroke-width="7"/><path d="M48 48l18 18" stroke="#11261a" stroke-width="9" stroke-linecap="round"/><circle cx="22" cy="22" r="6" fill="#fff" opacity=".9"/></g>
+<g class="fl a"><use href="#lf2" width="24" height="12" transform="translate(196 18) rotate(-30)"/></g>
+</svg></div>
   <div class="whead">
-    <div><h1>Аурулар энциклопедиясы</h1><p class="mute" style="margin:0">Белгілері, емдеуі және алдын алу — бір жерде.</p></div>
     <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q2" type="search" placeholder="Іздеу: фитофтороз, дақ, сарғаю…" aria-label="Ауруды іздеу"></label>
   </div>
   <div class="seg" role="tablist"><button class="sg" data-s="dz" aria-pressed="true">Аурулар</button><button class="sg" data-s="care" aria-pressed="false">Күтім кеңесшісі</button></div>
@@ -325,12 +383,24 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
 .rk .bd{flex:none}.rk span{flex:1 1 220px;font-size:14.5px}
 @media(max-width:600px){.days{grid-template-columns:minmax(0,1fr)}}
 </style>
+  <div class="pban"><div><h1>Күнтізбе және ауа райы</h1><p class="mute" style="margin:0">Ауа райы бойынша ауру қаупі және Қазақстан климатына арналған ай сайынғы бағбан істері.</p></div><svg class="ill" viewBox="0 0 230 140" aria-hidden="true">
+<ellipse cx="114" cy="132" rx="96" ry="6" fill="#1f8a4c" opacity=".12"/>
+<rect x="18" y="26" width="98" height="98" rx="16" fill="#fff" stroke="#cfe5d2" stroke-width="2"/>
+<rect x="18" y="26" width="98" height="26" rx="13" fill="#1f8a4c"/><rect x="18" y="40" width="98" height="12" fill="#1f8a4c"/>
+<g fill="#fff"><rect x="38" y="18" width="7" height="16" rx="3.5"/><rect x="88" y="18" width="7" height="16" rx="3.5"/></g>
+<g fill="#e3f3e6"><rect x="30" y="62" width="18" height="16" rx="4"/><rect x="58" y="62" width="18" height="16" rx="4"/><rect x="86" y="62" width="18" height="16" rx="4"/><rect x="30" y="88" width="18" height="16" rx="4"/><rect x="86" y="88" width="18" height="16" rx="4"/></g>
+<rect x="58" y="88" width="18" height="16" rx="4" fill="#ffc84a"/>
+<circle cx="168" cy="40" r="20" fill="url(#gSun)"/>
+<path d="M146 72a16 16 0 0 1 30-8 12 12 0 1 1 6 22h-34a10 10 0 0 1-2-14z" fill="#fff" stroke="#d6e6f2" stroke-width="2"/>
+<g fill="#5bb7e8"><path d="M156 96c2 4 3 6 0 8-3-2-2-4 0-8z"/><path d="M170 100c2 4 3 6 0 8-3-2-2-4 0-8z"/></g>
+<g transform="translate(184 86)"><path d="M6 20h30l-4 22H10z" fill="url(#gPot)"/><path d="M21 20V4" stroke="#17663a" stroke-width="3.5" stroke-linecap="round"/><use href="#lf2" width="24" height="12" transform="translate(21 8) rotate(-150) translate(0 -6)"/><use href="#lf" width="24" height="12" transform="translate(21 6) rotate(-30) translate(0 -6)"/></g>
+</svg></div>
   <div class="card wx" id="wx">
     <div class="wxh"><h2>Ауа райы бойынша ауру қаупі</h2><div class="wxc"><select id="city" aria-label="Қала"></select><button class="pill" id="geo" type="button">Менің орным</button></div></div>
     <div id="wxBody"><p class="mute">Қаланы таңдаңыз — 3 күндік болжам мен ауру қаупі шығады.</p></div>
     <p class="status" style="margin-top:10px">Болжам: Open-Meteo. Қауіп — жалпы агрономиялық ережелер бойынша есептелген бағалау.</p>
   </div>
-  <h1>Бағбан күнтізбесі</h1>
+  <h2 class="sech">Бағбан күнтізбесі</h2>
   <p class="mute" style="margin-top:0">Қазақстан климатына арналған жалпы кеңестер. Орындалғанын белгілеңіз — белгілер осы құрылғыда сақталады.</p>
   <div class="nowcard"><div><h2 id="nowTitle">Осы ай</h2><p id="nowSub">Басты 3 іс</p></div><div class="big" id="nowPct">0%</div></div>
   <div class="cal" id="cal"></div>
@@ -360,7 +430,7 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
 </style>
 <section class="view" id="v-chat" role="tabpanel">
   <div class="card chatbox">
-    <div class="chh"><i>ЖИ</i><div><b>LeafDoc көмекшісі</b><span>Өсімдік аурулары мен күтімі бойынша сұрақтар</span></div></div>
+    <div class="chh"><i class="bot"><svg viewBox="0 0 42 42" width="42" height="42" aria-hidden="true"><rect width="42" height="42" rx="14" fill="#1f8a4c"/><rect x="9" y="14" width="24" height="18" rx="8" fill="#fff"/><circle cx="16.5" cy="23" r="2.6" fill="#11261a"/><circle cx="25.5" cy="23" r="2.6" fill="#11261a"/><path d="M21 14V9" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M21 9c0-4 3-6 7-6 0 4-3 6-7 6z" fill="#ffc84a"/></svg></i><div><b>LeafDoc көмекшісі</b><span>Өсімдік аурулары мен күтімі бойынша сұрақтар</span></div></div>
     <p class="ctx" id="ctx"></p>
     <div class="msgs" id="msgs"><div class="msg a">Сәлеметсіз бе! Мен өсімдік аурулары, суару, тыңайтқыш және зиянкестер туралы сұрақтарға жауап беремін. Жапырақты тексерсеңіз немесе энциклопедиядан ауру таңдасаңыз, соны ескеріп кеңес беремін.</div></div>
     <div class="qs" id="qs"></div>
@@ -396,7 +466,7 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
 @media(max-width:760px){.ab-hero{grid-template-columns:minmax(0,1fr)}.cmp{font-size:13px}.fl i{transform:rotate(90deg);flex-basis:100%;text-align:center}}
 </style>
 <section class="view" id="v-about" role="tabpanel">
-  <div class="ab-hero"><div><p style="color:var(--sun);font-weight:700;margin-bottom:6px">«Жасанды интеллект негіздері» · РПЗС 25-3</p><h1>CyberPak жобасы туралы</h1><p>Өсімдік жапырағының фотосы бойынша ауруды анықтап, қазақ тілінде емдеу жоспары мен кеңес беретін ЖИ көмекші.</p></div>
+  <div class="ab-hero"><svg class="abdeco" viewBox="0 0 200 200" aria-hidden="true"><use href="#lf" width="120" height="60" transform="translate(30 150) rotate(-40)" opacity=".18"/><use href="#lf2" width="80" height="40" transform="translate(110 190) rotate(-80)" opacity=".14"/></svg><div><p style="color:var(--sun);font-weight:700;margin-bottom:6px">«Жасанды интеллект негіздері» · РПЗС 25-3</p><h1>CyberPak жобасы туралы</h1><p>Өсімдік жапырағының фотосы бойынша ауруды анықтап, қазақ тілінде емдеу жоспары мен кеңес беретін ЖИ көмекші.</p></div>
   <div class="qr"><svg viewBox="0 0 37 37" width="200" height="200" role="img" aria-label="cyberpak.vercel.app QR-коды"><rect width="37" height="37" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM32 13h1v1h-1zM4 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM22 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM14 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM4 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM32 17h1v1h-1zM5 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM5 20h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM22 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM30 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM27 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM17 31h1v1h-1zM20 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM17 32h1v1h-1zM20 32h1v1h-1zM22 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1z" fill="#11261a"/></svg><b>Телефоннан ашу</b></div></div>
 
   <div class="card ab"><h2>Мәселе және сауалнама (6 адам)</h2><p class="mute" style="margin-top:0">Үй өсімдіктерін өсіретін адамдар, бағбандар мен фермерлер ауруды көзбен дұрыс анықтай алмайды, ал ұқсас қолданбалар ақылы әрі қазақ тілінде жоқ.</p>
@@ -424,14 +494,18 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
   </div><p class="mute sm" style="margin-bottom:0">Сенімділік 60%-дан төмен болса, жүйе басқа фото немесе маманды ұсынады. Суреттер серверде сақталмайды, тіркелу жоқ.</p></div>
 
   <div class="card ab" id="statsCard"><h2>Жоба статистикасы</h2><div id="statsBody"><p class="mute">Жүктелуде…</p></div></div>
+  <div class="card ab" id="mapCard" hidden><h2>Аурулар картасы</h2><p class="mute" style="margin-top:0">Тексеру кезінде таңдалған қала бойынша. Шекарасы — схемалық.</p><div id="mapBody"></div></div>
   <div class="card ab" id="tgCard" hidden><h2>Telegram-бот</h2><p class="mute" style="margin-top:0">Фотоны Telegram-ға жіберіңіз — сол диагнозды аласыз.</p><a class="btn go" id="tgLink" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;max-width:320px">Telegram-да ашу</a></div>
   <div class="card ab"><h2>Технологиялар</h2><div class="tech">
    <div><b>HTML, CSS, JavaScript</b><span>Мобильді қосымша сияқты веб-сайт (PWA)</span></div>
    <div><b>Vercel</b><span>Хостинг және серверлік функциялар</span></div>
    <div><b>Vision ЖИ моделі</b><span>Сурет талдау және чат, API арқылы</span></div>
-   <div class="pl"><b>CNN: MobileNet / ResNet</b><span>Жоспарда — өз моделіміз</span></div>
-   <div class="pl"><b>PlantVillage</b><span>Жоспарда — үйрету деректері</span></div>
-   <div class="pl"><b>Python + Streamlit</b><span>Жоспарда — модель интерфейсі</span></div>
+   <div><b>CNN: MobileNetV2</b><span>Дайын — өз моделіміз, құрылғыда, интернетсіз</span></div>
+   <div><b>PlantVillage</b><span>Үйрету деректері — 38 класс</span></div>
+   <div><b>Python + TensorFlow</b><span>Google Colab-та үйретілді, TensorFlow.js-ке айналдырылды</span></div>
+   <div><b>Telegram-бот</b><span>Webhook арқылы, сайтпен бірдей ЖИ</span></div>
+   <div><b>Upstash Redis</b><span>Жоба статистикасы</span></div>
+   <div><b>Open-Meteo</b><span>Ауа райы болжамы және ауру қаупі</span></div>
   </div></div>
 
   <div class="card ab"><h2>Команда</h2><div class="team">
@@ -571,7 +645,7 @@ const AI={
       const pr=ANALYZE_PROMPT.replace('"message"','"question":"сенімділік 70-тен төмен болса нақтылау сұрағы, әйтпесе бос","message"')+(LANG==='ru'?' Весь текст на русском языке.':'');
       try{return await s.json(pr,{images:list,modelTier:'default'})}
       catch(e){const m=e&&e.text&&e.text.match(/\{[\s\S]*\}/);if(m)return JSON.parse(m[0]);throw e}}
-    return post('/api/analyze',{images:await Promise.all(list.map(toB64)),lang:LANG});
+    return post('/api/analyze',{images:await Promise.all(list.map(toB64)),lang:LANG,city:curCity()});
   },
   async chat(history,context,onText){
     if(inClaude){const s=await getSample();if(!s)throw{code:'unavailable'};
@@ -594,7 +668,7 @@ function shrink(f,max=1280){return new Promise((ok,no)=>{const img=new Image(),u
 async function take(files){
   const arr=[...(files||[])].filter(f=>f&&f.type&&f.type.startsWith('image/'));
   if(!arr.length){status.textContent=L('Тек сурет файлын таңдаңыз (JPG, PNG).');return}
-  for(const f of arr){if(blobs.length>=3)break;try{blobs.push(await shrink(f,1024))}catch(e){}}
+  for(const f of arr){if(blobs.length>=3)break;try{blobs.push(await shrink(f,800))}catch(e){}}
   if(!blobs.length){status.textContent=L('Суретті ашу мүмкін болмады.');return}
   blob=blobs[0];prev.src=URL.createObjectURL(blob);prev.hidden=false;go.disabled=false;reset.disabled=false;
   lastThumb=await thumbOf(blob);renderStrip();
@@ -752,7 +826,7 @@ function renderGarden(){
   renderBadges(tasksDone);
   $('plants').innerHTML=G.length?G.map(p=>{const l=lastC(p),st=statusOf(p),done=p.plan.filter(x=>x.done).length,nt=nextTask(p);
     return `<button class="pc" data-id="${esc(p.id)}"><div class="ph" style="${l.img?`background-image:url('${l.img}')`:''}"><span class="bd ${st[1]}">${esc(st[0])}</span></div><div class="bo"><h3>${esc(p.name)}</h3><p>${esc(l.disease)} · ${l.conf}%</p><div class="prog"><i style="width:${p.plan.length?Math.round(done/p.plan.length*100):0}%"></i></div><span class="next">${nt?'Келесі: '+esc(nt.txt.slice(0,48))+(nt.txt.length>48?'…':'')+' — '+when(nt.due):'Барлық іс орындалды ✓'}</span></div></button>`}).join('')
-  :`<div class="gempty"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M18 40h36l-4 24H22z" fill="#e3f3e6"/><path d="M36 40V26c0-9 6-15 16-15 0 9-6 15-16 15M36 30c0-7-5-11-12-11 0 7 5 11 12 11" fill="#1f8a4c"/></svg><h2>Бағыңыз әзірге бос</h2><p class="mute">Жапырақты тексеріп, «Бағыма қосу» батырмасын басыңыз — емдеу жоспары автоматты түрде жасалады.</p><button class="btn go" data-go2="check" style="max-width:260px;width:100%">Өсімдікті тексеру</button></div>`;
+  :`<div class="gempty"><svg class="gill" viewBox="0 0 230 140" aria-hidden="true"><circle cx="196" cy="26" r="16" fill="url(#gSun)"/><ellipse cx="118" cy="134" rx="104" ry="6" fill="#1f8a4c" opacity=".12"/><g transform="translate(20 0)"><path d="M10 104h44l-6 32h-32z" fill="url(#gPot)"/><rect x="6" y="98" width="52" height="9" rx="4" fill="#b9552f"/><path d="M32 98V72" stroke="#17663a" stroke-width="4" stroke-linecap="round"/><use href="#lf" width="30" height="15" transform="translate(32 76) rotate(-145) translate(0 -7.5)"/><use href="#lf" width="30" height="15" transform="translate(32 76) rotate(-35) translate(0 -7.5)"/></g><g transform="translate(84 0)"><path d="M10 104h44l-6 32h-32z" fill="url(#gPot)"/><rect x="6" y="98" width="52" height="9" rx="4" fill="#b9552f"/><path d="M32 98V54" stroke="#17663a" stroke-width="4" stroke-linecap="round"/><use href="#lf" width="34" height="17" transform="translate(32 66) rotate(-150) translate(0 -8.5)"/><use href="#lf2" width="34" height="17" transform="translate(32 58) rotate(-30) translate(0 -8.5)"/><use href="#lf" width="26" height="13" transform="translate(32 54) rotate(-90) translate(0 -6.5)"/></g><g transform="translate(148 0)"><path d="M10 104h44l-6 32h-32z" fill="url(#gPot)"/><rect x="6" y="98" width="52" height="9" rx="4" fill="#b9552f"/><path d="M32 98V82" stroke="#17663a" stroke-width="4" stroke-linecap="round"/><use href="#lf2" width="22" height="11" transform="translate(32 84) rotate(-140) translate(0 -5.5)"/><use href="#lf2" width="22" height="11" transform="translate(32 84) rotate(-40) translate(0 -5.5)"/></g><g transform="translate(138 24) rotate(-18)"><path d="M6 24h46l-4 32H10z" fill="#3aa55e"/><path d="M20 24c0-14 18-14 18 0" stroke="#2c8a4c" stroke-width="5" fill="none"/><path d="M50 34l26-14" stroke="#3aa55e" stroke-width="7" stroke-linecap="round"/><circle cx="78" cy="19" r="5" fill="#2c8a4c"/></g><g fill="#5bb7e8"><path d="M226 52c2 4 3 6 0 8-3-2-2-4 0-8z"/><path d="M218 66c2 4 3 6 0 8-3-2-2-4 0-8z"/><path d="M230 76c2 4 3 6 0 8-3-2-2-4 0-8z"/></g></svg><h2>Бағыңыз әзірге бос</h2><p class="mute">Жапырақты тексеріп, «Бағыма қосу» батырмасын басыңыз — емдеу жоспары автоматты түрде жасалады.</p><button class="btn go" data-go2="check" style="max-width:260px;width:100%">Өсімдікті тексеру</button></div>`;
 }
 $('plants').addEventListener('click',e=>{const b=e.target.closest('.pc');if(b)openPlant(b.dataset.id);if(e.target.closest('[data-go2]'))show('check')});
 function openPlant(id){const p=G.find(x=>x.id===id);if(!p)return;const f=p.checks[0],l=lastC(p),t0=today0();
@@ -854,13 +928,15 @@ let wxLoaded=false;document.querySelector('.tab[data-v=cal]').addEventListener('
 if(location.hash==='#cal'){wxLoaded=true;setTimeout(wxFromSel,0)}
 
 /* ===== Статистика және Telegram ===== */
+let botName='';
 async function loadStats(){const box=$('statsBody');
   try{const r=await fetch('/api/stats');if(!r.ok)throw 0;const j=await r.json();
-    if(j.bot){$('tgCard').hidden=false;$('tgLink').href='https://t.me/'+encodeURIComponent(j.bot);$('tgLink').textContent='@'+j.bot}
+    if(j.bot){botName=j.bot;$('tgCard').hidden=false;$('tgLink').href='https://t.me/'+encodeURIComponent(j.bot);$('tgLink').textContent='@'+j.bot}
     if(!j.enabled){box.innerHTML=`<p class="mute">${L('Статистика базасы әлі қосылмаған (Upstash).')}</p>`;return}
     const n=j.ok+j.bad,acc=n?Math.round(j.ok/n*100):null,mx=Math.max(1,...j.top.map(x=>x.count));
     box.innerHTML=`<div class="gstats" style="margin-bottom:12px"><div class="gs"><b>${j.total}</b><span>${L('барлық талдау')}</span></div><div class="gs"><b>${j.web}</b><span>${L('сайттан')}</span></div><div class="gs"><b>${j.telegram}</b><span>Telegram</span></div><div class="gs"><b>${acc==null?'—':acc+'%'}</b><span>${L('ЖИ дәлдігі')}${n?' ('+n+')':''}</span></div></div>
     <h3>${L('Жиі анықталған аурулар')}</h3><div class="bars">${j.top.length?j.top.map(x=>`<div class="b"><span>${esc(x.name)}</span><strong>${x.count}</strong><div class="t"><i style="width:${Math.round(x.count/mx*100)}%"></i></div></div>`).join(''):`<p class="mute">${L('Әзірге дерек жоқ.')}</p>`}</div>`;
+    afterStats(j);
   }catch(e){box.innerHTML=`<p class="mute">${L('Статистика қазір қолжетімсіз.')}</p>`}}
 if(!inClaude)loadStats();else $('statsBody').innerHTML='<p class="mute">'+L('Статистика тек cyberpak.vercel.app сайтында көрінеді.')+'</p>';
 
@@ -873,13 +949,12 @@ function pvName(c){const [pl,ds]=String(c).split('___');const plant=PV[(pl||'').
 async function cnnAvailable(){if(inClaude)return false;try{const r=await fetch('/model/model.json',{method:'HEAD'});return r.ok}catch(e){return false}}
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 async function cnnPredict(b){
-  if(!cnn){await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js');
-    cnn=await tf.loadLayersModel('/model/model.json');cnnClasses=await (await fetch('/model/classes.json')).json()}
+  await cnnLoad();
   const img=new Image();img.src=URL.createObjectURL(b);await img.decode();
   const x=tf.tidy(()=>tf.browser.fromPixels(img).resizeBilinear([224,224]).toFloat().div(127.5).sub(1).expandDims(0));
   const p=await cnn.predict(x).data();x.dispose();
   const idx=[...p.keys()].sort((a,c)=>p[c]-p[a]),top=idx[0],nm=pvName(cnnClasses[top]),w=findWiki(nm.disease);
-  return{valid:true,plant:nm.plant,disease:nm.disease,healthy:nm.healthy,confidence:Math.round(p[top]*100),
+  return{src:'cnn',cls:top,valid:true,plant:nm.plant,disease:nm.disease,healthy:nm.healthy,confidence:Math.round(p[top]*100),
     symptoms:w?w.s:[L('Модель тек класты анықтайды — толығырақ ЖИ-ден сұраңыз.')],treatment:w?w.t:(nm.healthy?[L('Күтімді жалғастырыңыз.')]:[L('Емдеу кеңесі үшін «ЖИ-ден сұрау» батырмасын басыңыз.')]),prevention:w?w.p:[],
     source:'CyberPak CNN (MobileNetV2, PlantVillage) · '+L('құрылғыда, интернетсіз')+' · top-3: '+idx.slice(0,3).map(i=>pvName(cnnClasses[i]).disease+' '+Math.round(p[i]*100)+'%').join(', ')}}
 cnnAvailable().then(ok=>{if(!ok)return;$('modeBox').hidden=false;
@@ -897,6 +972,7 @@ function trCore(s){const D_=window.RU;if(!D_)return null;if(D_[s])return D_[s];l
   if(s.includes(' · ')){let ch=false;const out=s.split(' · ').map(p=>{const r=trCore(p.trim());if(r){ch=true;return r}return p}).join(' · ');return ch?out:null}
   if(m=s.match(/^([^:]{2,40}):\s(.+)$/)){const a=trCore(m[1].trim()),b=trCore(m[2].trim());if(a||b)return (a||m[1])+': '+(b||m[2])}
   if(m=s.match(/^(.+?) — (.+)$/)){const a=trCore(m[1]),b=trCore(m[2]);if(a&&b)return a+' — '+b}
+  if(m=s.match(/^(.+?) \((\d+)\)$/)){const a=trCore(m[1]);if(a)return a+' ('+m[2]+')'}
   return null}
 function trNode(n){const v=n.nodeValue,s=v.trim();if(!s||!/[А-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(s))return;const r=trCore(s);if(r)n.nodeValue=v.replace(s,r)}
 function trTree(root){if(root.nodeType===3){if(!root.parentElement||!root.parentElement.closest('script,style,.msg,textarea'))trNode(root);return}
@@ -912,9 +988,279 @@ $('langB').addEventListener('click',()=>{store.set('cp-lang',LANG==='ru'?'kk':'r
 if(LANG==='ru'&&!inClaude){document.documentElement.classList.add('i18n-wait');setTimeout(()=>document.documentElement.classList.remove('i18n-wait'),2500);
   loadScript('/ru.js').then(startRu).catch(()=>document.documentElement.classList.remove('i18n-wait'))}
 
+/* ===== Жаңа мүмкіндіктер: қала, фотосыз талдау, салыстыру, жылу картасы, PDF, түзету, еске салғыш, карта ===== */
+const city2=$('city2');
+city2.innerHTML=`<option value="">${L('Қала — карта үшін (міндетті емес)')}</option>`+CITIES.map(c=>`<option>${c[0]}</option>`).join('');
+city2.value=store.get('cp-mycity','');
+city2.addEventListener('change',()=>store.set('cp-mycity',city2.value));
+function curCity(){return city2.value||''}
+
+/* --- Фотосыз талдау --- */
+const txtT=$('txtT'),txtBox=$('txtBox'),txtIn=$('txtIn'),txtGo=$('txtGo');
+txtT.addEventListener('click',()=>{txtBox.hidden=!txtBox.hidden;if(!txtBox.hidden)txtIn.focus()});
+txtGo.addEventListener('click',async()=>{
+  const t=txtIn.value.trim();if(t.length<8){toast(L('Белгілерді толығырақ сипаттаңыз'));txtIn.focus();return}
+  if(busy)return;busy=true;txtGo.disabled=true;status.textContent=L('ЖИ сипаттаманы талдап жатыр…');
+  try{let d;
+    if(inClaude){const s=await getSample();if(!s)throw{code:'unavailable'};
+      d=await s.json(ANALYZE_PROMPT.replace('Пайдаланушы өсімдік жапырағының фотосын жібереді.','Пайдаланушы фото жібермеді, тек белгілерді сипаттады. Ең ықтимал ауруды анықта, confidence 70-тен аспасын, "alternatives":["тағы 1–2 мүмкін ауру"] өрісін қос.')+(LANG==='ru'?' Весь текст на русском языке.':'')+'\nСипаттама: '+t,{modelTier:'default'});d.mode='text'}
+    else d=await post('/api/analyze',{text:t,lang:LANG,city:curCity()});
+    lastThumb=null;renderResult(d);status.textContent=NOTE}
+  catch(e){console.error(e);status.textContent=e&&e.code==='rate_limited'?L('Сұраулар тым көп. Біраз күтіп, қайта көріңіз.'):L('Талдау сәтсіз аяқталды. Интернетті тексеріп, қайта көріңіз.')}
+  finally{busy=false;txtGo.disabled=false}
+});
+
+/* --- CNN көмекшілері --- */
+let cnnOK=false;cnnAvailable().then(ok=>{cnnOK=ok});
+async function cnnLoad(){if(cnn)return;await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js');
+  cnn=await tf.loadLayersModel('/model/model.json');cnnClasses=await (await fetch('/model/classes.json')).json()}
+async function imgOf(b){const img=new Image();img.src=URL.createObjectURL(b);await img.decode();return img}
+
+/* Жылу картасы (occlusion): жапырақтың бір бөлігін жасырып, модель сенімділігі қаншалық төмендегенін өлшейміз */
+async function heatmap(b,cls,onProg){
+  await cnnLoad();const img=await imgOf(b),S=224,P=56,ST=28,G=56,c=S/G;
+  const x=tf.tidy(()=>tf.browser.fromPixels(img).resizeBilinear([S,S]).toFloat().div(127.5).sub(1));
+  const base=await x.data();x.dispose();
+  const t0=tf.tensor4d(base,[1,S,S,3]),o0=cnn.predict(t0),p=await o0.data();t0.dispose();o0.dispose();
+  if(cls==null)cls=[...p.keys()].sort((a,c)=>p[c]-p[a])[0];
+  const p0=p[cls],pos=[];for(let y=0;y+P<=S;y+=ST)for(let xx=0;xx+P<=S;xx+=ST)pos.push([xx,y]);
+  const heat=new Float32Array(G*G),cnt=new Float32Array(G*G),B=7,N=S*S*3;
+  for(let i=0;i<pos.length;i+=B){const n=Math.min(B,pos.length-i),arr=new Float32Array(n*N);
+    for(let k=0;k<n;k++){arr.set(base,k*N);const[px,py]=pos[i+k];for(let yy=py;yy<py+P;yy++){const o=k*N+(yy*S+px)*3;arr.fill(0,o,o+P*3)}}
+    const t=tf.tensor4d(arr,[n,S,S,3]),out=cnn.predict(t),pr=await out.data();t.dispose();out.dispose();const C=pr.length/n;
+    for(let k=0;k<n;k++){const dr=Math.max(0,p0-pr[k*C+cls]),[px,py]=pos[i+k];
+      for(let gy=py/c;gy<(py+P)/c;gy++)for(let gx=px/c;gx<(px+P)/c;gx++){heat[gy*G+gx]+=dr;cnt[gy*G+gx]++}}
+    onProg&&onProg(Math.round((i+n)/pos.length*100));await tf.nextFrame()}
+  let mx=0;for(let i=0;i<G*G;i++){heat[i]=cnt[i]?heat[i]/cnt[i]:0;mx=Math.max(mx,heat[i])}
+  const small=document.createElement('canvas');small.width=small.height=G;const sc=small.getContext('2d'),id=sc.createImageData(G,G);
+  for(let i=0;i<G*G;i++){const v=mx?heat[i]/mx:0,a=v<.12?0:Math.min(1,(v-.12)/.88);
+    id.data[i*4]=255-31*v;id.data[i*4+1]=200-150*v;id.data[i*4+2]=74-30*v;id.data[i*4+3]=Math.round(a*190)}
+  sc.putImageData(id,0,0);
+  const cv=document.createElement('canvas');cv.width=cv.height=320;const ctx=cv.getContext('2d');
+  ctx.drawImage(img,0,0,320,320);ctx.fillStyle='rgba(17,38,26,.18)';ctx.fillRect(0,0,320,320);
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(small,0,0,320,320);
+  return{cv,p0,cls,flat:mx<.02}}
+
+/* --- Нәтиже астындағы қосымша батырмалар --- */
+function normW(s){return String(s||'').toLowerCase().replace(/[^a-zа-яәғқңөұүһі ]/gi,' ').split(/\s+/).filter(w=>w.length>=5)}
+function sameDx(a,b){if(a.healthy&&b.healthy)return true;if(!!a.healthy!==!!b.healthy)return false;
+  const wa=findWiki(a.disease),wb=findWiki(b.disease);if(wa&&wb)return wa.id===wb.id;
+  const A=normW(a.disease),Bw=normW(b.disease);return A.some(x=>Bw.some(y=>x.slice(0,5)===y.slice(0,5)))}
+const _renderResult=renderResult;
+renderResult=function(d){_renderResult(d);try{enhance(d)}catch(e){console.error('enhance',e)}};
+function enhance(d){
+  if(!d||d.valid===false)return;
+  const bl=d.mode==='text'?null:blob,ract=res.querySelector('.ract');if(!ract)return;
+  if(d.mode==='text'){const bd=res.querySelector('.badges');if(bd)bd.insertAdjacentHTML('beforeend',`<span class="bd n">${L('Фотосыз талдау')}</span>`);
+    if(Array.isArray(d.alternatives)&&d.alternatives.length)res.querySelector('.res>div:last-child').insertAdjacentHTML('beforeend',`<p class="alts"><b>${L('Басқа мүмкін аурулар')}:</b> ${d.alternatives.map(esc).join(', ')}</p>`)}
+  const canCnn=cnnOK&&bl&&!inClaude;
+  ract.insertAdjacentHTML('beforebegin',`<div class="xtools">
+    ${canCnn?`<button class="xt" id="xCmp"><span>⇄</span>${d.src==='cnn'?L('Онлайн ЖИ-мен салыстыру'):L('Өз CNN-мен салыстыру')}</button><button class="xt" id="xHeat"><span>◉</span>${L('Жылу картасы: модель қайда қарады?')}</button>`:''}
+    <button class="xt" id="xPdf"><span>⤓</span>${L('PDF есеп')}</button></div><div id="xout"></div>`);
+  const out=$('xout');
+  $('xPdf').addEventListener('click',()=>printReport(d));
+  if(canCnn){
+    $('xCmp').addEventListener('click',async e=>{const btn=e.currentTarget;btn.disabled=true;
+      const box=document.createElement('div');box.className='xcard';box.innerHTML=`<p class="mute">${d.src==='cnn'?L('Онлайн ЖИ талдап жатыр…'):L('Өз CNN моделіміз жүктеліп, талдап жатыр…')}</p>`;out.prepend(box);
+      try{const o=d.src==='cnn'?await AI.analyze(blobs.length?blobs:[bl]):await cnnPredict(bl);
+        const ai=d.src==='cnn'?o:d,cn=d.src==='cnn'?d:o,ok=sameDx(ai,cn);
+        const col=(t,x)=>`<div class="cc"><span class="mute sm">${t}</span><b>${esc(x.disease)}</b><span class="sm">${esc(x.plant||'')} · ${Math.round(+x.confidence||0)}%</span></div>`;
+        box.innerHTML=`<h3>${L('ЖИ мен CNN салыстыру')}</h3><div class="cmp2">${col(L('Онлайн ЖИ (vision)'),ai)}<i>vs</i>${col(L('Өз CNN (MobileNetV2)'),cn)}</div>
+          <p class="verdict ${ok?'ok':'no'}">${ok?L('Нәтижелер сәйкес келді ✓ — диагнозға сенімділік жоғарырақ.'):L('Нәтижелер әртүрлі — тағы фото жүктеңіз немесе маманға көрсетіңіз.')}</p>`;
+        if(!inClaude)post('/api/feedback',{v:ok?'agree':'dis'}).catch(()=>{})}
+      catch(err){console.error(err);box.innerHTML=`<div class="warn">${L('Салыстыру сәтсіз аяқталды.')}</div>`;btn.disabled=false}});
+    $('xHeat').addEventListener('click',async e=>{const btn=e.currentTarget;btn.disabled=true;
+      const box=document.createElement('div');box.className='xcard';box.innerHTML=`<p class="mute" id="hProg">${L('Жылу картасы есептелуде…')} 0%</p>`;out.prepend(box);
+      try{const h=await heatmap(bl,d.src==='cnn'?d.cls:null,pr=>{const e=$('hProg');if(e)e.textContent=L('Жылу картасы есептелуде…')+' '+pr+'%'});
+        const nm=pvName(cnnClasses[h.cls]);
+        box.innerHTML=`<h3>${L('Жылу картасы')}</h3><div class="heat"><div class="hcv"></div><div><p><b>${esc(nm.disease)}</b> · ${esc(nm.plant)} · ${Math.round(h.p0*100)}%</p>
+          <p class="sm">${h.flat?L('Модель сенімділігі суреттің бір бөлігіне тәуелді емес — шешім бүкіл жапырақ бойынша қабылданған.'):L('Қызыл және сары аймақ — модель шешім қабылдағанда ең көп қараған жер. Сол бөлікті жасырғанда сенімділік ең көп төмендеді.')}</p>
+          <p class="mute sm">${L('Әдіс: occlusion sensitivity — 49 рет суреттің бір бөлігін жасырып, CNN қайта есептейді. Барлығы телефонда, интернетсіз.')}</p>
+          <div class="hleg"><i></i><span>${L('аз әсер')}</span><span>${L('көп әсер')}</span></div></div></div>`;
+        box.querySelector('.hcv').appendChild(h.cv)}
+      catch(err){console.error(err);box.innerHTML=`<div class="warn">${L('Жылу картасын есептеу мүмкін болмады.')}</div>`;btn.disabled=false}});
+  }
+  const no=res.querySelector('.pill.no');if(no)no.addEventListener('click',()=>showFix(d),{once:true});
+}
+
+/* --- «Қате» → дұрыс жауап (модельді жақсарту үшін) --- */
+function showFix(d){
+  const ract=res.querySelector('.ract');if(!ract||$('fixBox'))return;
+  const opts=[...new Set(['Сау',...D.map(x=>x.n)])].map(n=>`<option value="${esc(n)}">`).join('');
+  ract.insertAdjacentHTML('afterend',`<div class="fixbox" id="fixBox"><b>${L('Дұрыс жауап қандай еді?')}</b>
+    <input id="fixIn" list="fixList" maxlength="80" placeholder="${L('Мысалы: Фитофтороз немесе Сау')}"><datalist id="fixList">${opts}</datalist>
+    ${lastThumb&&d.mode!=='text'?`<label class="sm"><input type="checkbox" id="fixImg"> ${L('Кішірейтілген фотоны модельді қайта үйрету үшін жіберуге келісемін')}</label>`:''}
+    <button class="pill dark" id="fixGo">${L('Жіберу')}</button></div>`);
+  $('fixGo').addEventListener('click',async()=>{const c=$('fixIn').value.trim();if(!c){$('fixIn').focus();return}
+    const box=$('fixBox'),img=$('fixImg')&&$('fixImg').checked?lastThumb:'';
+    try{if(!inClaude)await post('/api/feedback',{v:'fix',correct:c,predicted:d.disease,img});
+      box.classList.add('done');box.innerHTML=`<b>${L('Рахмет!')}</b> <span>${L('Бұл мысал CNN моделін қайта үйрету үшін сақталды.')}</span>`}
+    catch(e){box.innerHTML=`<span>${L('Сақтау мүмкін болмады.')}</span>`}});
+}
+
+/* --- PDF есеп (браузердің «PDF ретінде сақтау» мүмкіндігі) --- */
+function printReport(d){
+  const old=$('report');if(old)old.remove();
+  const c=Math.round(+d.confidence||0),plan=makePlan(d),cityN=curCity();
+  const ul=a=>Array.isArray(a)&&a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>—</p>';
+  const r=document.createElement('div');r.id='report';
+  r.innerHTML=`<div class="rh"><div><b>CyberPak · LeafDoc</b><span>${L('Өсімдік диагнозы — есеп')}</span></div><span>${fmtD(Date.now())} ${new Date().getFullYear()}${cityN?' · '+esc(cityN):''}</span></div>
+  <div class="rtop">${lastThumb&&d.mode!=='text'?`<img src="${lastThumb}" alt="">`:''}<div><p class="mute">${L('Өсімдік')}: ${esc(d.plant||'—')}</p><h1>${esc(d.disease)}</h1>
+  <p>${L('Сенімділік')}: <b>${c}%</b> · ${d.src==='cnn'?L('Өз CNN моделіміз'):d.mode==='text'?L('Фотосыз талдау'):L('Онлайн ЖИ')}</p>${d.question?`<p class="mute">${L('ЖИ нақтылау сұрағы')}: ${esc(d.question)}</p>`:''}</div></div>
+  <h2>${L('Белгілері')}</h2>${ul(d.symptoms)}<h2>${L('Емдеу')}</h2>${ul(d.treatment)}<h2>${L('Алдын алу')}</h2>${ul(d.prevention)}
+  <h2>${L('Емдеу жоспары')}</h2><table>${plan.map(x=>`<tr><td>${fmtD(x.due)}</td><td>${esc(x.txt)}</td><td>☐</td></tr>`).join('')}</table>
+  <p class="rfoot">${L('Нәтиже — ЖИ болжамы, маман кеңесін алмастырмайды.')} · cyberpak.vercel.app</p>`;
+  document.body.appendChild(r);
+  const t=document.title;document.title='CyberPak-'+(d.plant||'esep');
+  setTimeout(()=>{window.print();setTimeout(()=>{document.title=t},500)},60);
+}
+
+/* --- Telegram еске салғыш («Менің бағым» карточкасында) --- */
+function remPayload(p){return{id:p.remId,name:p.name,disease:lastC(p).disease,plan:p.plan.map(x=>({due:x.due,txt:x.txt,done:x.done})),tz:-new Date().getTimezoneOffset(),lang:LANG}}
+function syncRem(p){if(p.remId&&!inClaude)post('/api/remind',remPayload(p)).catch(()=>{})}
+const _openPlant=openPlant;
+openPlant=function(id){_openPlant(id);try{remBtn(id)}catch(e){console.error(e)}};
+function remBtn(id){
+  const p=G.find(x=>x.id===id);if(!p||inClaude||!botName)return;
+  const row=sheet.querySelector('.brow');if(!row)return;
+  if(!p.remId){const a=new Uint8Array(12);crypto.getRandomValues(a);p.remId=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');saveG()}
+  row.insertAdjacentHTML('beforeend',`<a class="pill tgb" id="pRem" target="_blank" rel="noopener" href="https://t.me/${encodeURIComponent(botName)}?start=r_${p.remId}">${p.remOn?L('Telegram еске салғыш қосулы ✓'):L('Telegram-да еске салу')}</a>`);
+  $('pRem').addEventListener('click',()=>{post('/api/remind',remPayload(p)).then(()=>{p.remOn=true;saveG()}).catch(()=>toast(L('Еске салғышты сақтау мүмкін болмады')));
+    toast(L('Telegram-да «Start» батырмасын басыңыз'))});
+  const pl=$('plan');if(pl&&p.remOn)pl.addEventListener('change',()=>syncRem(p));
+}
+
+/* --- Аурулар картасы және қосымша статистика --- */
+const KZ=[[49.2,46.5],[50.4,47.3],[50.9,48.6],[51.6,50.6],[51.6,52.3],[51.0,54.6],[50.8,57.0],[51.1,58.6],[50.6,59.9],[50.8,61.4],[51.9,61.0],[53.0,61.2],[54.0,61.3],[54.4,63.0],[54.7,65.5],[55.2,68.2],[55.4,70.7],[54.1,71.3],[53.9,73.6],[54.0,76.3],[53.2,77.6],[51.5,79.8],[50.9,83.2],[50.2,85.0],[49.6,86.8],[49.1,87.3],[48.5,85.8],[47.1,83.0],[45.6,82.4],[45.2,80.0],[44.4,80.4],[43.0,80.5],[42.2,80.2],[42.7,78.5],[42.95,76.0],[42.8,74.5],[42.5,71.0],[41.6,70.4],[41.0,68.6],[40.6,68.0],[41.1,66.6],[41.9,66.0],[43.7,65.3],[43.5,62.0],[44.5,58.5],[45.0,56.0],[41.3,56.0],[41.7,53.0],[42.8,52.7],[43.6,51.0],[44.6,50.3],[45.3,51.3],[46.0,53.1],[46.8,53.0],[46.95,51.6],[46.6,49.3],[47.6,48.0],[48.5,46.7]];
+const prj=(la,lo)=>[((lo-46)/42*600).toFixed(1),((55.8-la)/15.6*345).toFixed(1)];
+function afterStats(j){
+  const gs=$('statsBody').querySelector('.gstats'),cn=(j.agree||0)+(j.dis||0);
+  if(gs)gs.insertAdjacentHTML('beforeend',`<div class="gs"><b>${cn?Math.round(j.agree/cn*100)+'%':'—'}</b><span>${L('ЖИ мен CNN келісімі')}${cn?' ('+cn+')':''}</span></div><div class="gs"><b>${j.samples||0}</b><span>${L('қайта үйретуге мысал')}</span></div>`);
+  const card=$('mapCard');card.hidden=false;
+  const by={};(j.cities||[]).forEach(c=>by[c.name]=c);const mx=Math.max(1,...(j.cities||[]).map(c=>c.count));
+  const dots=CITIES.map(([n,la,lo])=>{const[x,y]=prj(la,lo),c=by[n],r=c?7+Math.sqrt(c.count/mx)*14:4;
+    return `<g class="${c?'on':''}"><circle cx="${x}" cy="${y}" r="${r.toFixed(1)}"><title>${esc(n)}${c?': '+c.count+' · '+esc(c.top):''}</title></circle>${c?`<text x="${x}" y="${(+y-r-5).toFixed(1)}">${esc(n)}</text>`:''}</g>`}).join('');
+  $('mapBody').innerHTML=`<svg class="kz" viewBox="-10 -10 620 365" role="img" aria-label="${L('Қазақстан картасы')}"><path d="M${KZ.map(p=>prj(p[0],p[1]).join(' ')).join('L')}Z"/>${dots}</svg>
+  ${(j.cities||[]).length?`<div class="clist">${j.cities.slice(0,8).map(c=>`<div><b>${esc(c.name)}</b><span>${c.count} ${L('талдау')} · ${esc(c.top)}</span></div>`).join('')}</div>`:`<p class="mute sm">${L('Әзірге қала бойынша дерек жоқ. Тексеру кезінде қаланы таңдасаңыз, карта толады.')}</p>`}`;
+}
+
 initStats();
 show(location.hash.slice(1)||'check');
 }
 </script>
+<style id="theme2">
+/* ===== Дизайн 2: бай, жарық ===== */
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(700px 420px at 105% -5%,rgba(255,200,74,.22),transparent 65%),
+ radial-gradient(760px 520px at -12% 18%,rgba(111,216,150,.22),transparent 62%),
+ radial-gradient(600px 500px at 60% 110%,rgba(31,138,76,.10),transparent 60%)}
+:root{--sh:0 1px 2px rgba(17,38,26,.05),0 14px 34px -22px rgba(17,38,26,.4)}
+.card,.tip,.qk,.pc,.dz{border:1px solid rgba(31,138,76,.08)}
+.qk,.pc,.dz,.hc,.tip{transition:transform .2s ease,box-shadow .2s ease}
+.qk:hover,.pc:hover,.dz:hover,.hc:hover{transform:translateY(-3px);box-shadow:0 1px 2px rgba(17,38,26,.05),0 22px 40px -24px rgba(17,38,26,.45);outline:0}
+.top{background:rgba(250,253,248,.82)}
+.logo i{background:linear-gradient(135deg,#2fb065,#1f8a4c);box-shadow:0 6px 14px -6px rgba(31,138,76,.7)}
+.tab[aria-selected=true]{background:linear-gradient(135deg,#e3f3e6,#f1faea)}
+.go{background:linear-gradient(135deg,#27a35c,#1f8a4c);box-shadow:0 10px 20px -12px rgba(31,138,76,.9)}
+.go:hover:not(:disabled){background:linear-gradient(135deg,#1f8a4c,#176b3a)}
+/* hero */
+.hello{background:radial-gradient(520px 320px at 85% 15%,rgba(255,255,255,.16),transparent 60%),linear-gradient(140deg,#1b7f45 0%,#25a058 55%,#43bb6e 100%);display:flex;flex-direction:column;min-height:340px;padding:28px}
+.hello h1{font-size:clamp(26px,3.2vw,36px);max-width:46%;position:relative;z-index:1}
+.hello>p{max-width:46%;position:relative;z-index:1;font-size:15px}
+.hello .pills{margin-top:auto;max-width:54%}
+.hello .pills span{background:rgba(255,255,255,.18);backdrop-filter:blur(4px)}
+.hello svg.hill{position:absolute;right:-4px;bottom:-4px;width:min(50%,290px);height:auto;pointer-events:none}
+.scanl{animation:scanl 2.6s ease-in-out infinite}
+@keyframes scanl{0%,100%{transform:translateY(0)}50%{transform:translateY(62px)}}
+.fl{animation:flt 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.fl.b{animation-duration:7.5s;animation-delay:-2s}.fl.c{animation-duration:8s;animation-delay:-4s}
+@keyframes flt{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-6px,-10px) rotate(-12deg)}}
+.drop{background:radial-gradient(circle at 1px 1px,rgba(31,138,76,.13) 1.2px,transparent 0) 0 0/16px 16px,linear-gradient(160deg,#e9f7ec,#f6fbf2)}
+.drop .ic{background:linear-gradient(135deg,#fff,#f2fbf3)}
+@media(max-width:560px){.hello .pills{max-width:none}.hello{min-height:0;padding:22px}.hello h1{max-width:none}.hello>p{max-width:none}.hello svg.hill{position:relative;right:auto;bottom:auto;width:230px;margin:8px auto -18px;display:block}.hello .pills{order:3;margin-top:12px}}
+/* how it works */
+.how3{margin-top:22px}
+.how3 h2{margin:0 0 12px}
+.hw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+.hc{position:relative;background:linear-gradient(160deg,#fff 40%,#f3faef);border:1px solid rgba(31,138,76,.08);border-radius:var(--r);box-shadow:var(--sh);padding:18px 18px 16px}
+.hc svg{width:96px;height:80px;display:block;margin-bottom:8px}
+.hc b{font:800 17px Montserrat,sans-serif;display:block;margin-bottom:4px}
+.hc p{margin:0;font-size:14px;color:var(--mute)}
+.hc .n{position:absolute;top:14px;right:16px;font:800 34px Montserrat,sans-serif;color:var(--mint);line-height:1}
+@media(max-width:760px){.hw{grid-template-columns:minmax(0,1fr)}.hc{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:12px;align-items:center}.hc svg{grid-row:span 2;width:84px;height:70px;margin:0}}
+/* page banners */
+.pban{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(115deg,#e3f3e6 0%,#f5fbf0 55%,#fff3d2 100%);border:1px solid #d6ead8;border-radius:var(--r);padding:22px 26px;margin-bottom:16px;overflow:hidden;box-shadow:var(--sh)}
+.pban>div{position:relative;z-index:1}
+.pban h1{margin-bottom:.25em}.pban p{max-width:52ch}
+.pban svg.ill{flex:none;width:220px;height:auto;margin:-14px -10px -24px 0}
+@media(max-width:600px){.pban{padding:18px 18px 16px;align-items:flex-end}.pban svg.ill{width:118px;margin:0 -14px -18px -20px}}
+.gtop{display:flex;justify-content:flex-start}
+.whead .search{flex:1 1 100%;max-width:none}
+.sech{font-size:clamp(22px,3vw,28px);margin:22px 0 4px}
+.gempty svg.gill{width:min(260px,80%);height:auto;margin:0 auto 6px;display:block}
+.chh i.bot{background:none;width:42px;height:42px;display:block}
+.ab-hero{position:relative;overflow:hidden;background:radial-gradient(600px 300px at 90% 0%,rgba(255,200,74,.18),transparent 60%),linear-gradient(150deg,#11261a,#173826)}
+.ab-hero>*{position:relative;z-index:1}
+.ab-hero svg.abdeco{position:absolute;z-index:0;left:-30px;bottom:-40px;width:260px}
+.dz .em{box-shadow:inset 0 0 0 1px rgba(0,0,0,.03)}
+.nowcard{background:linear-gradient(135deg,#1f8a4c,#2fae64)!important}
+
+/* ===== Жаңа мүмкіндіктер ===== */
+.cityR{display:flex;align-items:center;gap:8px;margin-top:10px}
+.cityR svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--g);stroke-width:2}
+.cityR select{flex:1;min-height:40px;border-radius:12px;border:2px solid var(--line);padding:0 10px;font:600 14px Inter;color:var(--ink);background:#fff}
+.txtT{margin-top:8px;border:0;background:none;color:var(--g);font-weight:700;font-size:14px;padding:4px 2px;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.txtBox{display:grid;gap:8px;margin-top:6px}
+.txtBox textarea{width:100%;border-radius:14px;border:2px solid var(--line);padding:10px 12px;font:15px/1.45 Inter;resize:vertical;color:var(--ink)}
+.txtBox textarea:focus{border-color:var(--g);outline:0}
+.alts{margin:8px 0 0;font-size:14px}
+.xtools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.xt{display:inline-flex;align-items:center;gap:8px;min-height:42px;border-radius:13px;border:0;padding:0 14px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#e8eefc,#eef6ff);color:#2c49b8}
+.xt span{font-size:16px}.xt:disabled{opacity:.55;cursor:default}
+.xt:last-child{background:var(--sunl);color:#8a5a00}
+.xcard{margin-top:12px;padding:16px;border-radius:18px;background:#f7faf6;border:1px solid var(--line)}
+.cmp2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.cmp2 i{font:800 14px Montserrat;color:var(--mute);font-style:normal}
+.cc{background:#fff;border-radius:14px;padding:12px 14px;display:grid;gap:2px;box-shadow:var(--sh)}
+.cc b{font:800 17px Montserrat}
+.verdict{margin:12px 0 0;padding:10px 14px;border-radius:12px;font-weight:600}
+.verdict.ok{background:var(--mint);color:var(--gd)}.verdict.no{background:var(--ambl);color:#8a5a00}
+.heat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.heat canvas{width:240px;height:240px;border-radius:16px;display:block;box-shadow:var(--sh)}
+.heat p{margin:0 0 8px}
+.hleg{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12px;color:var(--mute);max-width:260px}
+.hleg i{grid-column:1/3;height:10px;border-radius:99px;background:linear-gradient(90deg,rgba(255,200,74,.2),#ffc84a,#e04f3a)}
+.hleg span:last-child{text-align:right}
+.fixbox{margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--redl);display:grid;gap:8px}
+.fixbox input:not([type]){min-height:42px;border-radius:12px;border:2px solid #f3c9c0;padding:0 12px;font:15px Inter}
+.fixbox.done{background:var(--mint)}
+.fixbox label{display:flex;gap:8px;align-items:flex-start}.fixbox .pill{justify-self:start}
+a.pill{display:inline-flex;align-items:center;text-decoration:none}
+.pill.tgb{border-color:#bfe0f5;color:#1e7bb8}
+svg.kz{width:100%;height:auto;display:block}
+svg.kz path{fill:#e3f3e6;stroke:#1f8a4c;stroke-width:2;stroke-linejoin:round}
+svg.kz circle{fill:#9fb3a6;opacity:.6}
+svg.kz g.on circle{fill:#e04f3a;opacity:.78;stroke:#fff;stroke-width:2}
+svg.kz text{font:700 13px Inter;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3}
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:10px}
+.clist div{background:#f5f8f4;border-radius:12px;padding:8px 12px;display:grid}
+.clist span{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.heat{grid-template-columns:minmax(0,1fr)}.heat canvas{width:100%;height:auto;max-width:320px}.cmp2{grid-template-columns:minmax(0,1fr)}.cmp2 i{text-align:center}}
+#report{display:none}
+@media print{
+  body>*{display:none!important}body::before{display:none}
+  body>#report{display:block!important;font:13px/1.5 Inter,sans-serif;color:#000;padding:0}
+  @page{margin:16mm}
+  #report .rh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #1f8a4c;padding-bottom:8px;margin-bottom:14px}
+  #report .rh b{font:800 20px Montserrat;color:#1f8a4c;display:block}#report .rh span{color:#555}
+  #report .rtop{display:flex;gap:16px;align-items:center}
+  #report .rtop img{width:150px;height:150px;object-fit:cover;border-radius:10px}
+  #report h1{font-size:24px;margin:4px 0}#report h2{font-size:15px;margin:14px 0 4px;color:#1f8a4c}
+  #report ul{margin:0;padding-left:18px}#report table{width:100%;border-collapse:collapse}
+  #report td{border-bottom:1px solid #ddd;padding:5px 6px;vertical-align:top}#report td:first-child{white-space:nowrap;width:70px}
+  #report .rfoot{margin-top:18px;color:#666;font-size:11px}
+}
+</style>
 </body>
 </html>
