@@ -16,6 +16,13 @@ function chatPrompt(lang = 'kk') {
   const l = lang === 'ru' ? 'Отвечай на русском языке (если пользователь пишет по-казахски — на казахском).' : 'Қазақ тілінде жауап бер (пайдаланушы орысша жазса, орысша).';
   return `Сен LeafDoc — өсімдік аурулары мен күтімі бойынша ЖИ көмекшісісің. ${l} Жауап қысқа (3–6 сөйлем), практикалық болсын, Markdown белгілерін қолданба. Химиялық препараттар туралы айтсаң, қауіпсіздік шараларын ескерт. Өсімдікке қатысы жоқ сұрақтарға сыпайы түрде өсімдік тақырыбына қайтар. Сенімсіз болсаң, агрономға жүгінуді ұсын.`;
 }
+
+// Фотосыз талдау: пайдаланушы белгілерді сөзбен сипаттайды
+function textPrompt(lang = 'kk') {
+  return `Сен агроном-фитопатолог ассистентісің. Пайдаланушы фото жібермеді, тек өсімдік пен белгілерді сөзбен сипаттады. Сипаттама бойынша ең ықтимал ауруды анықта. Тек JSON қайтар, басқа мәтін жазба. Формат:
+{"valid":true/false,"plant":"өсімдік түрі (белгісіз болса Белгісіз)","disease":"ең ықтимал ауру немесе зиянкес, сау болса Сау","healthy":true/false,"confidence":0-70,"alternatives":["тағы 1–2 мүмкін ауру"],"symptoms":["сипаттамадағы белгілер"],"treatment":["емдеу кеңестері"],"prevention":["алдын алу кеңестері"],"question":"диагнозды нақтылау үшін бір қысқа сұрақ","message":"valid=false болса қысқаша себебі"}
+Ереже: фото жоқ болғандықтан confidence 70-тен аспасын. Сипаттама өсімдікке қатысты болмаса немесе тым аз болса, valid=false қой. Әр тізімде 3–5 пункт. ${LANG_RULE[lang] || LANG_RULE.kk}`;
+}
 // Совместимость со старым кодом
 const ANALYZE_PROMPT = analyzePrompt('kk');
 const CHAT_PROMPT = chatPrompt('kk');
@@ -88,4 +95,4 @@ function fail(res, e) {
   res.status(code).json({ error: code === 429 ? 'rate_limited' : 'ai_error' });
 }
 
-module.exports = { ANALYZE_PROMPT, CHAT_PROMPT, analyzePrompt, chatPrompt, ask, parseJson, fail };
+module.exports = { ANALYZE_PROMPT, CHAT_PROMPT, analyzePrompt, textPrompt, chatPrompt, ask, parseJson, fail };

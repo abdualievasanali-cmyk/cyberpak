@@ -1,7 +1,7 @@
 // Telegram-бот CyberPak. Webhook: POST /api/telegram
 // Переменные: TELEGRAM_BOT_TOKEN (от @BotFather), TELEGRAM_SECRET (любая строка, для защиты webhook)
 const { analyzePrompt, chatPrompt, ask, parseJson } = require('./_ai');
-const { recordAnalysis } = require('./_redis');
+const { recordAnalysis, cmd, enabled } = require('./_redis');
 
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const API = `https://api.telegram.org/bot${TOKEN}`;
@@ -21,7 +21,10 @@ const T = {
     conf: 'Сенімділік', plant: 'Өсімдік', sym: 'Белгілері', tr: 'Емдеу', pr: 'Алдын алу', q: 'Нақтылау үшін',
     low: '⚠️ Сенімділік төмен — басқа бұрыштан тағы фото жіберіңіз немесе маманға көрсетіңіз.',
     note: 'Нәтиже — ЖИ болжамы, маман кеңесін алмастырмайды.',
-    err: 'Кешіріңіз, қазір жауап бере алмадым. Біраз уақыттан соң қайталаңыз.'
+    err: 'Кешіріңіз, қазір жауап бере алмадым. Біраз уақыттан соң қайталаңыз.',
+    remOk: (n, list) => `✅ «${n}» үшін еске салғыш қосылды.\nӘр күні таңғы 8:00-де сол күнгі істі жіберемін.\n\nЖоспар:\n${list}\n\nТоқтату: /stop`,
+    remBad: 'Еске салғыш табылмады. Сайттағы «Менің бағым» бөлімінен қайта қосып көріңіз.',
+    stop: n => n ? `Еске салғыштар тоқтатылды (${n}).` : 'Белсенді еске салғыш жоқ.'
   },
   ru: {
     start: 'Привет! Я CyberPak — доктор для растений 🌿\n\nОтправьте фото больного листа — я определю болезнь, уверенность и способ лечения.\nИли задайте вопрос о растениях.\n\nСайт: https://cyberpak.vercel.app',
@@ -31,7 +34,10 @@ const T = {
     conf: 'Уверенность', plant: 'Растение', sym: 'Симптомы', tr: 'Лечение', pr: 'Профилактика', q: 'Чтобы уточнить',
     low: '⚠️ Уверенность низкая — пришлите ещё фото с другого ракурса или покажите специалисту.',
     note: 'Результат — прогноз ИИ, не заменяет консультацию специалиста.',
-    err: 'Извините, сейчас не получилось ответить. Попробуйте чуть позже.'
+    err: 'Извините, сейчас не получилось ответить. Попробуйте чуть позже.',
+    remOk: (n, list) => `✅ Напоминания для «${n}» включены.\nКаждый день в 8:00 пришлю дела на этот день.\n\nПлан:\n${list}\n\nОстановить: /stop`,
+    remBad: 'Напоминание не найдено. Включите его заново в разделе «Мой сад» на сайте.',
+    stop: n => n ? `Напоминания остановлены (${n}).` : 'Активных напоминаний нет.'
   }
 };
 
@@ -72,7 +78,28 @@ module.exports = async (req, res) => {
       await recordAnalysis(d, 'telegram');
       await send(chat, format(d, t));
     } else if (msg.text) {
-      if (msg.text.startsWith('/start') || msg.text.startsWith('/help')) await send(chat, t.start);
+      const m = msg.text.match(/^\/start r_([a-f0-9]{16,32})/);
+      if (m && enabled()) {
+        const key = `cyberpak:rem:${m[1]}`, raw = await cmd('GET', key);
+        if (!raw) await send(chat, t.remBad);
+        else {
+          const r = JSON.parse(raw); r.chat = chat;
+          await cmd('SET', key, JSON.stringify(r), 'KEEPTTL');
+          await cmd('SADD', 'cyberpak:rem:active', m[1]);
+          const fmt = ms => new Date(ms + (r.tz || 0) * 60000).toISOString().slice(5, 10).split('-').reverse().join('.');
+          const list = r.plan.filter(x => !x.done).slice(0, 8).map(x => `• ${fmt(x.due)} — ${x.txt}`).join('\n');
+          await send(chat, t.remOk(r.name, list));
+        }
+      } else if (msg.text.startsWith('/stop') && enabled()) {
+        const ids = await cmd('SMEMBERS', 'cyberpak:rem:active') || [];
+        let n = 0;
+        for (const id of ids) {
+          const raw = await cmd('GET', `cyberpak:rem:${id}`);
+          if (!raw) continue;
+          if (JSON.parse(raw).chat === chat) { await cmd('SREM', 'cyberpak:rem:active', id); n++; }
+        }
+        await send(chat, t.stop(n));
+      } else if (msg.text.startsWith('/start') || msg.text.startsWith('/help')) await send(chat, t.start);
       else {
         tg('sendChatAction', { chat_id: chat, action: 'typing' });
         const answer = await ask({ system: chatPrompt(lang), messages: [{ role: 'user', content: msg.text.slice(0, 1500) }] });
