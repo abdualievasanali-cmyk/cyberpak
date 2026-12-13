@@ -1,7 +1,7 @@
 // Telegram-бот CyberPak. Webhook: POST /api/telegram
 // Переменные: TELEGRAM_BOT_TOKEN (от @BotFather), TELEGRAM_SECRET (любая строка, для защиты webhook)
 const { analyzePrompt, chatPrompt, ask, parseJson } = require('./_ai');
-const { recordAnalysis, cmd, enabled } = require('./_redis');
+const { recordAnalysis, cmd, enabled, cityWeek, CITIES } = require('./_redis');
 
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const API = `https://api.telegram.org/bot${TOKEN}`;
@@ -14,7 +14,7 @@ const send = (chat_id, text) => tg('sendMessage', { chat_id, text: String(text).
 
 const T = {
   kk: {
-    start: 'Сәлем! Мен CyberPak — өсімдік дәрігерімін 🌿\n\nАуру жапырақтың фотосын жіберіңіз — ауруды, сенімділік пайызын және емдеу жолын айтамын.\nНемесе өсімдік туралы сұрақ жазыңыз.\n\nСайт: https://cyberpak.vercel.app',
+    start: 'Сәлем! Мен CyberPak — өсімдік дәрігерімін 🌿\n\nАуру жапырақтың фотосын жіберіңіз — ауруды, сенімділік пайызын және емдеу жолын айтамын.\nНемесе өсімдік туралы сұрақ жазыңыз.\n\n📍 /city — қалаңыздағы аурулар туралы ескерту алу\n⏹ /stop — еске салғышты тоқтату\n\nСайт: https://cyberpak.vercel.app',
     wait: 'Фотоны талдап жатырмын… 🔍',
     bad: 'Сурет анық емес',
     retry: 'Жапырақты жақыннан, жақсы жарықта қайта түсіріп жіберіңіз.',
@@ -24,10 +24,14 @@ const T = {
     err: 'Кешіріңіз, қазір жауап бере алмадым. Біраз уақыттан соң қайталаңыз.',
     remOk: (n, list) => `✅ «${n}» үшін еске салғыш қосылды.\nӘр күні таңғы 8:00-де сол күнгі істі жіберемін.\n\nЖоспар:\n${list}\n\nТоқтату: /stop`,
     remBad: 'Еске салғыш табылмады. Сайттағы «Менің бағым» бөлімінен қайта қосып көріңіз.',
-    stop: n => n ? `Еске салғыштар тоқтатылды (${n}).` : 'Белсенді еске салғыш жоқ.'
+    stop: n => n ? `Еске салғыштар тоқтатылды (${n}).` : 'Белсенді еске салғыш жоқ.',
+    pick: 'Қалаңызды таңдаңыз — сол қалада аурулар көбейсе немесе ауа райы қауіпті болса, ескерту жіберемін:',
+    sub: (c, w) => `📍 ${c} қаласына жазылдыңыз. Ауру көбейсе немесе ауа райы қауіпті болса, таңертең хабарлаймын.\n\n${w}\n\nЖазылымды тоқтату: /unsub`,
+    week: a => a.length ? 'Осы аптада табылғандар:\n' + a.slice(0, 5).map(x => `• ${x.name} — ${x.count}`).join('\n') : 'Осы аптада бұл қалада ауру тіркелмеген.',
+    unsub: 'Қала бойынша ескертулер тоқтатылды.'
   },
   ru: {
-    start: 'Привет! Я CyberPak — доктор для растений 🌿\n\nОтправьте фото больного листа — я определю болезнь, уверенность и способ лечения.\nИли задайте вопрос о растениях.\n\nСайт: https://cyberpak.vercel.app',
+    start: 'Привет! Я CyberPak — доктор для растений 🌿\n\nОтправьте фото больного листа — я определю болезнь, уверенность и способ лечения.\nИли задайте вопрос о растениях.\n\n📍 /city — предупреждения о болезнях в вашем городе\n⏹ /stop — остановить напоминания\n\nСайт: https://cyberpak.vercel.app',
     wait: 'Анализирую фото… 🔍',
     bad: 'Фото нечёткое',
     retry: 'Сфотографируйте лист крупнее и при хорошем освещении.',
@@ -37,7 +41,11 @@ const T = {
     err: 'Извините, сейчас не получилось ответить. Попробуйте чуть позже.',
     remOk: (n, list) => `✅ Напоминания для «${n}» включены.\nКаждый день в 8:00 пришлю дела на этот день.\n\nПлан:\n${list}\n\nОстановить: /stop`,
     remBad: 'Напоминание не найдено. Включите его заново в разделе «Мой сад» на сайте.',
-    stop: n => n ? `Напоминания остановлены (${n}).` : 'Активных напоминаний нет.'
+    stop: n => n ? `Напоминания остановлены (${n}).` : 'Активных напоминаний нет.',
+    pick: 'Выберите город — если там станет больше болезней или погода будет опасной, я предупрежу:',
+    sub: (c, w) => `📍 Вы подписаны на город ${c}. Если болезней станет больше или погода будет опасной, напишу утром.\n\n${w}\n\nОтписаться: /unsub`,
+    week: a => a.length ? 'Найдено за эту неделю:\n' + a.slice(0, 5).map(x => `• ${x.name} — ${x.count}`).join('\n') : 'На этой неделе в этом городе болезней не зарегистрировано.',
+    unsub: 'Предупреждения по городу отключены.'
   }
 };
 
@@ -99,6 +107,19 @@ module.exports = async (req, res) => {
           if (JSON.parse(raw).chat === chat) { await cmd('SREM', 'cyberpak:rem:active', id); n++; }
         }
         await send(chat, t.stop(n));
+      } else if (/^\/(city|qala)/.test(msg.text)) {
+        const rows = []; for (let i = 0; i < CITIES.length; i += 3) rows.push(CITIES.slice(i, i + 3).map(text => ({ text })));
+        await tg('sendMessage', { chat_id: chat, text: t.pick, reply_markup: { keyboard: rows, one_time_keyboard: true, resize_keyboard: true } });
+      } else if (CITIES.includes(msg.text.trim()) && enabled()) {
+        const city = msg.text.trim(), old = await cmd('GET', `cyberpak:sub:${chat}`);
+        if (old) { try { await cmd('SREM', `cyberpak:subs:${JSON.parse(old).city}`, String(chat)); } catch (e) {} }
+        await cmd('SET', `cyberpak:sub:${chat}`, JSON.stringify({ city, lang }));
+        await cmd('SADD', `cyberpak:subs:${city}`, String(chat));
+        await tg('sendMessage', { chat_id: chat, text: t.sub(city, t.week(await cityWeek(city))), reply_markup: { remove_keyboard: true } });
+      } else if (msg.text.startsWith('/unsub') && enabled()) {
+        const old = await cmd('GET', `cyberpak:sub:${chat}`);
+        if (old) { try { await cmd('SREM', `cyberpak:subs:${JSON.parse(old).city}`, String(chat)); } catch (e) {} await cmd('DEL', `cyberpak:sub:${chat}`); }
+        await send(chat, t.unsub);
       } else if (msg.text.startsWith('/start') || msg.text.startsWith('/help')) await send(chat, t.start);
       else {
         tg('sendChatAction', { chat_id: chat, action: 'typing' });
